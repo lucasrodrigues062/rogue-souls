@@ -18,6 +18,7 @@ var _alive: int = 0
 
 @onready var spawns: Node2D = $Spawns
 @onready var exit_label: Label = $ExitLayer/ExitLabel
+@onready var props: Node2D = get_node_or_null("Props")
 
 
 func setup(index: int, type: String, variant: int, pool: Array) -> void:
@@ -28,6 +29,8 @@ func setup(index: int, type: String, variant: int, pool: Array) -> void:
 
 
 func _ready() -> void:
+	if props != null and props.has_method("setup"):
+		props.setup(room_type, room_variant)
 	exit_label.visible = false
 	match room_type:
 		"chefe":

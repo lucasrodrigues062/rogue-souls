@@ -24,17 +24,12 @@
                                                        "res://assets/characters/assassino/ultimate_00.png",
                                                        "res://assets/characters/assassino/ultimate_01.png",
                                                        "res://assets/characters/assassino/ultimate_02.png",
-                                                       "res://assets/characters/assassino/ultimate_03.png",
-                                                       "res://assets/characters/assassino/ultimate_04.png",
-                                                       "res://assets/characters/assassino/ultimate_05.png",
-                                                       "res://assets/characters/assassino/ultimate_06.png",
-                                                       "res://assets/characters/assassino/ultimate_07.png",
-                                                       "res://assets/characters/assassino/ultimate_08.png"
+                                                       "res://assets/characters/assassino/ultimate_03.png"
                                                    ],
                                         "fps":  10,
                                         "canvas":  [
                                                        162,
-                                                       128
+                                                       121
                                                    ]
                                     },
                        "idle":  {
@@ -67,7 +62,7 @@
                                               ],
                                    "fps":  10,
                                    "canvas":  [
-                                                  127,
+                                                  112,
                                                   149
                                               ]
                                },

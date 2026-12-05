@@ -5,15 +5,12 @@
                                         "loop":  true,
                                         "frames":  [
                                                        "res://assets/characters/necromante/ultimate_00.png",
-                                                       "res://assets/characters/necromante/ultimate_01.png",
-                                                       "res://assets/characters/necromante/ultimate_02.png",
-                                                       "res://assets/characters/necromante/ultimate_03.png",
-                                                       "res://assets/characters/necromante/ultimate_04.png"
+                                                       "res://assets/characters/necromante/ultimate_01.png"
                                                    ],
                                         "fps":  8,
                                         "canvas":  [
-                                                       182,
-                                                       197
+                                                       172,
+                                                       208
                                                    ]
                                     },
                        "skill_summon":  {

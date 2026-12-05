@@ -201,3 +201,10 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - Ultimates do **Mago** e **Paladino** re-extraídos com caixas manuais (sem frames vizinhos; meteor do Mago mantém o frame largo).
 - Captura: `assets/characters/_extract/room_props.jpg` (piso + props).
 - Testes: 63/63 (1506 asserts).
+
+### Props por tipo de sala + brilho + frames finais (2026-12-05)
+
+- `room_props.gd` agora tem **conjuntos por tipo de sala** (`entrada`, `combate`, `elite`, `chefe`, `recompensa`, `_default`) com jitter determinístico por variante; `room.gd` chama `Props.setup(room_type, room_variant)`.
+- **Braseiros com brilho**: glow aditivo radial (gerado em código) tremulando, abaixo do sprite do braseiro e acima do piso.
+- Frames finais: ultimates do **Assassino** (4 frames limpos), **Bruxo** (5) e **Necromante** (2) com caixas manuais; idle/run do Bruxo e run do Assassino estreitados para eliminar vizinhos.
+- Captura: `assets/characters/_extract/room_props2.jpg` (braseiros acesos + props). Testes: 63/63 (1506 asserts).

@@ -8,14 +8,11 @@
                                                        "res://assets/characters/bruxo/ultimate_01.png",
                                                        "res://assets/characters/bruxo/ultimate_02.png",
                                                        "res://assets/characters/bruxo/ultimate_03.png",
-                                                       "res://assets/characters/bruxo/ultimate_04.png",
-                                                       "res://assets/characters/bruxo/ultimate_05.png",
-                                                       "res://assets/characters/bruxo/ultimate_06.png",
-                                                       "res://assets/characters/bruxo/ultimate_07.png"
+                                                       "res://assets/characters/bruxo/ultimate_04.png"
                                                    ],
                                         "fps":  8,
                                         "canvas":  [
-                                                       172,
+                                                       156,
                                                        192
                                                    ]
                                     },
@@ -32,7 +29,7 @@
                                                ],
                                     "fps":  6,
                                     "canvas":  [
-                                                   122,
+                                                   97,
                                                    133
                                                ]
                                 },
@@ -51,7 +48,7 @@
                                               ],
                                    "fps":  10,
                                    "canvas":  [
-                                                  124,
+                                                  107,
                                                   154
                                               ]
                                },
