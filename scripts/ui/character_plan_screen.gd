@@ -24,6 +24,7 @@ var _allow_leftover: bool = false
 @onready var attr_list: VBoxContainer = $Panel/VBox/AttrList
 @onready var preview_label: Label = $Panel/VBox/PreviewLabel
 @onready var class_label: Label = $Panel/VBox/ClassLabel
+@onready var icon_row: HBoxContainer = $Panel/VBox/IconRow
 @onready var status_label: Label = $Panel/VBox/StatusLabel
 @onready var confirm_button: Button = $Panel/VBox/ConfirmButton
 
@@ -143,6 +144,7 @@ func _refresh_preview() -> void:
 func _refresh_class() -> void:
 	var class_id := plan.derived_class()
 	var class_def := plan_catalog.class_def(class_id)
+	_refresh_icons(class_id)
 	if class_def.is_empty():
 		class_label.text = "Classe: Aventureiro — nenhuma regra de classe satisfeita"
 		class_label.modulate = Color(0.75, 0.78, 0.85)
@@ -155,6 +157,32 @@ func _refresh_class() -> void:
 		" e ".join(requirements),
 		str(class_def.get("description", ""))]
 	class_label.modulate = Color(0.65, 1.0, 0.7)
+
+
+## Crest + ícones do kit da classe derivada (quando houver arte).
+func _refresh_icons(class_id: String) -> void:
+	for child in icon_row.get_children():
+		child.queue_free()
+	var has_any := false
+	var crest := IconCatalog.crest(class_id)
+	if crest != null:
+		icon_row.add_child(_icon_rect(crest, 56))
+		has_any = true
+	for slot in ["passive", "s1", "s2", "s3", "ult"]:
+		var tex := IconCatalog.skill_icon(class_id, slot)
+		if tex != null:
+			icon_row.add_child(_icon_rect(tex, 42))
+			has_any = true
+	icon_row.visible = has_any
+
+
+func _icon_rect(tex: Texture2D, size: int) -> Control:
+	var rect := TextureRect.new()
+	rect.texture = tex
+	rect.custom_minimum_size = Vector2(size, size)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	return rect
 
 
 func _on_confirm() -> void:

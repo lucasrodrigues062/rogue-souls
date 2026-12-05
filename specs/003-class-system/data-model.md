@@ -8,7 +8,7 @@
 AttributeCatalog (7 atributos)
  └── AttributeDef ── efeitos por ponto (stat, valor) + limiares (armas/ramos)
 
-ClassCatalog (8 classes)
+ClassCatalog (8 especializadas + Andarilho fallback)
  └── ClassDef
       ├── requirements: {attribute_id: int}   (soma = 10)
       ├── passive: {name, description, effects/triggers}
@@ -38,7 +38,7 @@ Runtime de combate
 
 ### ClassDef
 - **Campos**: `id`, `name`, `requirements: {attr: int}`, `passive`, `skills[3]` (slots 1–3) e `ultimate`.
-- **Regras**: 8 classes; soma de `requirements` = 10; atributos conhecidos; passiva + exatamente 3 skills + ultimate; custos ≥ 0; recargas > 0 (V19).
+- **Regras**: 8 classes especializadas + `andarilho` (fallback, sem requisitos); soma de `requirements` = 10 nas especializadas; atributos conhecidos; passiva + exatamente 3 skills + ultimate; custos ≥ 0; recargas > 0 (V19).
 
 ### AbilityDef
 - **Campos**: `slot` (1–3 ou "ultimate"), `id`, `name`, `description`, `cooldown_sec`, `cost_stamina`, `cost_mana`, `primitives[]`.
@@ -50,7 +50,7 @@ Runtime de combate
 
 ### CharacterPlan (extensão da feature 002)
 - **Campos**: `points` com 7 chaves; `pool_size = 10` (fixo nesta fase); `confirmed`.
-- **Derivação**: classe = única com `points[attr] ≥ requirements[attr]` para todos os atributos exigidos (com soma 10 ⇒ distribuição exata); sem classe ⇒ `aventureiro`.
+- **Derivação**: classe = única especializada com `points[attr] ≥ requirements[attr]` para todos os atributos exigidos (com soma 10 ⇒ distribuição exata); sem classe ⇒ `andarilho`.
 - **Stats resultantes**: base + Σ efeitos por ponto.
 
 ### ManaComponent
@@ -85,7 +85,7 @@ Runtime de combate
 | ID | Regra | Gate |
 |----|-------|------|
 | V18 | Exatamente 7 atributos com ids únicos; efeitos referenciam stats conhecidos | T18 |
-| V19 | 8 classes: requirements com soma 10 e atributos conhecidos; passiva + 3 skills + ultimate; custos ≥0; cooldowns >0 | T19 |
+| V19 | 8 classes especializadas + fallback `andarilho`; requirements com soma 10 e atributos conhecidos; passiva + 3 skills + ultimate; custos ≥0; cooldowns >0 | T19 |
 | V20 | Toda habilidade usa primitivas do catálogo com parâmetros válidos; elemento conhecido | T21 |
 | V21 | Plano: pool fixo 10; sem negativos; classe derivada única (distribuição exata); Aventureiro quando nada qualifica | T19 |
 | V22 | Mana: max = 50 + 5×Vigor; gasto nunca negativo; regen respeita atraso; cast negado sem recurso | T20 |

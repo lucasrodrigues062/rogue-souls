@@ -1,0 +1,17 @@
+{
+  "out_dir": "assets/icons",
+  "manifest": "data/characters/icons.json",
+  "columns": 6,
+  "sheets": [
+    {
+      "path": "characters_animations_raw/icon_skill_classe_pt1.jpg",
+      "rows": 4,
+      "classes": ["barbaro", "cacador", "mago", "bruxo"]
+    },
+    {
+      "path": "characters_animations_raw/icon_skill_classe_pt2.jpg",
+      "rows": 4,
+      "classes": ["necromante", "paladino", "assassino", "bardo"]
+    }
+  ]
+}

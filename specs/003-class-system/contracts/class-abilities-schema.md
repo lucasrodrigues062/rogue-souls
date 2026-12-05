@@ -1,6 +1,6 @@
 # Contrato: Classes e Habilidades
 
-**Escopo**: `data/character/classes.json` — 8 classes, passivas, 3 ativas + ultimate e primitivas de efeito (FR-003/006/007/010/014/015).
+**Escopo**: `data/character/classes.json` — 8 classes especializadas + Andarilho (fallback), passivas, 3 ativas + ultimate e primitivas de efeito (FR-003/006/007/010/014/015).
 **Formato**: JSON UTF-8 validado por `CharacterPlanCatalog.validate()` (V19/V20).
 
 ## Schema
@@ -73,7 +73,7 @@
 
 ## Regras
 
-- Exatamente 8 classes com os ids do spec; `requirements` soma 10 (V19).
+- Exatamente 8 classes especializadas com os ids do spec; `requirements` soma 10 (V19); `andarilho` é a classe de fallback (`is_default_fallback: true`, `requirements: {}`), atribuída quando nenhuma especializada é satisfeita.
 - Passiva obrigatória; exatamente 3 `skills` (slots 1–3) e 1 `ultimate`; `cooldown_sec` > 0; custos ≥ 0.
 - Toda primitiva pertence ao catálogo; parâmetros obrigatórios presentes (V20).
 - `character_skills.json` (raiz) é a fonte editorial; o arquivo de dados final preserva ids/valores.

@@ -6,7 +6,7 @@
 
 ## Summary
 
-Reestruturar a progressão de personagem para o design do usuário: **7 atributos** com efeitos diretos por ponto (Vigor→Vida+Mana, Força→Dano Físico, Resistência→Stamina+Esquiva, Fé→Dano Sagrado, Inteligência→Dano Mágico, Destreza→Vel. Ataque, Sorte→Crítico) e **8 classes** com requisitos exatos de 10 pontos, cada uma com **passiva + 3 habilidades ativas + ultimate** (custos/recargas de `character_skills.json`). Inclui **Mana** como recurso novo e a camada de combate que os kits exigem: primitivas de habilidade (dano em área/cone/linha, projéteis, status, dash/teleporte, escudos, buffs, provocar, invocações, zonas, marcas, invisibilidade), HUD de habilidades e barra de mana.
+Reestruturar a progressão de personagem para o design do usuário: **7 atributos** com efeitos diretos por ponto (Vigor→Vida+Mana, Força→Dano Físico, Resistência→Stamina+Esquiva, Fé→Dano Sagrado, Inteligência→Dano Mágico, Destreza→Vel. Ataque, Sorte→Crítico) e **8 classes especializadas + Andarilho (fallback)** com requisitos exatos de 10 pontos, cada uma com **passiva + 3 habilidades ativas + ultimate** (custos/recargas de `character_skills.json`). Inclui **Mana** como recurso novo e a camada de combate que os kits exigem: primitivas de habilidade (dano em área/cone/linha, projéteis, status, dash/teleporte, escudos, buffs, provocar, invocações, zonas, marcas, invisibilidade), HUD de habilidades e barra de mana.
 
 A simulação continua 2D lógica com apresentação isométrica; a camada visual usa placeholders neutros (não pixel-art) até a mudança de arte (feature futura 004 — ver seção "Nota de arte").
 
@@ -28,7 +28,7 @@ A simulação continua 2D lógica com apresentação isométrica; a camada visua
 
 **Constraints**: pool **fixo em 10** nesta fase; multi-classe (pool > 10) fora de escopo (resolução determinística como salvaguarda); kits fiéis a `character_skills.json`; sem arte nova nesta feature (VFX placeholder); simulação 2D e hitboxes existentes preservadas
 
-**Scale/Scope**: 7 atributos; 8 classes; 32 habilidades de classe (8×4) + 8 passivas; ~14 primitivas de efeito; 1 recurso novo (Mana); 1 sistema de status; HUD de habilidades; ~20 arquivos novos/alterados
+**Scale/Scope**: 7 atributos; 8 classes especializadas + Andarilho fallback; 32 habilidades de classe (8×4) + 8 passivas + kit do Andarilho; ~14 primitivas de efeito; 1 recurso novo (Mana); 1 sistema de status; HUD de habilidades; ~20 arquivos novos/alterados
 
 ## Constitution Check
 
@@ -224,3 +224,12 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Arena sombria**: `atmosphere.gd.set_darkness()`; salas de chefe ficam mais escuras (0,42/0,40/0,52) que as demais (0,62/0,60/0,72).
 - **Altura**: o manifesto do Cavaleiro declara `height_units: 8.3` + `source_height_px: 325`; `ActorVisual` usa a altura declarada (independente do `size_mult` de hitbox) → **3 m** contra ~1,7 m do protagonista (≈1,8×). Preview com `--compare` mostra os dois lado a lado (`assets/characters/_extract/compare_idle.jpg`).
 - Testes: 64/64 (1520 asserts).
+
+### Andarilho (classe fallback) + ícones de classe/skill (2026-12-05)
+
+- **Andarilho** adicionado ao `character_skills.json` (`is_default_fallback: true`, `requirements: {}`) com passiva/3 ativas/ultimate do design; passa a ser a classe padrão quando nenhuma das 8 especializadas é satisfeita (substitui o rótulo "Aventureiro" na spec/contratos).
+- **Ícones**: `tools/extract_icons.ps1` + `tools/pipelines/icons.json` fatiaram as folhas `icon_skill_classe_pt1/2.jpg` em **48 ícones** (8 classes × crest + passiva + 3 skills + ultimate) com alfa, em `assets/icons/{classes,skills}/`, com manifesto `data/characters/icons.json`.
+- **UI**: `IconCatalog` (crest/skill_icon); o construtor exibe o brasão + kit da classe derivada; o HUD mostra o brasão da classe (via `player.class_id` + sinal `class_changed`).
+- **Correção**: na retomada de tentativa, a build/classe agora é reaplicada ao jogador depois de restaurar o plano (antes o jogador ficava sem classe visual/stats).
+- Andarilho ainda não possui ícones próprios (catálogo retorna `null` e a UI esconde) — arte pendente.
+- Testes: 66/66 (1570 asserts).

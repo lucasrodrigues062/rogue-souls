@@ -6,6 +6,7 @@ extends CharacterBody2D
 
 signal player_died
 signal flask_used(remaining: int)
+signal class_changed(class_id: String)
 
 const GROUP := "player"
 const THRUST_WEAPONS := ["staff_spark"] # armas com animação de estocada (T068)
@@ -26,6 +27,7 @@ const THRUST_WEAPONS := ["staff_spark"] # armas com animação de estocada (T068
 var flask_charges: int = 3
 var stats: PlayerStats = PlayerStats.new()
 var build_modifiers: Dictionary = {} # populated by US3 effect pipeline (T042)
+var class_id: String = "" # classe derivada do plano (visual/HUD)
 
 var _camera: Camera2D = null
 var _ghost_left: float = 0.0
@@ -76,14 +78,16 @@ func apply_build(catalog: SkillCatalog, unlocked: Dictionary, run_effects: Array
 
 ## Aplica o visual da classe derivada: modo pintado (estilo Hades) quando
 ## houver folha extraída para a classe; senão mantém o sprite atual.
-func apply_class_kit(class_id: String) -> void:
+func apply_class_kit(p_class_id: String) -> void:
+	class_id = p_class_id
 	if visual == null:
 		return
-	var painted := PaintedSpecs.for_class(class_id)
+	var painted := PaintedSpecs.for_class(p_class_id)
 	if not painted.is_empty():
 		visual.configure_painted(painted)
 	else:
 		visual.configure(SheetRegistry.spec_for("player"))
+	class_changed.emit(class_id)
 
 
 func _physics_process(delta: float) -> void:

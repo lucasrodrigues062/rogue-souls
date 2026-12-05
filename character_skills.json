@@ -376,6 +376,50 @@
         "cost_stamina": 20,
         "cost_mana": 80
       }
+    },
+    {
+      "id": "andarilho",
+      "name": "Andarilho",
+      "is_default_fallback": true,
+      "requirements": {},
+      "description": "Classe padrão atribuída automaticamente quando a distribuição inicial de pontos não atende aos requisitos específicos de nenhuma das 8 classes especializadas.",
+      "passive": {
+        "name": "Versatilidade do Errante",
+        "description": "Seus ataques básicos e habilidades escalam simultaneamente com todos os seus atributos (mesmo os que possuem apenas 1 ponto), e você ganha +15% de experiência e recursos coletados nas masmorras."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Golpe Improvisado",
+          "description": "Um corte rápido seguido de um disparo de energia neutra. Causa Dano Físico + Dano Mágico proporcional ao seu maior atributo atual.",
+          "cooldown_sec": 6,
+          "cost_stamina": 15,
+          "cost_mana": 15
+        },
+        {
+          "slot": 2,
+          "name": "Postura Adaptativa",
+          "description": "Consome energia interna para limpar efeitos negativos (veneno, lentidão, maldição) e conceder um escudo híbrido baseado na soma de Vigor + Resistência.",
+          "cooldown_sec": 12,
+          "cost_stamina": 20,
+          "cost_mana": 20
+        },
+        {
+          "slot": 3,
+          "name": "Passo Tático",
+          "description": "Avança rapidamente em qualquer direção (atravessando inimigos comuns) e fortalece seu próximo ataque com chance crítica extra baseada em Sorte + Destreza.",
+          "cooldown_sec": 9,
+          "cost_stamina": 25,
+          "cost_mana": 0
+        }
+      ],
+      "ultimate": {
+        "name": "Liberação Primordial",
+        "description": "Canaliza a energia bruta de todos os 7 atributos por 8 segundos, liberando uma onda de choque neutra e fazendo cada ataque disparar projéteis elementais aleatórios (fogo, gelo, sagrado e sombrio).",
+        "cooldown_sec": 60,
+        "cost_stamina": 30,
+        "cost_mana": 60
+      }
     }
   ]
 }

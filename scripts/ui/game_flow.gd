@@ -171,6 +171,7 @@ func start_run() -> void:
 			# o construtor abre antes de continuar
 			_open_character_plan()
 		else:
+			_apply_build_to_player() # reaplica a classe/efeitos restaurados
 			_maybe_open_weapon_select()
 	else:
 		_open_character_plan() # T015: plano antes da seleção de arma

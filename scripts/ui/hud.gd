@@ -9,6 +9,7 @@ var _stamina_tween: Tween = null
 @onready var stamina_bar: ProgressBar = $Margin/VBox/StaminaBar
 @onready var flask_label: Label = $Margin/VBox/FlaskLabel
 @onready var flash: ColorRect = $Flash
+@onready var class_icon: TextureRect = $ClassMargin/ClassIcon
 
 
 func _ready() -> void:
@@ -47,7 +48,17 @@ func _bind_player(player: Node) -> void:
 	player.get_node("Hurtbox").damaged.connect(_on_player_hit)
 	player.flask_used.connect(_on_flask_used)
 	stamina.exhausted.connect(_on_stamina_exhausted)
+	if player.has_signal("class_changed"):
+		player.class_changed.connect(_on_class_changed)
+		_on_class_changed(str(player.get("class_id")))
 	_update_flasks(player.flask_charges)
+
+
+## Crest da classe derivada no HUD (quando houver ícone).
+func _on_class_changed(class_id: String) -> void:
+	var crest := IconCatalog.crest(class_id)
+	class_icon.texture = crest
+	class_icon.visible = crest != null
 
 
 ## Feedback de stamina insuficiente (T069): piscada vermelha na barra.

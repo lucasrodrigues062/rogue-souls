@@ -1,0 +1,68 @@
+﻿{
+    "classes":  {
+                    "bardo":  {
+                                  "s2":  "res://assets/icons/skills/bardo_s2.png",
+                                  "crest":  "res://assets/icons/classes/bardo_crest.png",
+                                  "passive":  "res://assets/icons/skills/bardo_passive.png",
+                                  "s1":  "res://assets/icons/skills/bardo_s1.png",
+                                  "ult":  "res://assets/icons/skills/bardo_ult.png",
+                                  "s3":  "res://assets/icons/skills/bardo_s3.png"
+                              },
+                    "barbaro":  {
+                                    "s2":  "res://assets/icons/skills/barbaro_s2.png",
+                                    "crest":  "res://assets/icons/classes/barbaro_crest.png",
+                                    "passive":  "res://assets/icons/skills/barbaro_passive.png",
+                                    "s1":  "res://assets/icons/skills/barbaro_s1.png",
+                                    "ult":  "res://assets/icons/skills/barbaro_ult.png",
+                                    "s3":  "res://assets/icons/skills/barbaro_s3.png"
+                                },
+                    "assassino":  {
+                                      "s2":  "res://assets/icons/skills/assassino_s2.png",
+                                      "crest":  "res://assets/icons/classes/assassino_crest.png",
+                                      "passive":  "res://assets/icons/skills/assassino_passive.png",
+                                      "s1":  "res://assets/icons/skills/assassino_s1.png",
+                                      "ult":  "res://assets/icons/skills/assassino_ult.png",
+                                      "s3":  "res://assets/icons/skills/assassino_s3.png"
+                                  },
+                    "paladino":  {
+                                     "s2":  "res://assets/icons/skills/paladino_s2.png",
+                                     "crest":  "res://assets/icons/classes/paladino_crest.png",
+                                     "passive":  "res://assets/icons/skills/paladino_passive.png",
+                                     "s1":  "res://assets/icons/skills/paladino_s1.png",
+                                     "ult":  "res://assets/icons/skills/paladino_ult.png",
+                                     "s3":  "res://assets/icons/skills/paladino_s3.png"
+                                 },
+                    "necromante":  {
+                                       "s2":  "res://assets/icons/skills/necromante_s2.png",
+                                       "crest":  "res://assets/icons/classes/necromante_crest.png",
+                                       "passive":  "res://assets/icons/skills/necromante_passive.png",
+                                       "s1":  "res://assets/icons/skills/necromante_s1.png",
+                                       "ult":  "res://assets/icons/skills/necromante_ult.png",
+                                       "s3":  "res://assets/icons/skills/necromante_s3.png"
+                                   },
+                    "mago":  {
+                                 "s2":  "res://assets/icons/skills/mago_s2.png",
+                                 "crest":  "res://assets/icons/classes/mago_crest.png",
+                                 "passive":  "res://assets/icons/skills/mago_passive.png",
+                                 "s1":  "res://assets/icons/skills/mago_s1.png",
+                                 "ult":  "res://assets/icons/skills/mago_ult.png",
+                                 "s3":  "res://assets/icons/skills/mago_s3.png"
+                             },
+                    "bruxo":  {
+                                  "s2":  "res://assets/icons/skills/bruxo_s2.png",
+                                  "crest":  "res://assets/icons/classes/bruxo_crest.png",
+                                  "passive":  "res://assets/icons/skills/bruxo_passive.png",
+                                  "s1":  "res://assets/icons/skills/bruxo_s1.png",
+                                  "ult":  "res://assets/icons/skills/bruxo_ult.png",
+                                  "s3":  "res://assets/icons/skills/bruxo_s3.png"
+                              },
+                    "cacador":  {
+                                    "s2":  "res://assets/icons/skills/cacador_s2.png",
+                                    "crest":  "res://assets/icons/classes/cacador_crest.png",
+                                    "passive":  "res://assets/icons/skills/cacador_passive.png",
+                                    "s1":  "res://assets/icons/skills/cacador_s1.png",
+                                    "ult":  "res://assets/icons/skills/cacador_ult.png",
+                                    "s3":  "res://assets/icons/skills/cacador_s3.png"
+                                }
+                }
+}

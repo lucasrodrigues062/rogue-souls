@@ -1,11 +1,13 @@
 extends SceneTree
 ## Ferramenta de verificação (dev): abre a cena principal, deixa o fluxo de
 ## boot rodar (tela do plano de personagem) e salva um PNG do viewport.
-## Uso: godot --path . -s res://scripts/dev/capture_main.gd -- <saida.png>
+## Uso: godot --path . -s res://scripts/dev/capture_main.gd -- <saida.png> [--wipe] [--no-tutorial] [--plan=attr:pts,attr:pts]
 
 var _frames: int = 0
 var _output := "user://capture_main.png"
 var _target_frames := 120
+var _main: Node = null
+var _plan_arg := ""
 
 
 func _initialize() -> void:
@@ -16,6 +18,8 @@ func _initialize() -> void:
 			wipe = true
 		elif arg == "--no-tutorial":
 			skip_tutorial = true
+		elif arg.begins_with("--plan="):
+			_plan_arg = arg.substr(7)
 		else:
 			_output = arg
 	if wipe:
@@ -30,11 +34,22 @@ func _initialize() -> void:
 		})
 	var scene := load("res://scenes/main/main.tscn")
 	if scene != null:
-		root.add_child(scene.instantiate())
+		_main = scene.instantiate()
+		root.add_child(_main)
 
 
 func _process(_delta: float) -> bool:
 	_frames += 1
+	if _frames == 40 and _plan_arg != "" and _main != null:
+		var parsed := {}
+		for pair in _plan_arg.split(","):
+			var kv := pair.split(":")
+			if kv.size() == 2:
+				parsed[str(kv[0])] = int(kv[1])
+		var plan: Variant = _main.get("character_plan")
+		if plan != null:
+			plan.set_points(parsed)
+			_main.character_plan_screen.open(plan)
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

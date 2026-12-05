@@ -28,7 +28,7 @@ No construtor de personagem, cada ponto investido em um atributo aplica imediata
 
 ### User Story 2 - Classes com requisitos exatos (Priority: P2)
 
-As oito classes são derivadas automaticamente da distribuição de pontos, com requisitos exatos em atributos. Cada distribuição de 10 pontos da especificação resulta na classe indicada — e não em outra.
+As oito classes especializadas são derivadas automaticamente da distribuição de pontos, com requisitos exatos em atributos; quando nenhuma é satisfeita, o personagem recebe o **Andarilho** (classe de fallback). Cada distribuição de 10 pontos da especificação resulta na classe indicada — e não em outra.
 
 **Why this priority**: É o coração do pedido: identidades de classe claras, com builds de 10 pontos que se distinguem por combinação.
 
@@ -77,8 +77,8 @@ Cada classe tem um kit de identidade definido em `character_skills.json`: uma **
 
 - **FR-001**: O sistema MUST ter exatamente sete atributos com os efeitos por ponto especificados: `vigor` (Vida, Mana), `forca` (Dano Físico), `resistencia` (Stamina, Esquiva), `fe` (Dano Sagrado), `inteligencia` (Dano Mágico), `destreza` (Velocidade de Ataque), `sorte` (Crítico).
 - **FR-002**: Pontos investidos MUST aplicar os efeitos imediatamente nos stats do personagem (prévia e combate), com valores declarados em dados.
-- **FR-003**: O sistema MUST ter oito classes com requisitos exatos: `barbaro` (Vigor5+Força5), `cacador` (Resistência5+Destreza5), `mago` (Int6+Des4), `paladino` (Força5+Fé5), `bardo` (Int5+Sorte5), `bruxo` (Int4+Fé4+Força2), `assassino` (Des4+For3+Int3), `necromante` (Int3+Fé3+For2+Des2).
-- **FR-004**: A classe MUST ser derivada automaticamente da distribuição (sem escolha manual); sem classe satisfeita ⇒ `aventureiro`.
+- **FR-003**: O sistema MUST ter oito classes especializadas com requisitos exatos: `barbaro` (Vigor5+Força5), `cacador` (Resistência5+Destreza5), `mago` (Int6+Des4), `paladino` (Força5+Fé5), `bardo` (Int5+Sorte5), `bruxo` (Int4+Fé4+Força2), `assassino` (Des4+For3+Int3), `necromante` (Int3+Fé3+For2+Des2); e a classe de fallback **`andarilho`** (`is_default_fallback: true`, sem requisitos), com passiva e kit próprios (versatilidade: escala com todos os atributos; +15% de recursos/experiência).
+- **FR-004**: A classe MUST ser derivada automaticamente da distribuição (sem escolha manual); sem classe especializada satisfeita ⇒ `andarilho`.
 - **FR-005**: Nesta fase o pool de pontos é sempre **10** (crescimento por meta-progressão fica pausado); o cenário de múltiplas classes simultâneas (pool > 10) fica fora do escopo desta fase, mantendo-se uma resolução determinística como salvaguarda (vence a classe com mais atributos exigidos; empate pela ordem de dados).
 - **FR-006**: Cada classe MUST conceder o kit completo de `character_skills.json`: **passiva** + **3 habilidades ativas** + **1 ultimate**, com descrições e efeitos daquele arquivo.
 - **FR-007**: Habilidades ativas e ultimate MUST ter custo de stamina e/ou mana conforme o arquivo, recarga própria (ultimate com recarga longa) e feedback no HUD; sem custo disponível, o uso é negado com aviso.
@@ -105,13 +105,13 @@ Cada classe tem um kit de identidade definido em `character_skills.json`: uma **
 
 ### Measurable Outcomes
 
-- **SC-001**: As 8 distribuições de referência (10 pontos) produzem exatamente as classes indicadas — teste de mesa 8/8 e automatizado.
+- **SC-001**: As 8 distribuições de referência (10 pontos) produzem exatamente as classes indicadas — teste de mesa 8/8 e automatizado; distribuições que não atendem nenhuma classe resultam em `andarilho` (fallback).
 - **SC-002**: Cada um dos 7 atributos produz um efeito mensurável e observável nos stats (100% cobertos por teste automatizado).
 - **SC-003**: Ao menos 80% dos jogadores identificam a classe em uso pela mecânica após uma sala de combate.
 - **SC-004**: Ao menos 3 classes distintas se mostram viáveis até o chefe em playtest.
 - **SC-005**: A prévia do construtor coincide com o resultado aplicado em 100% dos planos testados (stats e classe).
 - **SC-006**: Nenhuma distribuição válida inicia a tentativa sem o kit da classe aplicado (ou Aventureiro explícito).
-- **SC-007**: 8/8 classes com passiva + 3 ativas + ultimate implementadas e cobertas por teste (custos, recargas e efeitos base).
+- **SC-007**: 8/8 classes especializadas com passiva + 3 ativas + ultimate implementadas e cobertas por teste (custos, recargas e efeitos base), além do kit de fallback do Andarilho.
 - **SC-008**: Cada classe consegue concluir a primeira sala de combate usando seu kit (sem depender de armas específicas).
 
 ## Assumptions
