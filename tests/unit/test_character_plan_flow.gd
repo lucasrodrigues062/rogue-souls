@@ -42,8 +42,8 @@ func test_confirmed_plan_applies_class_to_player() -> void:
 	add_child_autofree(main)
 	for i in range(6):
 		await get_tree().process_frame
-	main.character_plan.add("forca", 3)
-	main.character_plan.add("fe", 3)
+	main.character_plan.add("forca", 5)
+	main.character_plan.add("fe", 5)
 	main._on_plan_confirmed(main.character_plan.points.duplicate(true), main.character_plan.derived_class())
 	await get_tree().process_frame
 	var player := main._current_arena.get_node("Player")
@@ -125,8 +125,8 @@ func test_resume_skips_plan() -> void:
 	add_child_autofree(main)
 	for i in range(6):
 		await get_tree().process_frame
-	main.character_plan.add("forca", 3)
-	main.character_plan.add("fe", 3)
+	main.character_plan.add("forca", 5)
+	main.character_plan.add("fe", 5)
 	main._on_plan_confirmed(main.character_plan.points.duplicate(true), main.character_plan.derived_class())
 	await get_tree().process_frame
 	main.queue_free()

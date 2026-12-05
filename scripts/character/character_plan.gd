@@ -109,7 +109,7 @@ func derived_class() -> String:
 		if satisfied and sum > best_sum:
 			best_sum = sum
 			best_id = str(class_entry.get("id", ""))
-	return best_id if best_id != "" else "aventureiro"
+	return best_id if best_id != "" else "andarilho"
 
 
 func class_definition() -> Dictionary:

@@ -32,7 +32,7 @@ func test_plan_round_trip() -> void:
 	var catalog := CharacterPlanCatalog.load_default()
 	var plan := CharacterPlan.new(catalog)
 	plan.set_pool(10)
-	plan.set_points({"forca": 3, "fe": 3})
+	plan.set_points({"forca": 5, "fe": 5})
 	var data := plan.to_dict()
 	assert_eq(str(data.get("class_id", "")), "paladino")
 	var restored := CharacterPlan.new(catalog)

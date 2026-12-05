@@ -268,7 +268,7 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Mana**: novo `ManaComponent` (base 50, regen 4/s, `spend/depleted/refill`) no jogador + barra no HUD; as habilidades da feature 003 passam a consumir quando T20 for implementado.
 - **Distribuição de pontos**: `character_plan.tscn` agora usa o **painel de atributos** (filete/ornamentos da folha; interior escurecido para receber as linhas dinâmicas) e a **placa de pedra** com o retrato da classe, requisitos, descrição e kit; banner da folha virou o botão "Confirmar". 7 atributos (Vigor, Força, Resistência, Fé, Inteligência, Destreza, Sorte) com barra de 10 pips e +/−. **Corrigido o +/−**: a folha traz o `+` à esquerda e o `−` à direita; os recortes estavam invertidos (agora `+` soma e `−` subtrai, com teste de comportamento). Também corrigido o fluxo de confirmação com sobra de pontos.
 - **Arte de classe**: `IconCatalog` mapeia os IDs do protótipo (`guerreiro/arqueiro/elemental`) para a arte equivalente (`barbaro/cacador/mago`) enquanto os IDs do design não migram; o retrato/kit do HUD e do construtor funcionam para todas as classes atuais.
-- **Pendência de dados**: o `character_plan.json` já tem os **7 atributos**, mas ainda as **6 classes do protótipo** (o design tem 8 especializadas + Andarilho); falta migrar classes/requisitos. Os dois atributos novos têm limiares de stamina/bloqueio (Resistência) e crítico (Sorte).
+- **Dados**: o `character_plan.json` tem os **7 atributos**; as classes-protótipo foram **migradas para as 8 do design + Andarilho** (ver seção “Classes do design com 10 pontos exatos”).
 - **Testes**: 78/78 (1639 asserts) — barra do chefe, alias de arte, sobra de pontos e comportamento +/−; capturas em `assets/characters/_extract/hud.jpg` e `plan_panel.jpg`.
 
 ### Seleção de arma desativada (2026-12-05)
@@ -301,8 +301,8 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 
 - **Sem spoiler**: durante a distribuição a classe não aparece. A placa mostra **“?”**, “Classe desconhecida” e a dica de que a classe será revelada ao confirmar; o kit e o brasão ficam escondidos. O preview “Armas/Ramos” foi removido e os tooltips dos atributos mostram apenas “ramo/arma/bônus” sem nomes.
 - **Revelação**: ao confirmar (e aceitar sobra de pontos, se houver), o construtor some e abre o painel **“O destino escolheu”** com o brasão, nome da classe, requisitos (nomes dos atributos), descrição e kit; o botão **“Entrar na arena”** (banner) segue para o jogo.
-- **Brasão no círculo**: o crest do HUD cresceu para preencher o buraco redondo do retrato (104 px) e o crest da barra de habilidades foi para 58 px.
-- Capturas: `plan_mystery.jpg`, `plan_reveal.jpg` e `hud_crest.jpg`.
+- **Brasão no círculo**: o crest do HUD preenche o buraco redondo do retrato (76 px no HUD compacto; 41 na barra de habilidades).
+- Capturas: `plan_mystery.jpg`, `plan_reveal.jpg`, `reveal_andarilho.jpg` e `hud_crest.jpg`.
 - Testes: 79/79 (1645 asserts).
 
 ### HUD compacto (2026-12-05)
@@ -312,3 +312,13 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Barra do chefe**: 560×110 → **480×94**, mantida entre o jogador e a barra de habilidades.
 - **Frascos** em 16px e botão **“? Controles (F1)”** em 188×40 (fonte 13).
 - Captura: `assets/characters/_extract/hud_small.jpg`. Testes: 79/79 (1645 asserts).
+
+### Classes do design com 10 pontos exatos (2026-12-05)
+
+- **Causa do bug**: 10 Força virava "Guerreiro" porque o `character_plan.json` ainda tinha as 6 classes-protótipo (Guerreiro = Força 4 etc.).
+- **Dados**: substituídas pelas **8 classes do design + Andarilho**, com requisitos exatos (soma 10):
+  - **Bárbaro** 5 Vigor + 5 Força · **Caçador** 5 Resistência + 5 Destreza · **Mago** 6 Inteligência + 4 Destreza · **Bruxo** 4 Inteligência + 4 Fé + 2 Força · **Necromante** 3 Inteligência + 3 Fé + 2 Força + 2 Destreza · **Paladino** 5 Força + 5 Fé · **Assassino** 4 Destreza + 3 Força + 3 Inteligência · **Bardo** 5 Inteligência + 5 Sorte.
+  - Grants de armas/ramos/efeitos por classe; **Andarilho** é o fallback (`requires {}`) e `derived_class()` devolve `andarilho` quando ninguém é satisfeito.
+- **Resultado**: 10 em um único atributo **não** forma classe especializada → **Andarilho**. "Guerreiro" agora é apenas um **ramo** da árvore, não uma classe.
+- Capturas: `reveal_andarilho.jpg` (10 Força) e `plan_reveal.jpg` (5 Força + 5 Fé = Paladino).
+- Testes: 80/80 (1664 asserts).

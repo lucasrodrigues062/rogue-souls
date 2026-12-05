@@ -16,13 +16,20 @@ func _plan(points: Dictionary, pool: int = 10) -> CharacterPlan:
 
 
 func test_paladin_from_strength_and_faith() -> void:
-	var plan := _plan({"forca": 3, "fe": 3})
-	assert_eq(plan.derived_class(), "paladino", "combinação Força+Fé gera Paladino")
+	var plan := _plan({"forca": 5, "fe": 5})
+	assert_eq(plan.derived_class(), "paladino", "Força 5 + Fé 5 gera Paladino")
 
 
-func test_mono_attribute_yields_base_class() -> void:
-	var plan := _plan({"forca": 4})
-	assert_eq(plan.derived_class(), "guerreiro")
+func test_barbarian_from_vigor_and_strength() -> void:
+	var plan := _plan({"vigor": 5, "forca": 5})
+	assert_eq(plan.derived_class(), "barbaro", "Vigor 5 + Força 5 gera Bárbaro")
+
+
+func test_ten_in_one_attribute_falls_back() -> void:
+	var plan := _plan({"forca": 10})
+	assert_eq(plan.derived_class(), "andarilho", "10 em Força não forma classe especializada")
+	var vigor := _plan({"vigor": 10})
+	assert_eq(vigor.derived_class(), "andarilho", "10 em Vigor também cai no Andarilho")
 
 
 func test_no_class_yields_fallback() -> void:
@@ -35,14 +42,16 @@ func test_no_class_yields_fallback() -> void:
 
 
 func test_deterministic_tie_uses_data_order() -> void:
-	# necromante (int3+vig3) e elemental (int3+des3) somam 6 — vence o primeiro
-	var plan := _plan({"inteligencia": 3, "vigor": 3, "destreza": 3})
-	assert_eq(plan.derived_class(), "necromante")
-	var other := _plan({"inteligencia": 3, "vigor": 3, "destreza": 3})
+	# pool 15: int4+fe4+forca2+destreza2 satisfaz bruxo e necromante; vence bruxo (ordem)
+	var plan := _plan({"inteligencia": 4, "fe": 4, "forca": 2, "destreza": 2}, 15)
+	assert_eq(plan.derived_class(), "bruxo")
+	var other := _plan({"inteligencia": 4, "fe": 4, "forca": 2, "destreza": 2}, 15)
 	assert_eq(other.derived_class(), plan.derived_class(), "mesmo plano => mesma classe")
 
 
-func test_combination_beats_mono_requirement_sum() -> void:
-	# forca4+fe3: guerreiro (soma 4) vs paladino (soma 6) -> paladino
-	var plan := _plan({"forca": 4, "fe": 3})
-	assert_eq(plan.derived_class(), "paladino")
+func test_exact_requirements_are_needed() -> void:
+	# perto de Paladino, mas sem Fé 5 -> nenhuma classe especializada
+	var almost := _plan({"forca": 5, "fe": 4, "destreza": 1})
+	assert_eq(almost.derived_class(), "andarilho")
+	var exact := _plan({"forca": 5, "fe": 5})
+	assert_eq(exact.derived_class(), "paladino")
