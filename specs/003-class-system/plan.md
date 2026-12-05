@@ -270,3 +270,10 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Arte de classe**: `IconCatalog` mapeia os IDs do protótipo (`guerreiro/arqueiro/elemental`) para a arte equivalente (`barbaro/cacador/mago`) enquanto os IDs do design não migram; o retrato/kit do HUD e do construtor funcionam para todas as classes atuais.
 - **Pendência de dados**: o `character_plan.json` já tem os **7 atributos**, mas ainda as **6 classes do protótipo** (o design tem 8 especializadas + Andarilho); falta migrar classes/requisitos. Os dois atributos novos têm limiares de stamina/bloqueio (Resistência) e crítico (Sorte).
 - **Testes**: 78/78 (1639 asserts) — barra do chefe, alias de arte, sobra de pontos e comportamento +/−; capturas em `assets/characters/_extract/hud.jpg` e `plan_panel.jpg`.
+
+### Seleção de arma desativada (2026-12-05)
+
+- A escolha de arma antes da run foi **cancelada por enquanto**: `main.tscn` não instancia mais `WeaponSelect` e o `GameFlow` não abre a tela. Ao confirmar o plano (ou retomar), `_apply_weapon_to_player()` aplica a **arma padrão** (`WeaponCatalog.DEFAULT_WEAPON`, Espada Longa).
+- `scenes/ui/weapon_select.tscn` + script + `WeaponCatalog` continuam no repositório para uma reativação futura; o construtor segue mostrando as armas liberadas como informação.
+- Teste atualizado: nova tentativa abre o construtor, confirma e o jogador entra com a arma padrão, sem menu intermediário. Captura: `assets/characters/_extract/no_weapon_select.jpg`.
+- Testes: 78/78 (1637 asserts).

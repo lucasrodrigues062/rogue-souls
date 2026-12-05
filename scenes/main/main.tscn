@@ -1,11 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_flow.gd" id="1_flow"]
 [ext_resource type="PackedScene" path="res://scenes/rooms/arena_test.tscn" id="2_arena"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="3_gameover"]
 [ext_resource type="PackedScene" path="res://scenes/ui/route_choice.tscn" id="4_route"]
 [ext_resource type="PackedScene" path="res://scenes/ui/skill_tree.tscn" id="5_skills"]
-[ext_resource type="PackedScene" path="res://scenes/ui/weapon_select.tscn" id="6_weapons"]
 [ext_resource type="PackedScene" path="res://scenes/ui/tutorial.tscn" id="7_tutorial"]
 [ext_resource type="PackedScene" path="res://scenes/ui/character_plan.tscn" id="8_plan"]
 
@@ -23,8 +22,6 @@ script = ExtResource("1_flow")
 [node name="RouteChoice" parent="UI" instance=ExtResource("4_route")]
 
 [node name="SkillTree" parent="UI" instance=ExtResource("5_skills")]
-
-[node name="WeaponSelect" parent="UI" instance=ExtResource("6_weapons")]
 
 [node name="Tutorial" parent="UI" instance=ExtResource("7_tutorial")]
 

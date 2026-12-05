@@ -57,9 +57,6 @@ func _process(_delta: float) -> bool:
 		var plan: Variant = _main.get("character_plan")
 		if plan != null:
 			_main._on_plan_confirmed(plan.points.duplicate(true), plan.derived_class())
-	if _play and _frames == 70 and _main != null:
-		if _main.get("weapon_select") != null and _main.weapon_select.visible:
-			_main._on_weapon_selected("sword_long")
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

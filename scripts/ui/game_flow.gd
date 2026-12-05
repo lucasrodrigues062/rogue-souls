@@ -21,7 +21,6 @@ var _current_arena: Node = null
 @onready var game_over: CanvasLayer = $UI/GameOver
 @onready var route_choice: CanvasLayer = $UI/RouteChoice
 @onready var skill_tree: CanvasLayer = $UI/SkillTree
-@onready var weapon_select: CanvasLayer = $UI/WeaponSelect
 @onready var tutorial: CanvasLayer = $UI/Tutorial
 @onready var character_plan_screen: CanvasLayer = $UI/CharacterPlan
 
@@ -30,7 +29,6 @@ var plan_catalog: CharacterPlanCatalog = null
 var character_plan: CharacterPlan = null
 var selected_weapon: String = WeaponCatalog.DEFAULT_WEAPON
 var settings: SettingsManager = null
-var _weapon_shown: bool = false
 
 
 func _ready() -> void:
@@ -50,11 +48,8 @@ func _ready() -> void:
 	screens["game_over"] = game_over
 	screens["route_choice"] = route_choice
 	screens["skill_tree"] = skill_tree
-	screens["weapon_select"] = weapon_select
 	route_choice.route_selected.connect(_on_route_selected)
 	skill_tree.setup(skill_catalog, allocator)
-	weapon_select.setup(weapon_catalog)
-	weapon_select.weapon_selected.connect(_on_weapon_selected)
 	plan_catalog = CharacterPlanCatalog.load_default()
 	character_plan_screen.setup(plan_catalog, weapon_catalog, skill_catalog)
 	character_plan_screen.plan_confirmed.connect(_on_plan_confirmed)
@@ -62,19 +57,10 @@ func _ready() -> void:
 	call_deferred("start_run")
 
 
+## Seleção de arma foi cancelada por enquanto: a run usa a arma padrão.
 func _on_weapon_selected(weapon_id: String) -> void:
-	# FR-018: arma escolhida antes da run; persiste entre tentativas
 	selected_weapon = weapon_id
-	var unlocked: Array = progress.get("unlocked_weapons", [])
-	if not unlocked.has(weapon_id):
-		unlocked.append(weapon_id)
-	progress["unlocked_weapons"] = unlocked
-	_save_now()
 	_apply_weapon_to_player()
-	if run.is_active():
-		weapon_select.close()
-	else:
-		start_run() # selection happened before the run began
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -172,7 +158,7 @@ func start_run() -> void:
 			_open_character_plan()
 		else:
 			_apply_build_to_player() # reaplica a classe/efeitos restaurados
-			_maybe_open_weapon_select()
+			_apply_weapon_to_player()
 	else:
 		_open_character_plan() # T015: plano antes da seleção de arma
 	# Tutorial de controles: mostra uma vez na primeira execução (a sala de
@@ -211,7 +197,7 @@ func _on_plan_confirmed(points: Dictionary, _class_id: String) -> void:
 	_set_gameplay_paused(false)
 	_apply_plan_to_run()
 	_apply_build_to_player() # aplica classe/efeitos do plano recém-confirmado
-	_maybe_open_weapon_select()
+	_apply_weapon_to_player() # arma padrão (seleção de arma cancelada por enquanto)
 
 
 func _restore_plan_from_run() -> void:
@@ -233,19 +219,6 @@ func _apply_plan_to_run() -> void:
 		allocator.set_available_branches([])
 	else:
 		allocator.set_available_branches(character_plan.available_branches())
-
-
-func _maybe_open_weapon_select() -> void:
-	if not _weapon_shown:
-		# FR-018: escolha de arma antes da run (sala de entrada é segura)
-		_weapon_shown = true
-		weapon_select.open(_plan_weapon_unlocks())
-
-
-func _plan_weapon_unlocks() -> Array:
-	if character_plan == null:
-		return []
-	return character_plan.unlocked_weapons()
 
 
 ## Nós que efetivamente aplicam nesta tentativa (ramo disponível no plano).

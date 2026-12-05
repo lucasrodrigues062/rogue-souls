@@ -20,7 +20,7 @@ func test_branch_gating_denies_nodes() -> void:
 	assert_true(allocator.can_unlock("guer_01"), "ramo disponível permite nó")
 
 
-func test_new_run_opens_plan_before_weapon_select() -> void:
+func test_new_run_opens_plan_and_applies_default_weapon() -> void:
 	SaveManager.wipe()
 	var main := load("res://scenes/main/main.tscn").instantiate() as GameFlow
 	add_child_autofree(main)
@@ -28,11 +28,12 @@ func test_new_run_opens_plan_before_weapon_select() -> void:
 		await get_tree().process_frame
 	assert_not_null(main.character_plan, "plano criado na nova tentativa")
 	assert_true(main.character_plan_screen.visible, "tela do plano aberta")
-	assert_false(main.weapon_select.visible, "seleção de arma espera o plano")
 	main._on_plan_confirmed(main.character_plan.points.duplicate(true), main.character_plan.derived_class())
 	await get_tree().process_frame
 	assert_false(main.character_plan_screen.visible, "plano fecha ao confirmar")
-	assert_true(main.weapon_select.visible, "seleção de arma abre após confirmar")
+	var player := main._current_arena.get_node("Player")
+	var attacks := player.get_node("Attacks") as AttackSystem
+	assert_eq(attacks.current_weapon_id, WeaponCatalog.DEFAULT_WEAPON, "arma padrão aplicada sem menu")
 
 
 func test_confirmed_plan_applies_class_to_player() -> void:
@@ -110,7 +111,6 @@ func test_resume_without_plan_opens_builder() -> void:
 		await get_tree().process_frame
 	assert_true(main.run.is_active(), "tentativa retomada")
 	assert_true(main.character_plan_screen.visible, "sem plano no snapshot -> construtor abre")
-	assert_false(main.weapon_select.visible, "seleção de arma espera o construtor")
 
 
 func test_resume_skips_plan() -> void:
