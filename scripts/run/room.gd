@@ -81,6 +81,8 @@ func _spawn(scene_path: String, id: String, pos: Vector2) -> void:
 	health.died.connect(_on_enemy_died)
 	alive_add()
 	spawns.add_child(enemy)
+	if path == BOSS_SCENE:
+		enemy.add_to_group("boss")
 
 
 func _boss_id() -> String:

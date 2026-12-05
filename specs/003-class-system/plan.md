@@ -260,3 +260,13 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Fluxo**: **Novo Jogo** limpa só `active_run` (progressão permanente fica) e carrega `main.tscn`; **Continuar** só habilita com tentativa em andamento e retoma; **Como Jogar** abre painel de controles; **Sair** encerra; confirmação antes de descartar tentativa ativa; foco inicial e navegação por teclado/gamepad; fade de entrada.
 - **Validação**: fluxo Novo Jogo → construtor capturado em `assets/characters/_extract/menu_flow_plan.jpg`; capturas do menu/ajuda/confirmação em `menu.jpg`, `menu_help.jpg`, `menu_confirm.jpg`.
 - **Testes**: `test_main_menu.gd` (continuar habilitado/desabilitado, limpeza de `active_run` preservando progresso, modais); 73/73 (1609 asserts).
+
+### HUD + distribuição de pontos com as folhas de UI (2026-12-05)
+
+- **Extração**: `tools/extract_menu.ps1` + `tools/pipelines/ui_hud.json` geram `assets/ui/hud/` (retrato com furo transparente, barras de vida/mana/stamina + versões "vazias" escurecidas, barra de habilidades, barra do chefe) e `tools/pipelines/ui_plan.json` gera `assets/ui/plan/` (7 ícones de atributo, +/−, barra de 10 slots, retrato e banner). O script ganhou `hole_from` (furo interno por flood fill) e as variantes dessaturadas.
+- **HUD**: `scenes/ui/hud.tscn` + `hud.gd` usam o retrato (crest da classe), 3 `TextureProgressBar` (vida/mana/stamina), a barra de habilidades com os ícones do kit, frasco e a **barra do chefe** (nó no grupo `boss`, some na morte). Fluxo real validado com `--play` no `capture_main`.
+- **Mana**: novo `ManaComponent` (base 50, regen 4/s, `spend/depleted/refill`) no jogador + barra no HUD; as habilidades da feature 003 passam a consumir quando T20 for implementado.
+- **Distribuição de pontos**: `character_plan.tscn` reorganizado em duas colunas — banner "Distribuição de Pontos", 5 atributos com ícone/barra de 10 pips/+ − (os 7 ícones já estão prontos), retrato da classe, requisitos/descrição, kit e botão-banner "Confirmar". Corrigido o fluxo de confirmação com sobra de pontos (o botão ficava desabilitado e o aviso era inalcançável).
+- **Arte de classe**: `IconCatalog` mapeia os IDs do protótipo (`guerreiro/arqueiro/elemental`) para a arte equivalente (`barbaro/cacador/mago`) enquanto os IDs do design não migram; o retrato/kit do HUD e do construtor funcionam para todas as classes atuais.
+- **Pendência de dados**: o `character_plan.json` ainda define **5 atributos e 6 classes**; a tela e os ícones já suportam os **7 atributos / 8 classes** do design (feature 003) — falta migrar os dados/requisitos.
+- **Testes**: 77/77 (1627 asserts) — novos `test_hud.gd` (barra do chefe), alias de arte e confirmação com sobra; capturas em `assets/characters/_extract/hud.jpg` e `plan.jpg`.

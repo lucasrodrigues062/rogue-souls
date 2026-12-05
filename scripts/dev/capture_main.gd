@@ -8,6 +8,7 @@ var _output := "user://capture_main.png"
 var _target_frames := 120
 var _main: Node = null
 var _plan_arg := ""
+var _play := false
 
 
 func _initialize() -> void:
@@ -18,6 +19,8 @@ func _initialize() -> void:
 			wipe = true
 		elif arg == "--no-tutorial":
 			skip_tutorial = true
+		elif arg == "--play":
+			_play = true
 		elif arg.begins_with("--plan="):
 			_plan_arg = arg.substr(7)
 		else:
@@ -50,6 +53,13 @@ func _process(_delta: float) -> bool:
 		if plan != null:
 			plan.set_points(parsed)
 			_main.character_plan_screen.open(plan)
+	if _play and _frames == 55 and _main != null:
+		var plan: Variant = _main.get("character_plan")
+		if plan != null:
+			_main._on_plan_confirmed(plan.points.duplicate(true), plan.derived_class())
+	if _play and _frames == 70 and _main != null:
+		if _main.get("weapon_select") != null and _main.weapon_select.visible:
+			_main._on_weapon_selected("sword_long")
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/hitbox.tscn" id="8_hit"]
 [ext_resource type="Script" path="res://scripts/render/actor_visual.gd" id="9_visual"]
 [ext_resource type="Script" path="res://scripts/render/player_glow.gd" id="10_glow"]
+[ext_resource type="Script" path="res://scripts/combat/mana_component.gd" id="11_mana"]
 
 [sub_resource type="CircleShape2D" id="shape_body"]
 radius = 0.4
@@ -39,6 +40,9 @@ script = ExtResource("2_health")
 
 [node name="Stamina" type="Node" parent="."]
 script = ExtResource("3_stamina")
+
+[node name="Mana" type="Node" parent="."]
+script = ExtResource("11_mana")
 
 [node name="Dodge" type="Node" parent="."]
 script = ExtResource("4_dodge")

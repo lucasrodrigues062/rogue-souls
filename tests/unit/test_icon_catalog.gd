@@ -15,3 +15,11 @@ func test_crests_and_skill_icons_load() -> void:
 func test_missing_icons_are_null() -> void:
 	assert_null(IconCatalog.crest("inexistente"), "classe sem arte -> null")
 	assert_null(IconCatalog.skill_icon("inexistente", "s1"), "skill sem arte -> null")
+
+
+func test_legacy_class_ids_use_equivalent_art() -> void:
+	for class_id in ["guerreiro", "arqueiro", "elemental"]:
+		assert_not_null(IconCatalog.crest(class_id), "arte emprestada para %s" % class_id)
+		assert_not_null(IconCatalog.skill_icon(class_id, "ult"), "kit emprestado para %s" % class_id)
+	assert_eq(IconCatalog.art_class("guerreiro"), "barbaro")
+	assert_eq(IconCatalog.art_class("paladino"), "paladino")

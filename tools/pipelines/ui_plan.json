@@ -1,0 +1,18 @@
+{
+  "sheet": "menus_assets/elementos_distribuicao_pontos.jpg",
+  "out_dir": "assets/ui/plan",
+  "props": [
+    { "name": "icon_vigor",        "box": [1308, 117, 224, 229], "trim": true },
+    { "name": "icon_forca",        "box": [1583, 117, 223, 229], "trim": true },
+    { "name": "icon_resistencia",  "box": [1859, 118, 223, 228], "trim": true },
+    { "name": "icon_fe",           "box": [1308, 394, 224, 228], "trim": true },
+    { "name": "icon_inteligencia", "box": [1583, 394, 224, 228], "trim": true },
+    { "name": "icon_destreza",     "box": [1858, 394, 223, 229], "trim": true },
+    { "name": "icon_sorte",        "box": [245, 1182, 145, 160], "trim": true },
+    { "name": "btn_minus",         "box": [1301, 748, 171, 172], "trim": true },
+    { "name": "btn_plus",          "box": [1483, 748, 171, 172], "trim": true },
+    { "name": "bar_points",        "box": [1288, 955, 824, 145], "trim": true },
+    { "name": "portrait",          "box": [2174, 55, 470, 500], "trim": true, "hole_from": [236, 235] },
+    { "name": "banner",            "box": [1322, 1216, 1290, 269], "trim": true }
+  ]
+}

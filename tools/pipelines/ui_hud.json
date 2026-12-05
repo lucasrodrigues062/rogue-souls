@@ -1,0 +1,16 @@
+{
+  "sheet": "menus_assets/elementos_hud.jpg",
+  "out_dir": "assets/ui/hud",
+  "props": [
+    { "name": "portrait_frame", "box": [94, 84, 400, 460], "trim": true, "hole_from": [186, 226] },
+    { "name": "bar_health",     "box": [430, 150, 820, 140], "trim": true },
+    { "name": "bar_mana",       "box": [440, 260, 780, 140], "trim": true },
+    { "name": "bar_stamina",    "box": [420, 370, 780, 145], "trim": true },
+    { "name": "bar_health_under",  "box": [430, 150, 820, 140], "trim": true, "desaturate": 0.7, "darken": 0.72 },
+    { "name": "bar_mana_under",    "box": [440, 260, 780, 140], "trim": true, "desaturate": 0.7, "darken": 0.72 },
+    { "name": "bar_stamina_under", "box": [420, 370, 780, 145], "trim": true, "desaturate": 0.7, "darken": 0.72 },
+    { "name": "ability_bar",    "box": [420, 950, 1930, 540], "trim": true },
+    { "name": "boss_bar",       "box": [560, 605, 1530, 320], "trim": true },
+    { "name": "boss_bar_under", "box": [560, 605, 1530, 320], "trim": true, "desaturate": 0.7, "darken": 0.72 }
+  ]
+}

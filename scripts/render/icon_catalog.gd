@@ -8,17 +8,30 @@ extends RefCounted
 const CLASS_ICON_PATH := "res://assets/icons/classes/%s_crest.png"
 const SKILL_ICON_PATH := "res://assets/icons/skills/%s_%s.png"
 
+## Classes do protótipo do plano (guerreiro/arqueiro/elemental) usam a arte das
+## classes equivalentes do design (barbaro/cacador/mago) até a migração dos IDs
+## da feature 003.
+const ART_ALIASES := {
+	"guerreiro": "barbaro",
+	"arqueiro": "cacador",
+	"elemental": "mago",
+}
+
+
+static func art_class(class_id: String) -> String:
+	return str(ART_ALIASES.get(class_id, class_id))
+
 
 static func crest(class_id: String) -> Texture2D:
-	return _load(CLASS_ICON_PATH % class_id)
+	return _load(CLASS_ICON_PATH % art_class(class_id))
 
 
 static func skill_icon(class_id: String, slot: String) -> Texture2D:
-	return _load(SKILL_ICON_PATH % [class_id, slot])
+	return _load(SKILL_ICON_PATH % [art_class(class_id), slot])
 
 
 static func has_class_icons(class_id: String) -> bool:
-	return ResourceLoader.exists(CLASS_ICON_PATH % class_id)
+	return ResourceLoader.exists(CLASS_ICON_PATH % art_class(class_id))
 
 
 static func _load(path: String) -> Texture2D:

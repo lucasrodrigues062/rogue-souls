@@ -210,6 +210,7 @@ func _on_plan_confirmed(points: Dictionary, _class_id: String) -> void:
 	_save_now()
 	_set_gameplay_paused(false)
 	_apply_plan_to_run()
+	_apply_build_to_player() # aplica classe/efeitos do plano recém-confirmado
 	_maybe_open_weapon_select()
 
 

@@ -35,6 +35,38 @@ func test_new_run_opens_plan_before_weapon_select() -> void:
 	assert_true(main.weapon_select.visible, "seleção de arma abre após confirmar")
 
 
+func test_confirmed_plan_applies_class_to_player() -> void:
+	SaveManager.wipe()
+	var main := load("res://scenes/main/main.tscn").instantiate() as GameFlow
+	add_child_autofree(main)
+	for i in range(6):
+		await get_tree().process_frame
+	main.character_plan.add("forca", 3)
+	main.character_plan.add("fe", 3)
+	main._on_plan_confirmed(main.character_plan.points.duplicate(true), main.character_plan.derived_class())
+	await get_tree().process_frame
+	var player := main._current_arena.get_node("Player")
+	assert_eq(str(player.get("class_id")), "paladino", "classe aplicada ao jogador ao confirmar")
+
+
+func test_confirm_with_leftover_needs_second_click() -> void:
+	SaveManager.wipe()
+	var main := load("res://scenes/main/main.tscn").instantiate() as GameFlow
+	add_child_autofree(main)
+	for i in range(6):
+		await get_tree().process_frame
+	var screen := main.character_plan_screen
+	assert_true(screen.visible, "construtor aberto")
+	screen._on_confirm() # 0 de 10 pontos: pede confirmação explícita
+	await get_tree().process_frame
+	assert_true(screen.visible, "não confirma com sobra no primeiro clique")
+	assert_true(bool(screen.get("_allow_leftover")), "sobra liberada após aviso")
+	assert_true(screen.confirm_button.text.contains("restantes"), "texto avisa a sobra")
+	screen._on_confirm()
+	await get_tree().process_frame
+	assert_false(screen.visible, "segundo clique confirma e fecha")
+
+
 func test_resume_without_plan_opens_builder() -> void:
 	SaveManager.wipe()
 	SaveManager.save_game({

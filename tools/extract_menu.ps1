@@ -30,7 +30,7 @@ public static class MenuExtractor {
 
     public static string Extract(string sheetPath, string outDir, string name,
                                  int x, int y, int w, int h, bool trim,
-                                 double desat, double darken) {
+                                 double desat, double darken, int holeX, int holeY) {
         using (Bitmap sheet = new Bitmap(sheetPath)) {
             bg = sheet.GetPixel(2, 2);
             Rectangle r = new Rectangle(x, y, w, h);
@@ -72,6 +72,34 @@ public static class MenuExtractor {
                         if (visited[ni]) continue;
                         visited[ni] = true;
                         stack[sp++] = ni;
+                    }
+                }
+                // 1b) furo interno (ex.: centro do retrato), se pedido
+                if (holeX >= 0 && holeY >= 0 && holeX < crop.Width && holeY < crop.Height) {
+                    int start = holeY * crop.Width + holeX;
+                    if (Dist(crop.GetPixel(holeX, holeY), bg) < T) {
+                        bool[] seen = new bool[crop.Width * crop.Height];
+                        sp = 0;
+                        stack[sp++] = start;
+                        seen[start] = true;
+                        while (sp > 0) {
+                            int cur = stack[--sp];
+                            int cx = cur % crop.Width;
+                            int cy = cur / crop.Width;
+                            if (Dist(crop.GetPixel(cx, cy), bg) >= T) continue;
+                            bgMask[cur] = true;
+                            int[] nx = { cx - 1, cx + 1, cx, cx };
+                            int[] ny = { cy, cy, cy - 1, cy + 1 };
+                            for (int k = 0; k < 4; k++) {
+                                int px2 = nx[k];
+                                int py2 = ny[k];
+                                if (px2 < 0 || py2 < 0 || px2 >= crop.Width || py2 >= crop.Height) continue;
+                                int ni = py2 * crop.Width + px2;
+                                if (seen[ni]) continue;
+                                seen[ni] = true;
+                                stack[sp++] = ni;
+                            }
+                        }
                     }
                 }
                 // 2) aplica alfa + variante (disabled = dessatura/escurece)
@@ -127,7 +155,13 @@ foreach ($prop in $cfg.props) {
   if ($null -ne $prop.desaturate) { $desat = [double]$prop.desaturate }
   $darken = 0.0
   if ($null -ne $prop.darken) { $darken = [double]$prop.darken }
+  $holeX = -1
+  $holeY = -1
+  if ($null -ne $prop.hole_from) {
+    $holeX = [int]$prop.hole_from[0]
+    $holeY = [int]$prop.hole_from[1]
+  }
   $line = [MenuExtractor]::Extract($sheetPath, $outDir, $prop.name,
-    [int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3], $trim, $desat, $darken)
+    [int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3], $trim, $desat, $darken, $holeX, $holeY)
   Write-Output $line
 }

@@ -1,9 +1,17 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
-
-[sub_resource type="StyleBoxFlat" id="style_bar"]
-bg_color = Color(0.1, 0.1, 0.1, 0.7)
+[ext_resource type="Texture2D" path="res://assets/ui/hud/portrait_frame.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_health.png" id="3_health"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_health_under.png" id="4_health_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_mana.png" id="5_mana"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_mana_under.png" id="6_mana_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_stamina.png" id="7_stamina"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/bar_stamina_under.png" id="8_stamina_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/ability_bar.png" id="9_ability"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/boss_bar.png" id="10_boss"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud/boss_bar_under.png" id="11_boss_under"]
+[ext_resource type="FontFile" path="res://assets/fonts/CrimsonText-Regular.ttf" id="12_font"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -16,48 +24,127 @@ anchor_bottom = 1.0
 color = Color(0.8, 0.05, 0.05, 1)
 mouse_filter = 2
 
-[node name="ClassMargin" type="MarginContainer" parent="."]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 96.0
-offset_bottom = 96.0
+[node name="PlayerFrame" type="Control" parent="."]
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 514.0
+offset_bottom = 210.0
+mouse_filter = 2
 
-[node name="ClassIcon" type="TextureRect" parent="ClassMargin"]
-layout_mode = 2
+[node name="Crest" type="TextureRect" parent="PlayerFrame"]
+visible = false
+offset_left = 28.0
+offset_top = 43.0
+offset_right = 116.0
+offset_bottom = 131.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-modulate = Color(1, 1, 1, 0.92)
-visible = false
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Portrait" type="TextureRect" parent="PlayerFrame"]
+offset_right = 150.0
+offset_bottom = 177.0
+mouse_filter = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="TextureProgressBar" parent="PlayerFrame"]
+offset_left = 150.0
+offset_top = 12.0
+offset_right = 480.0
+offset_bottom = 70.0
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+texture_under = ExtResource("4_health_under")
+texture_progress = ExtResource("3_health")
+nine_patch_stretch = true
+stretch_margin_left = 34
+stretch_margin_top = 16
+stretch_margin_right = 34
+stretch_margin_bottom = 16
+
+[node name="ManaBar" type="TextureProgressBar" parent="PlayerFrame"]
+offset_left = 155.0
+offset_top = 69.0
+offset_right = 473.0
+offset_bottom = 126.0
+mouse_filter = 2
+max_value = 50.0
+value = 50.0
+texture_under = ExtResource("6_mana_under")
+texture_progress = ExtResource("5_mana")
+nine_patch_stretch = true
+stretch_margin_left = 34
+stretch_margin_top = 16
+stretch_margin_right = 34
+stretch_margin_bottom = 16
+
+[node name="StaminaBar" type="TextureProgressBar" parent="PlayerFrame"]
+offset_left = 160.0
+offset_top = 126.0
+offset_right = 452.0
+offset_bottom = 185.0
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+texture_under = ExtResource("8_stamina_under")
+texture_progress = ExtResource("7_stamina")
+nine_patch_stretch = true
+stretch_margin_left = 34
+stretch_margin_top = 16
+stretch_margin_right = 34
+stretch_margin_bottom = 16
+
+[node name="FlaskLabel" type="Label" parent="."]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -96.0
-offset_right = 316.0
-offset_bottom = -16.0
+offset_top = -46.0
+offset_right = 216.0
+offset_bottom = -12.0
 grow_vertical = 0
-
-[node name="VBox" type="VBoxContainer" parent="Margin"]
-layout_mode = 2
-
-[node name="HealthBar" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(300, 22)
-layout_mode = 2
-max_value = 100.0
-value = 100.0
-show_percentage = false
-theme_override_styles/background = SubResource("style_bar")
-
-[node name="StaminaBar" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(300, 14)
-layout_mode = 2
-max_value = 100.0
-value = 100.0
-show_percentage = false
-theme_override_styles/background = SubResource("style_bar")
-
-[node name="FlaskLabel" type="Label" parent="Margin/VBox"]
-layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 20
 text = "Frascos: 3"
+
+[node name="BossBar" type="TextureProgressBar" parent="."]
+visible = false
+offset_left = 266.0
+offset_top = 292.0
+offset_right = 886.0
+offset_bottom = 413.0
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+texture_under = ExtResource("11_boss_under")
+texture_progress = ExtResource("10_boss")
+nine_patch_stretch = true
+stretch_margin_left = 60
+stretch_margin_top = 20
+stretch_margin_right = 60
+stretch_margin_bottom = 20
+
+[node name="AbilityBar" type="TextureRect" parent="."]
+offset_left = 226.0
+offset_top = 438.0
+offset_right = 926.0
+offset_bottom = 635.0
+mouse_filter = 2
+texture = ExtResource("9_ability")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icons" type="Control" parent="AbilityBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

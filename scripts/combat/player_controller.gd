@@ -17,6 +17,7 @@ const THRUST_WEAPONS := ["staff_spark"] # armas com animação de estocada (T068
 
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
+@onready var mana: ManaComponent = get_node_or_null("Mana") as ManaComponent
 @onready var dodge: DodgeComponent = $Dodge
 @onready var block: BlockComponent = $Block
 @onready var attacks: AttackSystem = $Attacks
@@ -97,6 +98,8 @@ func _physics_process(delta: float) -> void:
 	block.update(delta)
 	attacks.update(delta)
 	stamina.regen(delta)
+	if mana != null:
+		mana.regen(delta)
 	_handle_actions()
 	_handle_movement(delta)
 	_update_feel(delta)

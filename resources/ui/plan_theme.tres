@@ -1,0 +1,90 @@
+[gd_resource type="Theme" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/plan/banner.png" id="1_banner"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="2_display"]
+[ext_resource type="FontFile" path="res://assets/fonts/CrimsonText-Regular.ttf" id="3_body"]
+
+[sub_resource type="StyleBoxFlat" id="sb_panel"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.06, 0.055, 0.075, 0.985)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.58, 0.44, 0.22, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 24
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_normal"]
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 10.0
+texture = ExtResource("1_banner")
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_hover"]
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 10.0
+texture = ExtResource("1_banner")
+modulate_color = Color(0.82, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_pressed"]
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 10.0
+texture = ExtResource("1_banner")
+modulate_color = Color(0.62, 0.75, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="sb_btn_disabled"]
+content_margin_left = 44.0
+content_margin_top = 10.0
+content_margin_right = 44.0
+content_margin_bottom = 10.0
+texture = ExtResource("1_banner")
+modulate_color = Color(0.45, 0.45, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_focus"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.8, 0.38, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[resource]
+default_font = ExtResource("3_body")
+default_font_size = 16
+Button/colors/font_color = Color(0.95, 0.91, 0.81, 1)
+Button/colors/font_disabled_color = Color(0.58, 0.58, 0.6, 1)
+Button/colors/font_hover_color = Color(0.92, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.03, 0.02, 0.02, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 4
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("2_display")
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_focus")
+Button/styles/hover = SubResource("sb_btn_hover")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_pressed")
+Label/colors/font_color = Color(0.9, 0.88, 0.82, 1)
+Label/fonts/font = ExtResource("3_body")
+PanelContainer/styles/panel = SubResource("sb_panel")
