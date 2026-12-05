@@ -1,0 +1,111 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "skill_dash":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/andarilho/skill_dash_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         430,
+                                                         366
+                                                     ]
+                                      },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/andarilho/idle_00.png",
+                                                   "res://assets/characters/andarilho/idle_01.png",
+                                                   "res://assets/characters/andarilho/idle_02.png"
+                                               ],
+                                    "fps":  4,
+                                    "canvas":  [
+                                                   311,
+                                                   448
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/andarilho/run_00.png",
+                                                  "res://assets/characters/andarilho/run_01.png",
+                                                  "res://assets/characters/andarilho/run_02.png"
+                                              ],
+                                   "fps":  8,
+                                   "canvas":  [
+                                                  399,
+                                                  389
+                                              ]
+                               },
+                       "skill_fire":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/andarilho/skill_fire_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         396,
+                                                         460
+                                                     ]
+                                      },
+                       "skill_ward":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/andarilho/skill_ward_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         581,
+                                                         398
+                                                     ]
+                                      },
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/andarilho/ultimate_00.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       787,
+                                                       515
+                                                   ]
+                                    },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/andarilho/attack_00.png",
+                                                     "res://assets/characters/andarilho/attack_01.png",
+                                                     "res://assets/characters/andarilho/attack_02.png"
+                                                 ],
+                                      "fps":  8,
+                                      "canvas":  [
+                                                     549,
+                                                     483
+                                                 ]
+                                  },
+                       "skill_cast":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/andarilho/skill_cast_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         723,
+                                                         466
+                                                     ]
+                                      },
+                       "skill_aura":  {
+                                          "loop":  true,
+                                          "frames":  [
+                                                         "res://assets/characters/andarilho/skill_aura_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         456,
+                                                         482
+                                                     ]
+                                      }
+                   },
+    "class_id":  "andarilho"
+}

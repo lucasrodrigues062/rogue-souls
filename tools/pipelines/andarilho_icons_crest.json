@@ -1,0 +1,7 @@
+{
+  "sheet": "characters_animations_raw/andarilho_icons.jpg",
+  "out_dir": "assets/icons/classes",
+  "props": [
+    { "name": "andarilho_crest", "box": [50, 396, 652, 821] }
+  ]
+}

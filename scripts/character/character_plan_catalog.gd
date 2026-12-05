@@ -111,7 +111,8 @@ func validate(weapon_catalog: WeaponCatalog = null, skill_catalog: SkillCatalog 
 			errors.append("%s: duplicate class" % cid)
 		seen_classes[cid] = true
 		var requires: Dictionary = class_def_entry.get("requires", {})
-		if requires.is_empty():
+		var is_fallback := bool(class_def_entry.get("is_default_fallback", false))
+		if requires.is_empty() and not is_fallback:
 			errors.append("%s: requires must not be empty" % cid)
 		var total := 0
 		for key in requires:

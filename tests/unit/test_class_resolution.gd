@@ -25,11 +25,13 @@ func test_mono_attribute_yields_base_class() -> void:
 	assert_eq(plan.derived_class(), "guerreiro")
 
 
-func test_no_class_yields_adventurer() -> void:
+func test_no_class_yields_fallback() -> void:
 	var plan := _plan({"vigor": 2})
-	assert_eq(plan.derived_class(), "aventureiro")
+	assert_eq(plan.derived_class(), "andarilho")
 	var definition := plan.class_definition()
-	assert_true(definition.is_empty(), "Aventureiro não tem grants")
+	assert_false(definition.is_empty(), "Andarilho tem definição de fallback")
+	assert_true(bool(definition.get("is_default_fallback", false)), "marcado como fallback")
+	assert_true((definition.get("grants", {}) as Dictionary).is_empty(), "fallback sem grants")
 
 
 func test_deterministic_tie_uses_data_order() -> void:

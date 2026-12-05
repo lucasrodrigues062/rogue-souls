@@ -42,6 +42,8 @@ func test_classes_have_valid_requirements() -> void:
 	var catalog := _catalog()
 	for class_entry in catalog.classes:
 		var requires: Dictionary = class_entry.get("requires", {})
-		assert_false(requires.is_empty(), "%s tem requires" % str(class_entry.get("id", "")))
+		var is_fallback := bool(class_entry.get("is_default_fallback", false))
+		assert_false(requires.is_empty() and not is_fallback,
+			"%s tem requires (ou é fallback)" % str(class_entry.get("id", "")))
 		for key in requires:
 			assert_true(CharacterPlanCatalog.ATTRIBUTE_IDS.has(str(key)), "atributo %s conhecido" % str(key))

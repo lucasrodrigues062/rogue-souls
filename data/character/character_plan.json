@@ -133,6 +133,14 @@
           { "type": "modify_stat", "params": { "stat": "max_health", "add": 10 } }
         ]
       }
+    },
+    {
+      "id": "andarilho",
+      "name": "Andarilho",
+      "description": "Classe padrão atribuída automaticamente quando a distribuição não atende nenhuma classe especializada.",
+      "is_default_fallback": true,
+      "requires": {},
+      "grants": {}
     }
   ]
 }

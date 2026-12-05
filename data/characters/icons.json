@@ -63,6 +63,14 @@
                                     "s1":  "res://assets/icons/skills/cacador_s1.png",
                                     "ult":  "res://assets/icons/skills/cacador_ult.png",
                                     "s3":  "res://assets/icons/skills/cacador_s3.png"
-                                }
+                                },
+                    "andarilho":  {
+                                      "s2":  "res://assets/icons/skills/andarilho_s2.png",
+                                      "s1":  "res://assets/icons/skills/andarilho_s1.png",
+                                      "ult":  "res://assets/icons/skills/andarilho_ult.png",
+                                      "s3":  "res://assets/icons/skills/andarilho_s3.png",
+                                      "crest":  "res://assets/icons/classes/andarilho_crest.png",
+                                      "passive":  "res://assets/icons/skills/andarilho_passive.png"
+                                  }
                 }
 }

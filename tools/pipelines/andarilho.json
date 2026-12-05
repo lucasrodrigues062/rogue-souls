@@ -1,0 +1,18 @@
+{
+  "class_id": "andarilho",
+  "sheet": "characters_animations_raw/andarilho.jpg",
+  "out_dir": "assets/characters/andarilho",
+  "manifest": "data/characters/andarilho.json",
+  "units_per_px": 0.022,
+  "animations": [
+    { "name": "idle",        "fps": 4, "loop": true,  "boxes": [[130, 80, 245, 436], [517, 80, 299, 434], [875, 78, 244, 433]] },
+    { "name": "run",         "fps": 8, "loop": true,  "boxes": [[1502, 125, 330, 377], [1887, 122, 327, 377], [2259, 128, 387, 348]] },
+    { "name": "attack",      "fps": 8, "loop": false, "boxes": [[125, 504, 328, 471], [464, 582, 537, 394], [1014, 602, 442, 379]] },
+    { "name": "skill_cast",  "fps": 8, "loop": false, "boxes": [[1491, 516, 711, 454]] },
+    { "name": "skill_fire",  "fps": 8, "loop": false, "boxes": [[2236, 535, 384, 448]] },
+    { "name": "skill_dash",  "fps": 8, "loop": false, "boxes": [[188, 1074, 418, 354]] },
+    { "name": "skill_ward",  "fps": 8, "loop": false, "boxes": [[752, 1070, 569, 386]] },
+    { "name": "skill_aura",  "fps": 8, "loop": true,  "boxes": [[1419, 1029, 444, 470]] },
+    { "name": "ultimate",    "fps": 8, "loop": true,  "boxes": [[1942, 997, 775, 503]] }
+  ]
+}

@@ -233,3 +233,11 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Correção**: na retomada de tentativa, a build/classe agora é reaplicada ao jogador depois de restaurar o plano (antes o jogador ficava sem classe visual/stats).
 - Andarilho ainda não possui ícones próprios (catálogo retorna `null` e a UI esconde) — arte pendente.
 - Testes: 66/66 (1570 asserts).
+
+### Andarilho completo: ícones + animações + fallback real (2026-12-05)
+
+- **Ícones**: `tools/pipelines/andarilho_icons_*.json` extraem crest + passiva/s1/s2/s3/ultimate de `andarilho_icons.jpg` para `assets/icons/` (caixas obtidas por detecção de componentes); `data/characters/icons.json` inclui a classe.
+- **Animações**: `tools/pipelines/andarilho.json` extrai idle (3), run (3), attack (3), skill_cast, skill_fire, skill_dash, skill_ward, skill_aura e ultimate de `andarilho.jpg` (caixas por componentes) para `assets/characters/andarilho/` + manifesto; `PaintedSpecs` registra a classe (visual pintado no jogo).
+- **Fallback real**: `data/character/character_plan.json` ganha a classe `andarilho` (`is_default_fallback`, `requires {}`, `grants {}`); `CharacterPlan.derived_class()` passa a devolver `andarilho` quando nenhuma especializada é satisfeita (antes `aventureiro`); validação do catálogo permite `requires` vazio só no fallback.
+- Capturas: `assets/characters/_extract/plan_andarilho.jpg` (construtor com Andarilho + ícones) e `andarilho_attack.jpg` (visual pintado).
+- Testes: 66/66 (1586 asserts).

@@ -2,7 +2,7 @@ extends GutTest
 ## Modo pintado (estilo Hades): todos os manifests de classe carregam com
 ## animações e texturas válidas (pipeline de extração em tools/).
 
-const CLASS_IDS := ["barbaro", "assassino", "bardo", "bruxo", "cacador", "mago", "necromante", "paladino"]
+const CLASS_IDS := ["barbaro", "assassino", "bardo", "bruxo", "cacador", "mago", "necromante", "paladino", "andarilho"]
 
 
 func test_all_class_manifests_load() -> void:

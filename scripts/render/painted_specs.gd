@@ -14,6 +14,7 @@ const MANIFESTS := {
 	"mago": "res://data/characters/mago.json",
 	"necromante": "res://data/characters/necromante.json",
 	"paladino": "res://data/characters/paladino.json",
+	"andarilho": "res://data/characters/andarilho.json",
 	"cavaleiro_vazio": "res://data/characters/cavaleiro_vazio.json",
 }
 

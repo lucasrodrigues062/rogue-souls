@@ -1,0 +1,11 @@
+{
+  "sheet": "characters_animations_raw/andarilho_icons.jpg",
+  "out_dir": "assets/icons/skills",
+  "props": [
+    { "name": "andarilho_passive", "box": [788, 260, 485, 469] },
+    { "name": "andarilho_s1", "box": [1389, 260, 547, 469] },
+    { "name": "andarilho_s3", "box": [2092, 260, 546, 469] },
+    { "name": "andarilho_s2", "box": [788, 807, 485, 478] },
+    { "name": "andarilho_ult", "box": [2043, 796, 655, 557] }
+  ]
+}
