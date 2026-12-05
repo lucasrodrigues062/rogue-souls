@@ -438,7 +438,14 @@ func _apply_painted_frame() -> void:
 	_sprite.texture = _painted_texts[_painted_frame]
 	var anim: Dictionary = _painted.get("animations", {}).get(_painted_anim, {})
 	var canvas: Array = anim.get("canvas", [256, 256])
-	var px := float(_painted.get("units_per_px", 0.0185)) * size_mult
+	var px := 0.0
+	var height_units := float(_painted.get("height_units", 0.0))
+	if height_units > 0.0:
+		# altura visual declarada (ex.: chefe de 3 m) — independe do size_mult
+		var source_px := float(_painted.get("source_height_px", float(canvas[1])))
+		px = height_units / maxf(source_px, 1.0)
+	else:
+		px = float(_painted.get("units_per_px", 0.0185)) * size_mult
 	_sprite.scale = Vector2(px, px)
 	_sprite.offset = Vector2(0.0, -(float(canvas[1]) * 0.5 - 6.0))
 	_sprite.flip_h = Iso.project(facing).x < 0.0

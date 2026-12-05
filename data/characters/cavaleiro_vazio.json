@@ -72,5 +72,7 @@
                                                      ]
                                       }
                    },
-    "class_id":  "cavaleiro_vazio"
+    "class_id":  "cavaleiro_vazio",
+    "height_units":  8.3,
+    "source_height_px":  325
 }

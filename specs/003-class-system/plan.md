@@ -222,4 +222,5 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Motor**: `EnemyAI` usa `PaintedSpecs` quando o `enemy_id` tem manifesto (visual pintado); `ActorVisual` mapeia `hurt`/`death` para animações dedicadas, toca one-shots de frame único por tempo e congela a morte no último frame.
 - **Dados**: `data/enemies/enemies.json` adiciona `cavaleiro_vazio` (380 PV, 2 fases em 50%: telegraph ×0,75, velocidade ×1,35, dano ×1,15, recompensa 50); `data/rooms/rooms.json` aponta a sala de chefe para ele (`boss: cavaleiro_vazio`), lido por `room.gd`.
 - **Arena sombria**: `atmosphere.gd.set_darkness()`; salas de chefe ficam mais escuras (0,42/0,40/0,52) que as demais (0,62/0,60/0,72).
-- Testes: 64/64 (1519 asserts).
+- **Altura**: o manifesto do Cavaleiro declara `height_units: 8.3` + `source_height_px: 325`; `ActorVisual` usa a altura declarada (independente do `size_mult` de hitbox) → **3 m** contra ~1,7 m do protagonista (≈1,8×). Preview com `--compare` mostra os dois lado a lado (`assets/characters/_extract/compare_idle.jpg`).
+- Testes: 64/64 (1520 asserts).

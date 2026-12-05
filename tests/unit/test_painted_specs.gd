@@ -32,3 +32,5 @@ func test_enemy_manifest_loads() -> void:
 		assert_true(anims.has(name), "inimigo tem %s" % name)
 		var textures: Array = anims[name].get("textures", [])
 		assert_gt(textures.size(), 0, "%s do inimigo com texturas" % name)
+	# 3 m de altura (1 unidade ≈ 2,77 m de escala visual do protagonista)
+	assert_almost_eq(float(spec.get("height_units", 0.0)), 8.3, 0.2, "altura visual de 3 m")

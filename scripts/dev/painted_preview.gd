@@ -13,6 +13,7 @@ var _t := 0.0
 var _visual: ActorVisual = null
 var _class_id := "barbaro"
 var _cycle: Array = []
+var _compare := false
 
 @onready var label: Label = $UI/Label
 
@@ -26,6 +27,8 @@ func _ready() -> void:
 			_capture_path = arg.substr(10)
 		elif arg.begins_with("--at="):
 			_capture_at_ms = int(float(arg.substr(5)) * 1000.0)
+		elif arg == "--compare":
+			_compare = true
 
 	_visual = get_node("Actor/Visual") as ActorVisual
 	var spec := PaintedSpecs.for_class(_class_id)
@@ -33,6 +36,8 @@ func _ready() -> void:
 		label.text = "manifest de %s não encontrado" % _class_id
 		return
 	_visual.configure_painted(spec)
+	if _compare:
+		_add_compare_actor()
 	var names: Array = spec.get("animations", {}).keys()
 	var preferred := ["idle", "run", "attack"]
 	for n in preferred:
@@ -60,3 +65,20 @@ func _process(delta: float) -> void:
 		img.save_png(_capture_path)
 		print("[capture] ", _capture_path)
 		get_tree().quit()
+
+
+## Adiciona o protagonista (Bárbaro) ao lado para comparação de escala.
+func _add_compare_actor() -> void:
+	var compare_spec := PaintedSpecs.for_class("barbaro")
+	if compare_spec.is_empty():
+		return
+	var actor := Node2D.new()
+	actor.position = Vector2(-4, 4)
+	add_child(actor)
+	var visual := ActorVisual.new()
+	visual.radius = 0.6
+	visual.height = 1.6
+	visual.facing = Vector2(1, -1)
+	actor.add_child(visual)
+	visual.configure_painted(compare_spec)
+	visual.play_painted("idle")
