@@ -83,7 +83,7 @@ func apply_class_kit(p_class_id: String) -> void:
 	class_id = p_class_id
 	if visual == null:
 		return
-	var painted := PaintedSpecs.for_class(p_class_id)
+	var painted := PaintedSpecs.for_class(IconCatalog.art_class(p_class_id))
 	if not painted.is_empty():
 		visual.configure_painted(painted)
 	else:

@@ -277,3 +277,13 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - `scenes/ui/weapon_select.tscn` + script + `WeaponCatalog` continuam no repositório para uma reativação futura; o construtor segue mostrando as armas liberadas como informação.
 - Teste atualizado: nova tentativa abre o construtor, confirma e o jogador entra com a arma padrão, sem menu intermediário. Captura: `assets/characters/_extract/no_weapon_select.jpg`.
 - Testes: 78/78 (1637 asserts).
+
+### Modo arena única: coliseu (2026-12-05)
+
+- **Fluxo**: `RunManager.SINGLE_ARENA` gera um grafo de **uma sala** (`RoomGraph.single_arena`, tipo `arena`, sem saídas); `complete_room` nessa sala encerra a tentativa em **vitória**. Sem escolha de rota/entrada/recompensa até a gameplay evoluir.
+- **Coliseu**: `room.gd` monta a arena — ondas (3 comuns → 4 com elite → chefe + 2 adds), anúncio "ONDA N"/"O CAVALEIRO VAZIO", cura de 20% entre ondas, cerca elíptica invisível (28 segmentos) e atmosfera quente. `ColiseumVisual` desenha areia, arquibancadas, multidão, anéis e emblema central em código; `room_props` ganhou o set `arena` (colunas/braseiros/entulho).
+- **Chefe**: o chefe da onda 3 entra no grupo `boss`; o HUD liga a barra na hora (`bind_boss_to`), não só no `_ready`.
+- **Visual da classe**: `apply_class_kit` resolve o alias de arte (`guerreiro→barbaro`, `arqueiro→cacador`, `elemental→mago`) também no sprite pintado, não só nos ícones.
+- **Câmera/jogador**: no coliseu o jogador começa no centro (0,2), enquadrando a arena.
+- **Testes**: 79/79 (1642 asserts) — novo teste de ponta a ponta das 3 ondas até o chefe/vitória e barra do chefe; captura em `assets/characters/_extract/coliseum_final.jpg`.
+- **Limitações**: inimigos comuns ainda usam os sprites antigos (LPC); o coliseu é arte procedural provisória até uma folha dedicada.

@@ -21,6 +21,8 @@ func _initialize() -> void:
 			skip_tutorial = true
 		elif arg == "--play":
 			_play = true
+		elif arg.begins_with("--frames="):
+			_target_frames = int(arg.substr(9))
 		elif arg.begins_with("--plan="):
 			_plan_arg = arg.substr(7)
 		else:

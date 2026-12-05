@@ -94,6 +94,20 @@ static func _pick_type(rng: RandomNumberGenerator) -> String:
 	return "combate"
 
 
+## Modo simplificado (até a gameplay evoluir): uma única arena-coliseu.
+static func single_arena(p_seed: int) -> RoomGraph:
+	var graph := RoomGraph.new()
+	graph.seed_value = p_seed
+	graph.rooms = [{
+		"index": 0,
+		"stage": 0,
+		"type": "arena",
+		"exits": [],
+		"variant": 0,
+	}]
+	return graph
+
+
 func room_count() -> int:
 	return rooms.size()
 

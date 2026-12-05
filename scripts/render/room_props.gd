@@ -1,6 +1,6 @@
 extends Node2D
 ## Props decorativos do tileset pintado por tipo de sala (entrada, combate,
-## elite, chefe, recompensa), com jitter determinístico por variante e
+## elite, chefe, arena, recompensa), com jitter determinístico por variante e
 ## brilho aditivo tremulante nos braseiros. Puramente visual (sem colisão).
 
 const UNITS_PER_PX := 0.022
@@ -41,6 +41,19 @@ const SETS := {
 		{ "tex": "brazier", "pos": Vector2(12, 8) },
 		{ "tex": "column_tall", "pos": Vector2(-13, 0) },
 		{ "tex": "column_tall", "pos": Vector2(13, 0) },
+	],
+	"arena": [
+		{ "tex": "column_tall", "pos": Vector2(-15, -4) },
+		{ "tex": "column_tall", "pos": Vector2(15, 4) },
+		{ "tex": "column_tall", "pos": Vector2(-4, 15) },
+		{ "tex": "column_tall", "pos": Vector2(4, -15) },
+		{ "tex": "column_small", "pos": Vector2(-13, 9) },
+		{ "tex": "column_small", "pos": Vector2(13, -9) },
+		{ "tex": "brazier", "pos": Vector2(-12, -9) },
+		{ "tex": "brazier", "pos": Vector2(12, 9) },
+		{ "tex": "brazier", "pos": Vector2(-9, 12) },
+		{ "tex": "brazier", "pos": Vector2(9, -12) },
+		{ "tex": "rubble_wall", "pos": Vector2(-6, -13), "scale": 0.8 },
 	],
 	"recompensa": [
 		{ "tex": "plant", "pos": Vector2(-9, -9) },

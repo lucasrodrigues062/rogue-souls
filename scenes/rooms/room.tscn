@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/run/room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/render/iso_camera.gd" id="5_cam"]
 [ext_resource type="Script" path="res://scripts/render/atmosphere.gd" id="6_atmo"]
 [ext_resource type="Script" path="res://scripts/render/room_props.gd" id="7_props"]
+[ext_resource type="Script" path="res://scripts/render/coliseum_visual.gd" id="8_coliseum"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="9_font"]
 
 [sub_resource type="RectangleShape2D" id="wall_h"]
 size = Vector2(36, 1)
@@ -22,6 +24,12 @@ script = ExtResource("1_room")
 z_index = -1000
 script = ExtResource("4_floor")
 size = Vector2(34, 34)
+
+[node name="Coliseum" type="Node2D" parent="."]
+visible = false
+z_index = -1000
+script = ExtResource("8_coliseum")
+radius = 14.0
 
 [node name="Atmosphere" type="Node" parent="."]
 script = ExtResource("6_atmo")
@@ -89,5 +97,30 @@ text = "SAÍDA ABERTA — escolha a próxima porta"
 horizontal_alignment = 1
 font_size = 26
 outline_size = 6
+
+[node name="WaveLayer" type="CanvasLayer" parent="."]
+layer = 7
+
+[node name="WaveLabel" type="Label" parent="WaveLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -190.0
+offset_right = 440.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 54
+text = "ONDA 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]

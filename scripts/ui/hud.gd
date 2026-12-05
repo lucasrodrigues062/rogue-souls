@@ -14,6 +14,7 @@ const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 54 }
 const ABILITY_FALLBACK_SIZE := Vector2(700, 197)
 
 var _player: Node = null
+var _boss_node: Node = null
 var _flash_tween: Tween = null
 var _stamina_tween: Tween = null
 
@@ -85,12 +86,17 @@ func _bind_mana(player: Node) -> void:
 
 ## Barra do chefe (arte da folha): aparece quando há um nó no grupo "boss".
 func _bind_boss() -> void:
-	var boss := get_tree().get_first_node_in_group("boss")
-	if boss == null:
+	bind_boss_to(get_tree().get_first_node_in_group("boss"))
+
+
+## Liga a barra a um chefe específico (a arena spawna o chefe numa onda).
+func bind_boss_to(boss: Node) -> void:
+	if boss == null or boss == _boss_node:
 		return
 	var health := boss.get_node_or_null("Health") as HealthComponent
 	if health == null:
 		return
+	_boss_node = boss
 	boss_bar.max_value = health.max_health
 	boss_bar.value = health.health
 	boss_bar.visible = true

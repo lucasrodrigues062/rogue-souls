@@ -12,6 +12,8 @@ const POINTS_PER_ROOM := 1
 const POINTS_PER_BOSS := 5
 ## FR-012: cap por tentativa; excedente converte em moeda permanente.
 const RUN_POINT_CAP := 12
+## Até a gameplay evoluir: uma única arena (coliseu) por tentativa.
+const SINGLE_ARENA := true
 
 var graph: RoomGraph = null
 var current_index: int = -1
@@ -26,7 +28,7 @@ var character_plan: Dictionary = {} # plano confirmado da tentativa (v2)
 func start_run(p_seed: int = -1) -> void:
 	if p_seed < 0:
 		p_seed = randi()
-	graph = RoomGraph.generate(p_seed)
+	graph = RoomGraph.single_arena(p_seed) if SINGLE_ARENA else RoomGraph.generate(p_seed)
 	current_index = -1
 	completed_rooms = {}
 	run_currency = 0
@@ -71,11 +73,12 @@ func complete_room() -> Dictionary:
 	if completed_rooms.has(current_index):
 		return room
 	completed_rooms[current_index] = true
-	var bonus := POINTS_PER_BOSS if str(room["type"]) == "chefe" else POINTS_PER_ROOM
+	var room_type := str(room["type"])
+	var bonus := POINTS_PER_BOSS if room_type in ["chefe", "arena"] else POINTS_PER_ROOM
 	earned_points += bonus
 	points_earned.emit(earned_points)
 	room_completed.emit(current_index, room)
-	if str(room["type"]) == "chefe":
+	if room_type in ["chefe", "arena"]:
 		state = "victory"
 		run_ended.emit(true)
 	return room
@@ -119,7 +122,7 @@ func restore_from_save(data: Dictionary) -> bool:
 	if data.is_empty():
 		return false
 	start_run(int(data.get("seed", 0)))
-	current_index = -1
+	current_index = 0 # começa na sala inicial (arena única ou entrada)
 	run_currency = int(data.get("run_currency", 0))
 	run_attributes = data.get("run_attributes", {}).duplicate()
 	character_plan = data.get("character_plan", {}).duplicate(true) if data.get("character_plan", {}) is Dictionary else {}
