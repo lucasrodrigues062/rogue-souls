@@ -1,6 +1,6 @@
 extends CanvasLayer
-## Tela do plano de personagem (T014/T023): distribuição de pontos com prévia
-## ao vivo de armas/ramos/classe e confirmação explícita. CanvasLayer 17.
+## Tela do plano de personagem (T014/T023): distribuição de pontos com mistério —
+## a classe só é revelada depois de confirmar. CanvasLayer 17.
 ## O plano em si (regras) vive em `CharacterPlan` (lógica pura testável).
 ## Visual: painel de atributos + placa de pedra da folha de distribuição.
 
@@ -11,6 +11,7 @@ const BAR_TEX := preload("res://assets/ui/plan/bar_points.png")
 const PLUS_TEX := preload("res://assets/ui/plan/btn_plus.png")
 const MINUS_TEX := preload("res://assets/ui/plan/btn_minus.png")
 const ATTR_ORDER := ["vigor", "forca", "resistencia", "fe", "inteligencia", "destreza", "sorte"]
+const KIT_SLOTS := ["passive", "s1", "s2", "s3", "ult"]
 const ATTR_ICONS := {
 	"vigor": preload("res://assets/ui/plan/icon_vigor.png"),
 	"forca": preload("res://assets/ui/plan/icon_forca.png"),
@@ -21,15 +22,6 @@ const ATTR_ICONS := {
 	"sorte": preload("res://assets/ui/plan/icon_sorte.png"),
 }
 
-const BRANCH_LABELS := {
-	"necromante": "Necromante",
-	"elemental": "Elemental",
-	"guerreiro": "Guerreiro",
-	"arqueiro": "Arqueiro",
-	"bruxo": "Bruxo",
-	"paladino": "Paladino",
-}
-
 var plan_catalog: CharacterPlanCatalog = null
 var weapon_catalog: WeaponCatalog = null
 var skill_catalog: SkillCatalog = null
@@ -38,14 +30,19 @@ var _allow_leftover: bool = false
 
 @onready var pool_label: Label = $Center/Board/PoolLabel
 @onready var attr_list: VBoxContainer = $Center/Board/AttrList
-@onready var preview_label: Label = $Center/Board/PreviewLabel
-@onready var crest_rect: TextureRect = $Center/Board/Crest
-@onready var class_label: Label = $Center/Board/ClassLabel
-@onready var req_label: Label = $Center/Board/ReqLabel
-@onready var desc_label: Label = $Center/Board/DescLabel
-@onready var icon_row: HBoxContainer = $Center/Board/IconRow
+@onready var mystery_mark: Label = $Center/Board/MysteryMark
+@onready var mystery_title: Label = $Center/Board/MysteryTitle
+@onready var mystery_hint: Label = $Center/Board/MysteryHint
 @onready var status_label: Label = $Center/Board/StatusLabel
 @onready var confirm_button: Button = $Center/Board/ConfirmButton
+@onready var board: Control = $Center
+@onready var reveal: Control = $Reveal
+@onready var reveal_crest: TextureRect = $Reveal/Center/Panel/VBox/ClassRow/Crest
+@onready var reveal_name: Label = $Reveal/Center/Panel/VBox/ClassRow/Info/Name
+@onready var reveal_req: Label = $Reveal/Center/Panel/VBox/ClassRow/Info/Req
+@onready var reveal_desc: Label = $Reveal/Center/Panel/VBox/ClassRow/Info/Desc
+@onready var reveal_kit: HBoxContainer = $Reveal/Center/Panel/VBox/KitRow
+@onready var enter_button: Button = $Reveal/Center/Panel/VBox/EnterButton
 
 
 func setup(p_plan_catalog: CharacterPlanCatalog, p_weapon_catalog: WeaponCatalog,
@@ -58,6 +55,7 @@ func setup(p_plan_catalog: CharacterPlanCatalog, p_weapon_catalog: WeaponCatalog
 func _ready() -> void:
 	visible = false
 	confirm_button.pressed.connect(_on_confirm)
+	enter_button.pressed.connect(_on_enter_reveal)
 
 
 func open(p_plan: CharacterPlan) -> void:
@@ -65,13 +63,15 @@ func open(p_plan: CharacterPlan) -> void:
 	_allow_leftover = false
 	status_label.text = ""
 	confirm_button.text = "Confirmar"
+	reveal.visible = false
+	board.visible = true
 	_rebuild()
 	visible = true
 
 
 func close() -> void:
+	reveal.visible = false
 	visible = false
-
 
 func _rebuild() -> void:
 	if plan == null or plan_catalog == null:
@@ -80,7 +80,7 @@ func _rebuild() -> void:
 		child.queue_free()
 	for attr in _ordered_attributes():
 		attr_list.add_child(_make_row(attr))
-	_refresh_preview()
+	_refresh()
 
 
 ## Ordem da arte (Vigor, Força, Resistência, Fé, Inteligência, Destreza, Sorte).
@@ -207,16 +207,15 @@ func _make_tex_button(tex: Texture2D, on_pressed: Callable) -> TextureButton:
 	return btn
 
 
-## Resumo dos limiares do atributo ("Libera → 2: ramo · 4: arma").
+## Limiares sem nomes de ramo/arma (mantém o mistério da classe).
 func _threshold_hint(attr: Dictionary) -> String:
 	var parts: Array = []
 	for threshold in attr.get("thresholds", []):
 		var items: Array = []
-		for branch in threshold.get("branches", []):
-			items.append("ramo " + str(BRANCH_LABELS.get(str(branch), str(branch))))
-		for weapon_id in threshold.get("weapons", []):
-			var weapon: Dictionary = weapon_catalog.get_weapon(str(weapon_id)) if weapon_catalog != null else {}
-			items.append(str(weapon.get("name", weapon_id)))
+		if not (threshold.get("branches", []) as Array).is_empty():
+			items.append("ramo")
+		if not (threshold.get("weapons", []) as Array).is_empty():
+			items.append("arma")
 		if not (threshold.get("effects", []) as Array).is_empty():
 			items.append("bônus")
 		if not items.is_empty():
@@ -226,58 +225,52 @@ func _threshold_hint(attr: Dictionary) -> String:
 	return "Libera → " + "  ·  ".join(parts)
 
 
-func _refresh_preview() -> void:
+func _refresh() -> void:
 	pool_label.text = "Pontos: %d/%d   •   restam %d" % [
 		plan.spent(), plan.pool_size, plan.remaining()]
-	var weapon_names: Array = []
-	for wid in plan.unlocked_weapons():
-		var weapon: Dictionary = weapon_catalog.get_weapon(str(wid)) if weapon_catalog != null else {}
-		weapon_names.append(str(weapon.get("name", wid)) if not weapon.is_empty() else str(wid))
-	var branch_names: Array = []
-	for bid in plan.available_branches():
-		branch_names.append(BRANCH_LABELS.get(str(bid), str(bid)))
-	preview_label.text = "Armas: %s\nRamos: %s" % [
-		", ".join(weapon_names) if not weapon_names.is_empty() else "—",
-		", ".join(branch_names) if not branch_names.is_empty() else "—"]
-	_refresh_class()
+	_refresh_mystery()
 	# Permite confirmar com sobra de pontos (o primeiro clique pede confirmação
 	# explícita); só bloqueia planos inválidos.
 	confirm_button.disabled = not plan.can_confirm(true)
 
 
-func _refresh_class() -> void:
+## Durante a distribuição nada da classe é mostrado — só o "?" no retrato.
+func _refresh_mystery() -> void:
+	mystery_mark.visible = true
+	mystery_mark.text = "?"
+	mystery_title.text = "Classe desconhecida"
+	mystery_hint.text = "A classe será revelada ao confirmar a distribuição."
+
+
+## Depois de confirmar: revela a classe, o brasão e o kit.
+func _show_reveal() -> void:
 	var class_id := plan.derived_class()
 	var class_def := plan_catalog.class_def(class_id)
-	_refresh_icons(class_id)
 	var crest := IconCatalog.crest(class_id)
-	crest_rect.texture = crest
-	crest_rect.visible = crest != null
+	reveal_crest.texture = crest
+	reveal_crest.visible = crest != null
 	if class_def.is_empty():
-		class_label.text = "Classe: Andarilho"
-		class_label.modulate = Color(0.8, 0.82, 0.88)
-		req_label.text = ""
-		desc_label.text = "Classe padrão quando nenhuma especializada é satisfeita."
-		return
-	var requirements: Array = []
-	for key in class_def.get("requires", {}):
-		requirements.append("%s ≥ %d" % [str(key), int(class_def["requires"][key])])
-	class_label.text = "Classe: %s" % str(class_def.get("name", class_id))
-	class_label.modulate = Color(0.96, 0.86, 0.6)
-	req_label.text = "Requisitos: " + " e ".join(requirements) if not requirements.is_empty() else ""
-	desc_label.text = str(class_def.get("description", ""))
-
-
-## Ícones do kit da classe derivada (o retrato já mostra o brasão).
-func _refresh_icons(class_id: String) -> void:
-	for child in icon_row.get_children():
+		reveal_name.text = "Andarilho"
+		reveal_req.text = "Sem requisitos"
+		reveal_desc.text = "Classe padrão quando nenhuma especializada é satisfeita."
+	else:
+		reveal_name.text = str(class_def.get("name", class_id))
+		var requirements: Array = []
+		for key in class_def.get("requires", {}):
+			var attr := plan_catalog.attribute(str(key))
+			var attr_name := str(attr.get("name", str(key)))
+			requirements.append("%s ≥ %d" % [attr_name, int(class_def["requires"][key])])
+		reveal_req.text = "Requisitos: " + " e ".join(requirements) if not requirements.is_empty() else "Sem requisitos"
+		reveal_desc.text = str(class_def.get("description", ""))
+	for child in reveal_kit.get_children():
 		child.queue_free()
-	var has_any := false
-	for slot in ["passive", "s1", "s2", "s3", "ult"]:
+	for slot in KIT_SLOTS:
 		var tex := IconCatalog.skill_icon(class_id, slot)
 		if tex != null:
-			icon_row.add_child(_icon_rect(tex, 34))
-			has_any = true
-	icon_row.visible = has_any
+			reveal_kit.add_child(_icon_rect(tex, 44))
+	board.visible = false
+	reveal.visible = true
+	enter_button.grab_focus()
 
 
 func _icon_rect(tex: Texture2D, size: int) -> Control:
@@ -300,6 +293,12 @@ func _on_confirm() -> void:
 			confirm_button.disabled = false
 		return
 	if not plan.confirm(true):
+		return
+	_show_reveal()
+
+
+func _on_enter_reveal() -> void:
+	if plan == null or not plan.confirmed:
 		return
 	plan_confirmed.emit(plan.points.duplicate(true), plan.derived_class())
 	close()

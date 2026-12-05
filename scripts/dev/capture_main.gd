@@ -12,6 +12,7 @@ var _play := false
 var _tutorial := false
 var _death := false
 var _skills := false
+var _reveal := false
 
 
 func _initialize() -> void:
@@ -30,6 +31,8 @@ func _initialize() -> void:
 			_death = true
 		elif arg == "--skills":
 			_skills = true
+		elif arg == "--reveal":
+			_reveal = true
 		elif arg.begins_with("--frames="):
 			_target_frames = int(arg.substr(9))
 		elif arg.begins_with("--plan="):
@@ -74,6 +77,10 @@ func _process(_delta: float) -> bool:
 		_main.on_player_died()
 	if _skills and _frames == 90 and _main != null:
 		_main.skill_tree.open()
+	if _reveal and _frames == 80 and _main != null:
+		_main.character_plan_screen._on_confirm()
+	if _reveal and _frames == 100 and _main != null:
+		_main.character_plan_screen._on_confirm()
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

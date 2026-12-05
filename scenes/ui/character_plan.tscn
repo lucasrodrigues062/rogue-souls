@@ -70,27 +70,20 @@ offset_right = 350.0
 offset_bottom = 446.0
 theme_override_constants/separation = 3
 
-[node name="PreviewLabel" type="Label" parent="Center/Board"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 448.0
-offset_right = 350.0
-offset_bottom = 475.0
-theme_override_colors/font_color = Color(0.68, 0.72, 0.8, 1)
-theme_override_font_sizes/font_size = 10
-text = ""
-autowrap_mode = 2
-
-[node name="Crest" type="TextureRect" parent="Center/Board"]
-visible = false
+[node name="MysteryMark" type="Label" parent="Center/Board"]
 layout_mode = 0
 offset_left = 452.0
 offset_top = 100.0
 offset_right = 552.0
 offset_bottom = 200.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
+theme_override_colors/font_color = Color(0.92, 0.82, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_display")
+theme_override_font_sizes/font_size = 64
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Plaque" type="TextureRect" parent="Center/Board"]
 layout_mode = 0
@@ -103,54 +96,32 @@ texture = ExtResource("4_plaque")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ClassLabel" type="Label" parent="Center/Board"]
+[node name="MysteryTitle" type="Label" parent="Center/Board"]
 layout_mode = 0
 offset_left = 408.0
-offset_top = 276.0
+offset_top = 438.0
 offset_right = 596.0
-offset_bottom = 306.0
-theme_override_colors/font_color = Color(0.96, 0.86, 0.6, 1)
+offset_bottom = 464.0
+theme_override_colors/font_color = Color(0.92, 0.82, 0.56, 1)
 theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("5_display")
-theme_override_font_sizes/font_size = 17
-text = "Classe: Andarilho"
+theme_override_font_sizes/font_size = 16
+text = "Classe desconhecida"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
 
-[node name="ReqLabel" type="Label" parent="Center/Board"]
+[node name="MysteryHint" type="Label" parent="Center/Board"]
 layout_mode = 0
 offset_left = 408.0
-offset_top = 314.0
+offset_top = 468.0
 offset_right = 596.0
-offset_bottom = 368.0
-theme_override_colors/font_color = Color(0.86, 0.84, 0.8, 1)
-theme_override_font_sizes/font_size = 12
-text = ""
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="DescLabel" type="Label" parent="Center/Board"]
-layout_mode = 0
-offset_left = 408.0
-offset_top = 378.0
-offset_right = 596.0
-offset_bottom = 424.0
+offset_bottom = 512.0
 theme_override_colors/font_color = Color(0.76, 0.78, 0.84, 1)
 theme_override_font_sizes/font_size = 11
-text = ""
+text = "A classe será revelada ao confirmar a distribuição."
 horizontal_alignment = 1
 autowrap_mode = 2
-
-[node name="IconRow" type="HBoxContainer" parent="Center/Board"]
-layout_mode = 0
-offset_left = 408.0
-offset_top = 430.0
-offset_right = 596.0
-offset_bottom = 468.0
-theme_override_constants/separation = 4
-alignment = 1
 
 [node name="StatusLabel" type="Label" parent="Center/Board"]
 layout_mode = 0
@@ -170,3 +141,94 @@ offset_top = 560.0
 offset_right = 525.0
 offset_bottom = 644.0
 text = "Confirmar"
+
+[node name="Reveal" type="Control" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Reveal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0, 0, 0, 0.76)
+
+[node name="Center" type="CenterContainer" parent="Reveal"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Reveal/Center"]
+layout_mode = 2
+theme = ExtResource("2_theme")
+
+[node name="VBox" type="VBoxContainer" parent="Reveal/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Reveal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.86, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_display")
+theme_override_font_sizes/font_size = 28
+text = "O destino escolheu"
+horizontal_alignment = 1
+
+[node name="ClassRow" type="HBoxContainer" parent="Reveal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Crest" type="TextureRect" parent="Reveal/Center/Panel/VBox/ClassRow"]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Reveal/Center/Panel/VBox/ClassRow"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="Reveal/Center/Panel/VBox/ClassRow/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_display")
+theme_override_font_sizes/font_size = 40
+text = "Classe"
+
+[node name="Req" type="Label" parent="Reveal/Center/Panel/VBox/ClassRow/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.84, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+autowrap_mode = 2
+
+[node name="Desc" type="Label" parent="Reveal/Center/Panel/VBox/ClassRow/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+autowrap_mode = 2
+
+[node name="KitRow" type="HBoxContainer" parent="Reveal/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EnterButton" type="Button" parent="Reveal/Center/Panel/VBox"]
+custom_minimum_size = Vector2(380, 64)
+layout_mode = 2
+text = "Entrar na arena"

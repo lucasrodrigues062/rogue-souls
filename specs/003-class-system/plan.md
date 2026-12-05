@@ -292,7 +292,15 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 
 - **Controles**: `tutorial.tscn` agora usa o `menu_theme` — o botão **“? Controles (F1)”** ganhou o frame compacto dos botões de menu, e o popup usa painel de pedra/dourado, título em Pirata One, corpo em Crimson e o banner ornamentado no **Fechar**. O menu de controles segue o design do jogo.
 - **Distribuição de pontos**: `tools/clean_panel_rows.ps1` apaga as 6 linhas pintadas do painel (preenche a pedra com cor amostrada + gradiente/ruído/rachaduras, com transição suave nas bordas). A cena passou a usar `assets/ui/plan/panel_clean.png` e não tem mais o `PanelShade`; as **7 linhas dinâmicas** ficam direto na pedra, com um trilho escuro discreto, sem duplicar os ícones da arte.
-- Capturas: `assets/characters/_extract/plan_clean.jpg` (painel), `tutorial_style.jpg` (controles) e `coliseum_final.jpg` (arena com o botão de controles novo).
+- Capturas: `assets/characters/_extract/plan_mystery.jpg` e `plan_reveal.jpg` (painel/revelação), `tutorial_style.jpg` (controles) e `coliseum_final.jpg` (arena com o botão de controles novo).
 - **Game over e árvore**: `game_over.tscn` usa o `menu_theme` (painel de pedra/dourado, título Pirata, dica Crimson). `skill_tree.tscn` usa o novo `resources/ui/game_ui_theme.tres` — painel de pedra, abas/nós em botões de pedra compactos, nomes de ramo sem emoji, “Requer: …”, botões **Respec** e **Fechar**. O botão “? Controles (F1)” some automaticamente quando plano/árvore/game over estão abertos.
 - Capturas: `gameover_style.jpg`, `skilltree_style.jpg`.
 - Testes: 79/79 (1642 asserts).
+
+### Mistério da classe + revelação (2026-12-05)
+
+- **Sem spoiler**: durante a distribuição a classe não aparece. A placa mostra **“?”**, “Classe desconhecida” e a dica de que a classe será revelada ao confirmar; o kit e o brasão ficam escondidos. O preview “Armas/Ramos” foi removido e os tooltips dos atributos mostram apenas “ramo/arma/bônus” sem nomes.
+- **Revelação**: ao confirmar (e aceitar sobra de pontos, se houver), o construtor some e abre o painel **“O destino escolheu”** com o brasão, nome da classe, requisitos (nomes dos atributos), descrição e kit; o botão **“Entrar na arena”** (banner) segue para o jogo.
+- **Brasão no círculo**: o crest do HUD cresceu para preencher o buraco redondo do retrato (104 px) e o crest da barra de habilidades foi para 58 px.
+- Capturas: `plan_mystery.jpg`, `plan_reveal.jpg` e `hud_crest.jpg`.
+- Testes: 79/79 (1645 asserts).

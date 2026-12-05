@@ -10,7 +10,7 @@ const SLOTS := [
 	{ "slot": "ult", "x": 0.650, "y": 0.645, "size": 68 },
 	{ "slot": "passive", "x": 0.797, "y": 0.645, "size": 42 },
 ]
-const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 54 }
+const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 58 }
 const ABILITY_FALLBACK_SIZE := Vector2(700, 197)
 
 var _player: Node = null

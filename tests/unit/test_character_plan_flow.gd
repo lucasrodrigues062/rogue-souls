@@ -65,7 +65,12 @@ func test_confirm_with_leftover_needs_second_click() -> void:
 	assert_true(screen.confirm_button.text.contains("restantes"), "texto avisa a sobra")
 	screen._on_confirm()
 	await get_tree().process_frame
-	assert_false(screen.visible, "segundo clique confirma e fecha")
+	assert_true(screen.visible, "confirma mostra a revelação")
+	assert_true(screen.reveal.visible, "classe revelada após confirmar")
+	assert_eq(screen.reveal_name.text, "Andarilho", "revela a classe derivada")
+	screen._on_enter_reveal()
+	await get_tree().process_frame
+	assert_false(screen.visible, "entrar na arena fecha o construtor")
 
 
 func test_plus_button_adds_and_minus_removes() -> void:
