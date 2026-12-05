@@ -191,5 +191,13 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 
 - Pipeline: suporte a `step` (espaçamento fixo) além de centroides; `frame_w` por animação; remoção de linhas de grade (linhas/colunas com muitos pixels cinza) e inset vertical. Corridas do Bardo/Mago e várias skills ficaram com frame único (sem vizinhos); resquícios em alguns frames de efeito permanecem.
 - **Piso**: `assets/sprites/floor_tile.png` substituído por um recorte 64×64 do `terreno.jpeg` (pedra roxa), integrado ao `IsoRoomVisual` existente — piso do jogo agora usa a arte do tileset (ver `assets/characters/_extract/floor_ingame.jpg`).
-- **Propss do tileset** (colunas, braseiros, entulho) ainda não integrados — próximo passo de arte.
+- **Props do tileset**: integrados via `tools/extract_props.ps1` + `room_props.gd` (ver seção abaixo).
+- Testes: 63/63 (1506 asserts).
+
+### Props do tileset + ultimates refinados (2026-12-05)
+
+- `tools/extract_props.ps1` + `tools/pipelines/props.json` extraem 8 props do `terreno.jpeg` com alfa para `assets/props/` (coluna alta/baixa, braseiro, braseiro pequeno, entulho de parede, ossos, planta, coluna quebrada).
+- `scripts/render/room_props.gd` posiciona os props no espaço lógico com projeção iso, âncora nos pés e `z_index = (x+y)*4` (mesma chave dos atores); instanciado em `room.tscn`, `arena_test.tscn` e `sprites_preview.tscn`.
+- Ultimates do **Mago** e **Paladino** re-extraídos com caixas manuais (sem frames vizinhos; meteor do Mago mantém o frame largo).
+- Captura: `assets/characters/_extract/room_props.jpg` (piso + props).
 - Testes: 63/63 (1506 asserts).
