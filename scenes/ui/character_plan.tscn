@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/character_plan_screen.gd" id="1_cp"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="2_font"]
 
 [node name="CharacterPlan" type="CanvasLayer"]
 layer = 17
@@ -27,7 +28,8 @@ offset_bottom = 300.0
 theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Panel/VBox"]
-text = "CONSTRUTOR DE PERSONAGEM"
+theme_override_fonts/font = ExtResource("2_font")
+text = "Construtor de Personagem"
 horizontal_alignment = 1
 font_size = 26
 

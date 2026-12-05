@@ -1,0 +1,230 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://resources/ui/menu_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://menus_assets/background_menu.jpg" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/menu/logo.png" id="4_logo"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="5_display"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.05, 0.22)
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 8.0
+offset_right = 180.0
+offset_bottom = 214.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -102.0
+offset_right = 220.0
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="PlayButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Novo Jogo"
+
+[node name="ContinueButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Continuar"
+
+[node name="HelpButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Como Jogar"
+
+[node name="QuitButton" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+text = "Sair"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -36.0
+offset_right = 340.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8, 0.82, 0.88, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "W/S ou ↑/↓ para navegar   •   Enter / A para confirmar"
+horizontal_alignment = 1
+
+[node name="Confirm" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Confirm"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="Confirm"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Confirm/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Confirm/Panel/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_display")
+theme_override_font_sizes/font_size = 30
+text = "Nova Tentativa"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Confirm/Panel/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Começar uma nova tentativa vai apagar o progresso da tentativa em andamento. A progressão permanente é mantida."
+horizontal_alignment = 1
+
+[node name="ConfirmStartButton" type="Button" parent="Confirm/Panel/VBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+text = "Começar nova tentativa"
+
+[node name="CancelButton" type="Button" parent="Confirm/Panel/VBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+text = "Cancelar"
+
+[node name="HelpPanel" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="HelpPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+
+[node name="Panel" type="PanelContainer" parent="HelpPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -250.0
+offset_right = 340.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HelpPanel/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="HelpPanel/Panel/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_display")
+theme_override_font_sizes/font_size = 30
+text = "Como Jogar"
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="HelpPanel/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 22
+text = "WASD / setas — mover
+Botão esquerdo / J — atacar
+Botão direito — bloquear
+K — ataque pesado
+Espaço / L — esquivar
+E — interagir
+Q — magia da arma
+R — beber frasco
+T — árvore de habilidades
+F1 — tutorial          Esc — pausa"
+autowrap_mode = 2
+
+[node name="CloseHelpButton" type="Button" parent="HelpPanel/Panel/VBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+text = "Voltar"

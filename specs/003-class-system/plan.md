@@ -246,7 +246,17 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 
 - **Morte**: `ActorVisual.set_state("death")` dispara `_start_death_fx()` em qualquer ator (jogador, inimigos, chefe): o corpo desvanece (`_body_fade` no sprite, sombra some junto) e uma **chama branca** procedural (textura gerada em código, 64×160) sobe do centro do corpo com halo aditivo, tremulação lateral e clarão inicial; a chama cresce, sobe e dissipa em ~1,2 s. Vale para classes sem frames de morte (a pose congela) e para o chefe (que toca `death` por baixo).
 - **Dano**: `flash_hit()` marca um **X** branco-quente com contorno escuro no ponto de impacto (deslocado na direção do atacante), com pop de escala, leve subida e fade (~0,5 s); independe dos frames de dano das folhas.
-- **Game over**: a tela de morte entra com fade (overlay escurece após 0,85 s) e ignora input por 0,9 s para a alma subir antes do "VOCÊ MORREU".
+- **Game over**: a tela de morte entra com fade (overlay escurece após 0,85 s) e ignora input por 0,9 s para a alma subir antes do "Você Morreu".
 - **Pipeline**: `extract_sheet.ps1` aceita `erase` por animação (retângulos em coordenadas da folha) para apagar restos de poses vizinhas dentro da caixa — usado para remover a ponta de espada que aparecia aos pés do Andarilho no idle.
 - **Testes**: 69/69 (1600 asserts) — o novo `test_actor_visual_fx.gd` cobre geração das texturas e os nós de FX.
 - Capturas: `assets/characters/_extract/death26.jpg` (chama da alma) e `hit9.jpg` (X de dano).
+
+### Menu inicial + fonte medieval (2026-12-05)
+
+- **Cena**: `scenes/ui/main_menu.tscn` passa a ser a cena principal (`project.godot`); fundo `menus_assets/background_menu.jpg` + logo/botões extraídos de `menus_assets/estilo_botoes.jpg`.
+- **Pipeline de UI**: `tools/extract_menu.ps1` + `tools/pipelines/menu.json` — remove o fundo por **flood fill a partir das bordas** (preserva o interior escuro dos botões) e mantém a caixa sem trim (frames inteiros para escalar); gera `assets/ui/menu/{logo,btn_default,btn_hover,btn_pressed,btn_disabled}.png` (disabled = default dessaturado/escurecido).
+- **Tema**: `resources/ui/menu_theme.tres` com os três frames + foco dourado, texto claro com contorno e painel escuro para os modais.
+- **Fontes**: `assets/fonts/PirataOne-Regular.ttf` (blackletter/OFL) para botões e títulos; `assets/fonts/CrimsonText-Regular.ttf` (serifa de livro/OFL) para textos corridos. Títulos de plano, game over, tutorial, rota, arma e árvore também usam Pirata One.
+- **Fluxo**: **Novo Jogo** limpa só `active_run` (progressão permanente fica) e carrega `main.tscn`; **Continuar** só habilita com tentativa em andamento e retoma; **Como Jogar** abre painel de controles; **Sair** encerra; confirmação antes de descartar tentativa ativa; foco inicial e navegação por teclado/gamepad; fade de entrada.
+- **Validação**: fluxo Novo Jogo → construtor capturado em `assets/characters/_extract/menu_flow_plan.jpg`; capturas do menu/ajuda/confirmação em `menu.jpg`, `menu_help.jpg`, `menu_confirm.jpg`.
+- **Testes**: `test_main_menu.gd` (continuar habilitado/desabilitado, limpeza de `active_run` preservando progresso, modais); 73/73 (1609 asserts).

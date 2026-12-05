@@ -1,0 +1,11 @@
+{
+  "sheet": "menus_assets/estilo_botoes.jpg",
+  "out_dir": "assets/ui/menu",
+  "props": [
+    { "name": "logo",         "box": [933, 40, 888, 495], "trim": true },
+    { "name": "btn_default",  "box": [281, 715, 662, 141], "trim": false },
+    { "name": "btn_hover",    "box": [998, 712, 692, 147], "trim": false },
+    { "name": "btn_pressed",  "box": [1740, 715, 661, 141], "trim": false },
+    { "name": "btn_disabled", "box": [281, 715, 662, 141], "trim": false, "desaturate": 0.9, "darken": 0.45 }
+  ]
+}

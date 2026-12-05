@@ -8,10 +8,10 @@ func show_result(victory: bool) -> void:
 	var title: Label = $Center/VBox/Title
 	var hint: Label = $Center/VBox/Hint
 	if victory:
-		title.text = "VITÓRIA!"
+		title.text = "Vitória!"
 		title.modulate = Color(1.0, 0.85, 0.3)
 	else:
-		title.text = "VOCÊ MORREU"
+		title.text = "Você Morreu"
 		title.modulate = Color.WHITE
 	hint.text = "Pressione E (gamepad: A) para nova tentativa"
 	visible = true

@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_tut"]
+[ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="2_font"]
 
 [sub_resource type="StyleBoxFlat" id="style_panel"]
 bg_color = Color(0.09, 0.09, 0.12, 0.97)
@@ -58,6 +59,7 @@ theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="Popup/Center/Panel/VBox"]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 26
 text = "Controles"
 horizontal_alignment = 1
