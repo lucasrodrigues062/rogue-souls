@@ -1,0 +1,138 @@
+{
+  "attributes": [
+    {
+      "id": "forca",
+      "name": "Força",
+      "description": "Poder físico: armas pesadas e postura de combate.",
+      "thresholds": [
+        { "min": 2, "branches": ["guerreiro"] },
+        { "min": 4, "weapons": ["war_axe"] },
+        { "min": 6, "weapons": ["greatsword"] },
+        { "min": 8, "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.05 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 15 } } ] }
+      ]
+    },
+    {
+      "id": "destreza",
+      "name": "Destreza",
+      "description": "Precisão e agilidade: armas rápidas e à distância.",
+      "thresholds": [
+        { "min": 2, "branches": ["arqueiro"] },
+        { "min": 4, "weapons": ["twin_daggers", "longbow"] },
+        { "min": 6, "weapons": ["crossbow"] },
+        { "min": 8, "effects": [ { "type": "modify_stat", "params": { "stat": "attack_speed", "mult": 1.06 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "move_speed", "mult": 1.05 } } ] }
+      ]
+    },
+    {
+      "id": "fe",
+      "name": "Fé",
+      "description": "Devoção: proteção sagrada e vigor ao bloquear.",
+      "thresholds": [
+        { "min": 2, "branches": ["paladino"] },
+        { "min": 4, "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.05 } } ] },
+        { "min": 6, "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 10 } } ] },
+        { "min": 8, "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.05 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.05 } } ] }
+      ]
+    },
+    {
+      "id": "inteligencia",
+      "name": "Inteligência",
+      "description": "Estudo arcano: magia, cajados e elementos.",
+      "thresholds": [
+        { "min": 2, "branches": ["bruxo"] },
+        { "min": 4, "weapons": ["staff_spark"], "branches": ["elemental"] },
+        { "min": 6, "weapons": ["wand_ember"] },
+        { "min": 8, "effects": [ { "type": "add_damage_type", "params": { "element": "raio", "amount": 3 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.08 } } ] }
+      ]
+    },
+    {
+      "id": "vigor",
+      "name": "Vigor",
+      "description": "Resistência: vida, stamina e domínio dos mortos.",
+      "thresholds": [
+        { "min": 2, "branches": ["necromante"] },
+        { "min": 4, "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 12 } } ] },
+        { "min": 6, "effects": [ { "type": "modify_stat", "params": { "stat": "stamina", "add": 10 } } ] },
+        { "min": 8, "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.05 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "mult": 1.1 } } ] }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "guerreiro",
+      "name": "Guerreiro",
+      "description": "Veterano da linha de frente: dano bruto.",
+      "requires": { "forca": 4 },
+      "grants": {
+        "weapons": [],
+        "branches": [],
+        "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.06 } } ]
+      }
+    },
+    {
+      "id": "arqueiro",
+      "name": "Arqueiro",
+      "description": "Caçador paciente: ritmo de tiro acelerado.",
+      "requires": { "destreza": 4 },
+      "grants": {
+        "weapons": [],
+        "branches": [],
+        "effects": [ { "type": "modify_stat", "params": { "stat": "attack_speed", "mult": 1.05 } } ]
+      }
+    },
+    {
+      "id": "bruxo",
+      "name": "Bruxo",
+      "description": "Estudioso do proibido: toque de sombra.",
+      "requires": { "inteligencia": 4 },
+      "grants": {
+        "weapons": [],
+        "branches": [],
+        "effects": [ { "type": "add_damage_type", "params": { "element": "sombra", "amount": 3 } } ]
+      }
+    },
+    {
+      "id": "necromante",
+      "name": "Necromante",
+      "description": "Senhor dos ossos: invoca um esqueleto guerreiro.",
+      "requires": { "inteligencia": 3, "vigor": 3 },
+      "grants": {
+        "weapons": [],
+        "branches": [],
+        "effects": [ { "type": "summon_ally", "params": { "creature": "skeleton_warrior", "count": 1, "duration_s": 12 } } ]
+      }
+    },
+    {
+      "id": "elemental",
+      "name": "Elemental",
+      "description": "Canaliza fogo e raio em cada golpe.",
+      "requires": { "inteligencia": 3, "destreza": 3 },
+      "grants": {
+        "weapons": [],
+        "branches": [],
+        "effects": [
+          { "type": "add_damage_type", "params": { "element": "fogo", "amount": 2 } },
+          { "type": "add_damage_type", "params": { "element": "raio", "amount": 2 } }
+        ]
+      }
+    },
+    {
+      "id": "paladino",
+      "name": "Paladino",
+      "description": "Fé e aço: escudo sagrado e mais vida.",
+      "requires": { "forca": 3, "fe": 3 },
+      "grants": {
+        "weapons": ["sword_long"],
+        "branches": ["paladino"],
+        "effects": [
+          { "type": "defense", "params": { "mode": "holy_shield", "value": 0.06 } },
+          { "type": "modify_stat", "params": { "stat": "max_health", "add": 10 } }
+        ]
+      }
+    }
+  ]
+}

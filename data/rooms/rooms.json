@@ -1,0 +1,14 @@
+{
+  "pools": {
+    "area_catacombs": ["ghoul", "hound", "brute"]
+  },
+  "room_configs": {
+    "combate": { "min_enemies": 2, "max_enemies": 4 },
+    "elite": { "min_enemies": 2, "max_enemies": 3, "elite": true },
+    "recompensa": { "min_enemies": 0, "max_enemies": 0 },
+    "chefe": { "boss": "warden" },
+    "entrada": { "min_enemies": 0, "max_enemies": 0 }
+  },  "rewards": {
+    "recompensa": ["heal_flask", "max_health", "damage_bonus", "currency"]
+  }
+}

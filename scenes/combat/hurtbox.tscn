@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="1_hurt"]
+
+[sub_resource type="CircleShape2D" id="shape_hurt"]
+radius = 0.6
+
+[node name="Hurtbox" type="Area2D"]
+monitoring = false
+script = ExtResource("1_hurt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_hurt")

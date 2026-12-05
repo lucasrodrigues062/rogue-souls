@@ -1,0 +1,39 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_ai.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/combat/state_machine.gd" id="3_sm"]
+[ext_resource type="PackedScene" path="res://scenes/combat/hurtbox.tscn" id="4_hurt"]
+[ext_resource type="PackedScene" path="res://scenes/combat/hitbox.tscn" id="5_hit"]
+[ext_resource type="Script" path="res://scripts/render/actor_visual.gd" id="6_visual"]
+
+[sub_resource type="CircleShape2D" id="shape_body"]
+radius = 0.45
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("6_visual")
+radius = 0.65
+height = 1.6
+color = Color(0.8, 0.3, 0.3, 1)
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("3_sm")
+
+[node name="Hurtbox" parent="." instance=ExtResource("4_hurt")]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Hitbox" parent="." instance=ExtResource("5_hit")]
+collision_layer = 16
+collision_mask = 2

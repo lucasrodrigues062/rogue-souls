@@ -1,0 +1,80 @@
+{
+  "necromante": [
+    { "id": "necro_01", "branch": "necromante", "name": "Ossos Duráveis", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 5 } } ] },
+    { "id": "necro_02", "branch": "necromante", "name": "Sussurro dos Mortos", "cost": 1, "requires": [], "effects": [ { "type": "add_damage_type", "params": { "element": "sombra", "amount": 2 } } ] },
+    { "id": "necro_03", "branch": "necromante", "name": "Legião de Ossos", "cost": 3, "requires": ["necro_01", "necro_02"], "effects": [ { "type": "summon_ally", "params": { "creature": "skeleton_warrior", "count": 1, "duration_s": 12 } } ] },
+    { "id": "necro_04", "branch": "necromante", "name": "Presença Macabra", "cost": 2, "requires": ["necro_02"], "effects": [ { "type": "on_hit", "params": { "status": "sombra", "chance": 0.2, "duration_s": 3 } } ] },
+    { "id": "necro_05", "branch": "necromante", "name": "Colete de Almas", "cost": 2, "requires": ["necro_01"], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.05 } } ] },
+    { "id": "necro_06", "branch": "necromante", "name": "Esqueleto Ancião", "cost": 4, "requires": ["necro_03"], "effects": [ { "type": "summon_ally", "params": { "creature": "skeleton_elder", "count": 1, "duration_s": 15 } }, { "type": "modify_stat", "params": { "stat": "max_health", "add": 3 } } ] },
+    { "id": "necro_07", "branch": "necromante", "name": "Toque Pútrido", "cost": 3, "requires": ["necro_04"], "effects": [ { "type": "on_hit", "params": { "status": "sangramento", "chance": 0.25, "duration_s": 4 } } ] },
+    { "id": "necro_08", "branch": "necromante", "name": "Ecos das Profundezas", "cost": 3, "requires": ["necro_04", "necro_05"], "effects": [ { "type": "add_damage_type", "params": { "element": "sombra", "amount": 3 } } ] },
+    { "id": "necro_09", "branch": "necromante", "name": "Horda Faminta", "cost": 5, "requires": ["necro_06", "necro_07"], "effects": [ { "type": "summon_ally", "params": { "creature": "skeleton_warrior", "count": 2, "duration_s": 14 } } ] },
+    { "id": "necro_10", "branch": "necromante", "name": "Pacto Sombrio", "cost": 4, "requires": ["necro_08"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.08 } } ] },
+    { "id": "necro_11", "branch": "necromante", "name": "Senhor dos Sepulcros", "cost": 6, "requires": ["necro_09", "necro_10"], "effects": [ { "type": "summon_ally", "params": { "creature": "skeleton_lord", "count": 1, "duration_s": 20 } }, { "type": "defense", "params": { "mode": "thorns", "value": 4 } } ] }
+  ],
+  "elemental": [
+    { "id": "elem_01", "branch": "elemental", "name": "Faísca", "cost": 1, "requires": [], "effects": [ { "type": "add_damage_type", "params": { "element": "raio", "amount": 2 } } ] },
+    { "id": "elem_02", "branch": "elemental", "name": "Brasa", "cost": 1, "requires": [], "effects": [ { "type": "add_damage_type", "params": { "element": "fogo", "amount": 2 } } ] },
+    { "id": "elem_03", "branch": "elemental", "name": "Pele Congelada", "cost": 2, "requires": [], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.05 } } ] },
+    { "id": "elem_04", "branch": "elemental", "name": "Carga Estática", "cost": 3, "requires": ["elem_01"], "effects": [ { "type": "on_hit", "params": { "status": "raio", "chance": 0.2, "duration_s": 2 } } ] },
+    { "id": "elem_05", "branch": "elemental", "name": "Chama Sustentada", "cost": 3, "requires": ["elem_02"], "effects": [ { "type": "on_hit", "params": { "status": "fogo", "chance": 0.25, "duration_s": 3 } } ] },
+    { "id": "elem_06", "branch": "elemental", "name": "Gelo Afia-do", "cost": 3, "requires": ["elem_03"], "effects": [ { "type": "add_damage_type", "params": { "element": "gelo", "amount": 3 } } ] },
+    { "id": "elem_07", "branch": "elemental", "name": "Tempestade Pequena", "cost": 4, "requires": ["elem_04", "elem_01"], "effects": [ { "type": "projectile_mod", "params": { "pierce": true, "value": 1 } } ] },
+    { "id": "elem_08", "branch": "elemental", "name": "Explosão Ígnea", "cost": 4, "requires": ["elem_05"], "effects": [ { "type": "projectile_mod", "params": { "explosive": true, "value": 2.5 } } ] },
+    { "id": "elem_09", "branch": "elemental", "name": "Armadura de Permafrost", "cost": 4, "requires": ["elem_06", "elem_03"], "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.08 } }, { "type": "modify_stat", "params": { "stat": "max_health", "add": 4 } } ] },
+    { "id": "elem_10", "branch": "elemental", "name": "Ressonância Elemental", "cost": 5, "requires": ["elem_07", "elem_08"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.1 } } ] },
+    { "id": "elem_11", "branch": "elemental", "name": "Colera dos Elementos", "cost": 6, "requires": ["elem_09", "elem_10"], "effects": [ { "type": "add_damage_type", "params": { "element": "fogo", "amount": 4 } }, { "type": "add_damage_type", "params": { "element": "raio", "amount": 4 } } ] }
+  ],
+  "guerreiro": [
+    { "id": "guer_01", "branch": "guerreiro", "name": "Músculos Tensionados", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 8 } } ] },
+    { "id": "guer_02", "branch": "guerreiro", "name": "Golpe Pesado", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.05 } } ] },
+    { "id": "guer_03", "branch": "guerreiro", "name": "Postura de Ferro", "cost": 2, "requires": ["guer_01"], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.1 } } ] },
+    { "id": "guer_04", "branch": "guerreiro", "name": "Frenesi", "cost": 2, "requires": ["guer_02"], "effects": [ { "type": "modify_stat", "params": { "stat": "attack_speed", "mult": 1.06 } } ] },
+    { "id": "guer_05", "branch": "guerreiro", "name": "Espinhos de Aço", "cost": 3, "requires": ["guer_03"], "effects": [ { "type": "defense", "params": { "mode": "thorns", "value": 3 } } ] },
+    { "id": "guer_06", "branch": "guerreiro", "name": "Impacto Sísmico", "cost": 3, "requires": ["guer_04"], "effects": [ { "type": "on_hit", "params": { "status": "stagger", "chance": 0.15, "duration_s": 1 } } ] },
+    { "id": "guer_07", "branch": "guerreiro", "name": "Vigor do Berserker", "cost": 3, "requires": ["guer_01", "guer_02"], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 6 } }, { "type": "modify_stat", "params": { "stat": "stamina", "mult": 1.1 } } ] },
+    { "id": "guer_08", "branch": "guerreiro", "name": "Lâmina Rubra", "cost": 4, "requires": ["guer_06"], "effects": [ { "type": "add_damage_type", "params": { "element": "sangramento", "amount": 3 } } ] },
+    { "id": "guer_09", "branch": "guerreiro", "name": "Fortaleza", "cost": 4, "requires": ["guer_05", "guer_07"], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.12 } }, { "type": "modify_stat", "params": { "stat": "max_health", "add": 5 } } ] },
+    { "id": "guer_10", "branch": "guerreiro", "name": "Grito de Guerra", "cost": 5, "requires": ["guer_08", "guer_04"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.12 } } ] },
+    { "id": "guer_11", "branch": "guerreiro", "name": "Ícone da Batalha", "cost": 6, "requires": ["guer_09", "guer_10"], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 10 } }, { "type": "defense", "params": { "mode": "thorns", "value": 5 } } ] }
+  ],
+  "arqueiro": [
+    { "id": "arqu_01", "branch": "arqueiro", "name": "Mão Firme", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.04 } } ] },
+    { "id": "arqu_02", "branch": "arqueiro", "name": "Flecha Perfurante", "cost": 1, "requires": [], "effects": [ { "type": "projectile_mod", "params": { "pierce": true, "value": 1 } } ] },
+    { "id": "arqu_03", "branch": "arqueiro", "name": "Passo Leve", "cost": 2, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "move_speed", "mult": 1.05 } } ] },
+    { "id": "arqu_04", "branch": "arqueiro", "name": "Mira Calibrada", "cost": 2, "requires": ["arqu_01"], "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.05 } } ] },
+    { "id": "arqu_05", "branch": "arqueiro", "name": "Ricochete", "cost": 3, "requires": ["arqu_02"], "effects": [ { "type": "projectile_mod", "params": { "bounce": true, "value": 1 } } ] },
+    { "id": "arqu_06", "branch": "arqueiro", "name": "Flecha de Gelo", "cost": 3, "requires": ["arqu_02", "arqu_03"], "effects": [ { "type": "add_damage_type", "params": { "element": "gelo", "amount": 2 } } ] },
+    { "id": "arqu_07", "branch": "arqueiro", "name": "Rajada", "cost": 3, "requires": ["arqu_04"], "effects": [ { "type": "modify_stat", "params": { "stat": "attack_speed", "mult": 1.08 } } ] },
+    { "id": "arqu_08", "branch": "arqueiro", "name": "Flecha Venenosa", "cost": 4, "requires": ["arqu_06"], "effects": [ { "type": "on_hit", "params": { "status": "sangramento", "chance": 0.3, "duration_s": 3 } } ] },
+    { "id": "arqu_09", "branch": "arqueiro", "name": "Chuva de Flechas", "cost": 4, "requires": ["arqu_05", "arqu_07"], "effects": [ { "type": "projectile_mod", "params": { "explosive": true, "value": 2.0 } } ] },
+    { "id": "arqu_10", "branch": "arqueiro", "name": "Olho de Falcão", "cost": 5, "requires": ["arqu_04", "arqu_08"], "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.08 } }, { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.06 } } ] },
+    { "id": "arqu_11", "branch": "arqueiro", "name": "Tempestade de Aço", "cost": 6, "requires": ["arqu_09", "arqu_10"], "effects": [ { "type": "projectile_mod", "params": { "pierce": true, "value": 2 } }, { "type": "projectile_mod", "params": { "bounce": true, "value": 1 } } ] }
+  ],
+  "bruxo": [
+    { "id": "brux_01", "branch": "bruxo", "name": "Estudo Arcano", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.05 } } ] },
+    { "id": "brux_02", "branch": "bruxo", "name": "Dardo Mágico", "cost": 1, "requires": [], "effects": [ { "type": "projectile_mod", "params": { "pierce": true, "value": 1 } } ] },
+    { "id": "brux_03", "branch": "bruxo", "name": "Barreira Arcana", "cost": 2, "requires": [], "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.06 } } ] },
+    { "id": "brux_04", "branch": "bruxo", "name": "Sobrecarga", "cost": 2, "requires": ["brux_01"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.07 } } ] },
+    { "id": "brux_05", "branch": "bruxo", "name": "Encanto Sombrio", "cost": 3, "requires": ["brux_01", "brux_02"], "effects": [ { "type": "add_damage_type", "params": { "element": "sombra", "amount": 3 } } ] },
+    { "id": "brux_06", "branch": "bruxo", "name": "Contrafeitiço", "cost": 3, "requires": ["brux_03"], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.08 } } ] },
+    { "id": "brux_07", "branch": "bruxo", "name": "Bola de Fogo", "cost": 3, "requires": ["brux_04"], "effects": [ { "type": "projectile_mod", "params": { "explosive": true, "value": 3.0 } } ] },
+    { "id": "brux_08", "branch": "bruxo", "name": "Vínculo Áureo", "cost": 4, "requires": ["brux_05"], "effects": [ { "type": "on_hit", "params": { "status": "sombra", "chance": 0.25, "duration_s": 3 } } ] },
+    { "id": "brux_09", "branch": "bruxo", "name": "Reflexo Místico", "cost": 4, "requires": ["brux_06", "brux_04"], "effects": [ { "type": "defense", "params": { "mode": "thorns", "value": 3 } }, { "type": "modify_stat", "params": { "stat": "max_health", "add": 4 } } ] },
+    { "id": "brux_10", "branch": "bruxo", "name": "Cataclismo", "cost": 5, "requires": ["brux_07", "brux_08"], "effects": [ { "type": "projectile_mod", "params": { "explosive": true, "value": 4.0 } } ] },
+    { "id": "brux_11", "branch": "bruxo", "name": "Mestre Arcano", "cost": 6, "requires": ["brux_09", "brux_10"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.15 } }, { "type": "add_damage_type", "params": { "element": "raio", "amount": 3 } } ] }
+  ],
+  "paladino": [
+    { "id": "pala_01", "branch": "paladino", "name": "Fé Inabalável", "cost": 1, "requires": [], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 6 } } ] },
+    { "id": "pala_02", "branch": "paladino", "name": "Toque Sagrado", "cost": 1, "requires": [], "effects": [ { "type": "add_damage_type", "params": { "element": "sagrado", "amount": 2 } } ] },
+    { "id": "pala_03", "branch": "paladino", "name": "Escudo da Fé", "cost": 2, "requires": ["pala_01"], "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.1 } } ] },
+    { "id": "pala_04", "branch": "paladino", "name": "Bênção Leve", "cost": 2, "requires": ["pala_02"], "effects": [ { "type": "on_hit", "params": { "status": "sagrado", "chance": 0.2, "duration_s": 2 } } ] },
+    { "id": "pala_05", "branch": "paladino", "name": "Couraça Celestial", "cost": 3, "requires": ["pala_03"], "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.1 } } ] },
+    { "id": "pala_06", "branch": "paladino", "name": "Julgamento", "cost": 3, "requires": ["pala_04", "pala_02"], "effects": [ { "type": "modify_stat", "params": { "stat": "damage", "mult": 1.08 } } ] },
+    { "id": "pala_07", "branch": "paladino", "name": "Retribuição", "cost": 3, "requires": ["pala_03", "pala_01"], "effects": [ { "type": "defense", "params": { "mode": "thorns", "value": 4 } } ] },
+    { "id": "pala_08", "branch": "paladino", "name": "Aura de Proteção", "cost": 4, "requires": ["pala_05"], "effects": [ { "type": "defense", "params": { "mode": "holy_shield", "value": 0.08 } }, { "type": "modify_stat", "params": { "stat": "max_health", "add": 4 } } ] },
+    { "id": "pala_09", "branch": "paladino", "name": "Luz Cegante", "cost": 4, "requires": ["pala_06"], "effects": [ { "type": "on_hit", "params": { "status": "stagger", "chance": 0.15, "duration_s": 1 } } ] },
+    { "id": "pala_10", "branch": "paladino", "name": "Cruz Flamejante", "cost": 5, "requires": ["pala_06", "pala_07"], "effects": [ { "type": "add_damage_type", "params": { "element": "fogo", "amount": 3 } }, { "type": "add_damage_type", "params": { "element": "sagrado", "amount": 3 } } ] },
+    { "id": "pala_11", "branch": "paladino", "name": "Campeão dos Ceus", "cost": 6, "requires": ["pala_08", "pala_09", "pala_10"], "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "add": 8 } }, { "type": "defense", "params": { "mode": "thorns", "value": 6 } } ] }
+  ]
+}

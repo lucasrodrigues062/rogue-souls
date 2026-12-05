@@ -1,0 +1,59 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/character_plan_screen.gd" id="1_cp"]
+
+[node name="CharacterPlan" type="CanvasLayer"]
+layer = 17
+visible = false
+script = ExtResource("1_cp")
+
+[node name="Overlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.045, 0.88)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -300.0
+offset_right = 350.0
+offset_bottom = 300.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+text = "CONSTRUTOR DE PERSONAGEM"
+horizontal_alignment = 1
+font_size = 26
+
+[node name="Hint" type="Label" parent="Panel/VBox"]
+autowrap_mode = 2
+modulate = Color(0.72, 0.78, 0.88, 1)
+text = "Distribua os pontos entre os atributos. Cada limiar libera armas e ramos de habilidade, e a combinação define sua classe."
+
+[node name="PoolLabel" type="Label" parent="Panel/VBox"]
+text = "Pontos de atributo: 0 gastos / 10 disponíveis (restam 10)"
+
+[node name="AttrList" type="VBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 6
+
+[node name="PreviewLabel" type="Label" parent="Panel/VBox"]
+autowrap_mode = 2
+text = ""
+
+[node name="ClassLabel" type="Label" parent="Panel/VBox"]
+autowrap_mode = 2
+text = ""
+
+[node name="StatusLabel" type="Label" parent="Panel/VBox"]
+autowrap_mode = 2
+modulate = Color(1, 0.8, 0.5, 1)
+text = ""
+
+[node name="ConfirmButton" type="Button" parent="Panel/VBox"]
+text = "Confirmar plano"

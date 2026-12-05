@@ -1,0 +1,259 @@
+class_name EnemyAI
+extends CharacterBody2D
+## Enemy state machine with telegraphed attacks — FR-005 (windup legível),
+## FR-006 (dano alto), research R3: idle → chase → windup → attack → recover.
+## Espaço lógico top-down; apresentação isométrica via ActorVisual (R1).
+
+const GROUP := "enemy"
+
+# Cores de estado do visual greybox (o renderer dummy não aceita materiais
+# criados em runtime — a conversão 2D trocou materiais por cores de canvas).
+const COLOR_TELEGRAPH := Color(1.0, 0.72, 0.2)
+const COLOR_PHASE2 := Color(0.8, 0.4, 0.85)
+const COLOR_DEAD := Color(0.3, 0.3, 0.32)
+
+@export var enemy_id: String = "ghoul"
+@export var size_mult: float = 1.0
+
+@onready var health: HealthComponent = $Health
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var hitbox: Hitbox = $Hitbox
+@onready var state: StateMachine = $StateMachine
+@onready var visual: ActorVisual = $Visual
+
+var config: Dictionary = {}
+var stagger_threshold: float = 25.0
+var reward: int = 5
+
+var _windup_left: float = 0.0
+var _attack_left: float = 0.0
+var _recover_left: float = 0.0
+var _stagger_left: float = 0.0
+var _knockback: Vector2 = Vector2.ZERO
+var _base_color: Color = Color.WHITE
+var _current_phase: int = 1
+var _speed_mult: float = 1.0
+var _telegraph_mult: float = 1.0
+var _damage_mult: float = 1.0
+
+
+func _ready() -> void:
+	add_to_group(GROUP)
+	config = _load_config(enemy_id)
+	health.setup(float(config.get("max_health", 60.0)))
+	stagger_threshold = float(config.get("stagger_threshold", 25.0))
+	reward = int(config.get("reward", 5))
+	hitbox.source = self
+	hitbox.damage = float(config.get("damage", 30.0))
+	hurtbox.entity = self
+	hurtbox.health = health
+	hurtbox.damaged.connect(_on_damaged)
+	health.died.connect(_on_died)
+	if visual != null:
+		_base_color = visual.color
+		visual.size_mult = size_mult
+		visual.configure(SheetRegistry.spec_for(enemy_id)) # sprite por tipo (T068)
+		visual.bind_health(health) # barra de vida flutuante (T069)
+	# hitbox/hurtbox proporcionais ao tamanho (ex.: chefe 1.8×)
+	hitbox.scale_shape(size_mult)
+	hurtbox.scale_shape(size_mult)
+	_register_states()
+	state.transition_to(&"idle")
+
+
+func _register_states() -> void:
+	state.register_state(&"idle", {"update": _tick_idle})
+	state.register_state(&"chase", {"update": _tick_chase})
+	state.register_state(&"windup", {"enter": _enter_windup, "update": _tick_windup, "exit": _exit_windup})
+	state.register_state(&"attack", {"enter": _enter_attack, "update": _tick_attack})
+	state.register_state(&"recover", {"enter": _enter_recover, "update": _tick_recover})
+	state.register_state(&"stagger", {"enter": _enter_stagger, "update": _tick_stagger})
+	state.register_state(&"dead", {"enter": _enter_dead})
+
+
+func _physics_process(delta: float) -> void:
+	if health.is_dead:
+		return
+	# T053: distance LOD — IA dorme longe do jogador (SC-008: 8+ inimigos 60fps)
+	if _distance_to_player() > float(config.get("aggro_range", 10.0)) * 3.0:
+		velocity = Vector2.ZERO
+		return
+	_check_phases()
+	state.update(delta)
+	velocity += _knockback
+	_knockback = _knockback.move_toward(Vector2.ZERO, 30.0 * delta)
+	move_and_slide()
+
+
+## Boss multi-phase (FR-007): apply next phase modifiers at HP thresholds.
+func _check_phases() -> void:
+	var phases: Array = config.get("phases", [])
+	if phases.is_empty():
+		return
+	for i in range(phases.size()):
+		var phase: Dictionary = phases[i]
+		var threshold := float(phase.get("hp_ratio", 1.0))
+		if health.ratio() <= threshold and _current_phase < i + 1:
+			_current_phase = i + 1
+			_speed_mult = float(phase.get("speed_mult", 1.0))
+			_telegraph_mult = float(phase.get("telegraph_mult", 1.0))
+			_damage_mult = float(phase.get("damage_mult", 1.0))
+			if visual != null:
+				visual.color = COLOR_PHASE2
+
+
+func _player() -> Node:
+	var players := get_tree().get_nodes_in_group("player")
+	return players[0] if not players.is_empty() else null
+
+
+func _distance_to_player() -> float:
+	var player := _player()
+	if player == null:
+		return INF
+	return global_position.distance_to(player.global_position)
+
+
+func _face_player() -> Vector2:
+	var player := _player()
+	if player == null:
+		return Vector2.ZERO
+	var dir: Vector2 = player.global_position - global_position
+	if dir.length_squared() > 0.001:
+		dir = dir.normalized()
+		if visual != null:
+			visual.facing = dir
+	return dir
+
+
+# --- state ticks ---
+
+func _tick_idle(_delta: float) -> void:
+	velocity = Vector2.ZERO
+	if visual != null:
+		visual.set_state("idle")
+	if _distance_to_player() <= float(config.get("aggro_range", 10.0)):
+		state.transition_to(&"chase")
+
+
+func _tick_chase(delta: float) -> void:
+	var player := _player()
+	if player == null:
+		state.transition_to(&"idle")
+		return
+	var dist := _distance_to_player()
+	if dist > float(config.get("aggro_range", 10.0)) * 2.0:
+		state.transition_to(&"idle")
+		return
+	if dist <= float(config.get("attack_range", 2.2)):
+		state.transition_to(&"windup")
+		return
+	var dir := _face_player()
+	var speed := float(config.get("speed", 3.5)) * _speed_mult
+	velocity = dir * speed
+	if visual != null:
+		visual.set_state("walk")
+
+
+func _enter_windup() -> void:
+	velocity = Vector2.ZERO
+	_face_player()
+	_windup_left = float(config.get("telegraph_ms", 650.0)) / 1000.0 * _telegraph_mult
+	if visual != null: # telegraph visual: windup color shift (FR-005)
+		visual.color = COLOR_TELEGRAPH
+		visual.set_state("windup") # pose: frame 0 do golpe (T068)
+
+
+func _tick_windup(delta: float) -> void:
+	_windup_left -= delta
+	if _windup_left <= 0.0:
+		state.transition_to(&"attack")
+
+
+func _exit_windup() -> void:
+	if visual != null:
+		visual.color = _base_color # restore base color (FR-005 readable)
+
+
+func _enter_attack() -> void:
+	_attack_left = float(config.get("attack_active_ms", 150.0)) / 1000.0
+	hitbox.damage = float(config.get("damage", 30.0)) * _damage_mult
+	hitbox.activate()
+	if visual != null:
+		visual.set_state("attack")
+
+
+func _tick_attack(delta: float) -> void:
+	_attack_left -= delta
+	if _attack_left <= 0.0:
+		hitbox.deactivate()
+		state.transition_to(&"recover")
+
+
+func _enter_recover() -> void:
+	_recover_left = float(config.get("recovery_ms", 500.0)) / 1000.0
+
+
+func _tick_recover(delta: float) -> void:
+	_recover_left -= delta
+	if _recover_left <= 0.0:
+		state.transition_to(&"chase")
+
+
+func _enter_stagger() -> void:
+	hitbox.deactivate()
+	_stagger_left = float(config.get("stagger_ms", 400.0)) / 1000.0
+	if visual != null:
+		visual.set_state("hurt")
+
+
+func _tick_stagger(delta: float) -> void:
+	_stagger_left -= delta
+	if _stagger_left <= 0.0:
+		state.transition_to(&"chase")
+
+
+func _enter_dead() -> void:
+	hitbox.deactivate()
+	set_physics_process(false)
+	if visual != null:
+		visual.color = COLOR_DEAD
+		visual.set_state("death")
+		var fade := visual.create_tween()
+		fade.tween_interval(0.8)
+		fade.tween_property(visual, "modulate:a", 0.0, 0.35)
+	await get_tree().create_timer(1.2).timeout
+	queue_free()
+
+
+# --- reactions ---
+
+func _on_damaged(amount: float, _source: Node, _element: String) -> void:
+	if visual != null and not health.is_dead:
+		visual.set_state("hurt", false) # dano leve: só se nada estiver tocando
+		visual.flash_hit()
+	# knockback leve de impacto (T069), menor em inimigos grandes
+	if _source is Node2D:
+		var away := global_position - (_source as Node2D).global_position
+		if away.length_squared() > 0.0001:
+			_knockback = away.normalized() * minf(2.2, amount * 0.05) / maxf(size_mult, 1.0)
+	# Stagger interrupts windup/attack when damage is heavy enough (FR-005 feedback)
+	if state.is_in_state(&"windup") or state.is_in_state(&"attack"):
+		if amount >= stagger_threshold:
+			state.transition_to(&"stagger")
+
+
+func _on_died(_victim: Node) -> void:
+	state.transition_to(&"dead")
+	var flow := get_tree().current_scene
+	if flow != null and flow.has_method("grant_kill_reward"):
+		flow.grant_kill_reward(reward)
+
+
+func _load_config(id: String) -> Dictionary:
+	var all: Array = CatalogLoader.load_dir("res://data/enemies")
+	for entry in all:
+		if str(entry.get("id", "")) == id:
+			return entry
+	push_warning("EnemyAI: config '%s' not found, using defaults" % id)
+	return {}

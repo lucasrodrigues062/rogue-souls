@@ -1,0 +1,58 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/player_controller.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/combat/stamina_component.gd" id="3_stamina"]
+[ext_resource type="Script" path="res://scripts/combat/dodge_component.gd" id="4_dodge"]
+[ext_resource type="Script" path="res://scripts/combat/block_component.gd" id="5_block"]
+[ext_resource type="Script" path="res://scripts/combat/attack_system.gd" id="6_attacks"]
+[ext_resource type="PackedScene" path="res://scenes/combat/hurtbox.tscn" id="7_hurt"]
+[ext_resource type="PackedScene" path="res://scenes/combat/hitbox.tscn" id="8_hit"]
+[ext_resource type="Script" path="res://scripts/render/actor_visual.gd" id="9_visual"]
+[ext_resource type="Script" path="res://scripts/render/player_glow.gd" id="10_glow"]
+
+[sub_resource type="CircleShape2D" id="shape_body"]
+radius = 0.4
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("9_visual")
+radius = 0.6
+height = 1.6
+color = Color(0.35, 0.55, 0.9, 1)
+
+[node name="Glow" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -1.2)
+z_index = -500
+scale = Vector2(0.055, 0.055)
+script = ExtResource("10_glow")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("3_stamina")
+
+[node name="Dodge" type="Node" parent="."]
+script = ExtResource("4_dodge")
+
+[node name="Block" type="Node" parent="."]
+script = ExtResource("5_block")
+
+[node name="Attacks" type="Node" parent="."]
+script = ExtResource("6_attacks")
+
+[node name="Hurtbox" parent="." instance=ExtResource("7_hurt")]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Hitbox" parent="." instance=ExtResource("8_hit")]
+collision_layer = 8
+collision_mask = 4
