@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/dev/sprites_preview.gd" id="1_prev"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/render/iso_room_visual.gd" id="4_floor"]
 [ext_resource type="Script" path="res://scripts/render/iso_camera.gd" id="5_cam"]
 [ext_resource type="Script" path="res://scripts/render/atmosphere.gd" id="6_atmo"]
+[ext_resource type="Script" path="res://scripts/render/room_props.gd" id="7_props"]
 
 [node name="SpritesPreview" type="Node2D"]
 script = ExtResource("1_prev")
@@ -16,6 +17,9 @@ script = ExtResource("4_floor")
 
 [node name="Atmosphere" type="Node" parent="."]
 script = ExtResource("6_atmo")
+
+[node name="Props" type="Node2D" parent="."]
+script = ExtResource("7_props")
 
 [node name="Camera" type="Camera2D" parent="."]
 script = ExtResource("5_cam")

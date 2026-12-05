@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/run/room.gd" id="1_room"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/render/iso_room_visual.gd" id="4_floor"]
 [ext_resource type="Script" path="res://scripts/render/iso_camera.gd" id="5_cam"]
 [ext_resource type="Script" path="res://scripts/render/atmosphere.gd" id="6_atmo"]
+[ext_resource type="Script" path="res://scripts/render/room_props.gd" id="7_props"]
 
 [sub_resource type="RectangleShape2D" id="wall_h"]
 size = Vector2(36, 1)
@@ -24,6 +25,9 @@ size = Vector2(34, 34)
 
 [node name="Atmosphere" type="Node" parent="."]
 script = ExtResource("6_atmo")
+
+[node name="Props" type="Node2D" parent="."]
+script = ExtResource("7_props")
 
 [node name="Walls" type="Node2D" parent="."]
 

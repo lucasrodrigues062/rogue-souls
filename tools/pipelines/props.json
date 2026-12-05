@@ -1,0 +1,14 @@
+{
+  "sheet": "characters_animations_raw/terreno.jpeg",
+  "out_dir": "assets/props",
+  "props": [
+    { "name": "column_tall",   "box": [795, 20, 160, 195] },
+    { "name": "column_small",  "box": [700, 175, 105, 170] },
+    { "name": "brazier",       "box": [900, 55, 130, 150] },
+    { "name": "brazier_small", "box": [780, 280, 105, 105] },
+    { "name": "rubble_wall",   "box": [1025, 15, 295, 205] },
+    { "name": "bones",         "box": [1065, 445, 140, 85] },
+    { "name": "plant",         "box": [1180, 585, 145, 160] },
+    { "name": "broken_column", "box": [1230, 360, 120, 130] }
+  ]
+}
