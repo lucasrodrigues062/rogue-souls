@@ -49,6 +49,43 @@ public static class SheetPipeline {
                 }
             }
         }
+        // remove linhas/colunas de grade (muitos pixels cinza na linha toda)
+        for (int y = 0; y < src.Height; y++) {
+            int gray = 0;
+            for (int x = 0; x < src.Width; x++) {
+                Color p = outBmp.GetPixel(x, y);
+                int mx = Math.Max(p.R, Math.Max(p.G, p.B));
+                int mn = Math.Min(p.R, Math.Min(p.G, p.B));
+                int lum = (p.R + p.G + p.B) / 3;
+                if (p.A > 0 && (mx - mn) < 12 && lum > 70 && lum < 185) gray++;
+            }
+            if (gray > src.Width * 0.55) {
+                for (int x = 0; x < src.Width; x++) {
+                    Color p = outBmp.GetPixel(x, y);
+                    int mx = Math.Max(p.R, Math.Max(p.G, p.B));
+                    int mn = Math.Min(p.R, Math.Min(p.G, p.B));
+                    if ((mx - mn) < 16) outBmp.SetPixel(x, y, Color.FromArgb(0, p.R, p.G, p.B));
+                }
+            }
+        }
+        for (int x = 0; x < src.Width; x++) {
+            int gray = 0;
+            for (int y = 0; y < src.Height; y++) {
+                Color p = outBmp.GetPixel(x, y);
+                int mx = Math.Max(p.R, Math.Max(p.G, p.B));
+                int mn = Math.Min(p.R, Math.Min(p.G, p.B));
+                int lum = (p.R + p.G + p.B) / 3;
+                if (p.A > 0 && (mx - mn) < 12 && lum > 70 && lum < 185) gray++;
+            }
+            if (gray > src.Height * 0.55) {
+                for (int y = 0; y < src.Height; y++) {
+                    Color p = outBmp.GetPixel(x, y);
+                    int mx = Math.Max(p.R, Math.Max(p.G, p.B));
+                    int mn = Math.Min(p.R, Math.Min(p.G, p.B));
+                    if ((mx - mn) < 16) outBmp.SetPixel(x, y, Color.FromArgb(0, p.R, p.G, p.B));
+                }
+            }
+        }
         if (maxX < minX) { outBmp.Dispose(); return null; }
         Rectangle r = new Rectangle(minX, minY, maxX - minX + 1, maxY - minY + 1);
         Bitmap trimmed = outBmp.Clone(r, PixelFormat.Format32bppArgb);
@@ -142,12 +179,21 @@ foreach ($anim in $cfg.animations) {
     if ($r.thresh) { $thresh = [double]$r.thresh }
     $frameW = 140
     if ($r.frame_w) { $frameW = [int]$r.frame_w }
-    $centers = [SheetPipeline]::DetectCenters($sheetPath, [int]$r.y0, [int]$r.y1, [int]$r.x0, [int]$r.x1, [int]$r.count, $thresh)
-    foreach ($cx in $centers) {
-      $bx = [int]$cx - [int]($frameW / 2)
+    $insetY = 4
+    $boxesX = @()
+    if ($r.step) {
+      for ($i = 0; $i -lt [int]$r.count; $i++) {
+        $boxesX += [int]([int]$r.x0 + $i * [int]$r.step)
+      }
+    } else {
+      $centers = [SheetPipeline]::DetectCenters($sheetPath, [int]$r.y0, [int]$r.y1, [int]$r.x0, [int]$r.x1, [int]$r.count, $thresh)
+      foreach ($cx in $centers) {
+        $boxesX += [int]([int]$cx - [int]($frameW / 2))
+      }
+    }
+    foreach ($bx in $boxesX) {
       if ($bx -lt [int]$r.x0) { $bx = [int]$r.x0 }
       if ($bx + $frameW -gt [int]$r.x1) { $bx = [int]$r.x1 - $frameW }
-      $insetY = 4
       $boxArrays.Add([int[]]@($bx, ([int]$r.y0 + $insetY), $frameW, ([int]($r.y1 - $r.y0) - 2 * $insetY)))
     }
   } else {
@@ -182,5 +228,6 @@ $manifestData = @{
 }
 $manifestData | ConvertTo-Json -Depth 6 | Set-Content -Path $manifestPath -Encoding UTF8
 "manifest -> $manifestPath"
+
 
 

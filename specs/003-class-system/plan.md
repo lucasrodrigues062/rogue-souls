@@ -186,3 +186,10 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - `PaintedSpecs` registra as 8 classes; `player_controller.apply_class_kit(class_id)` ativa o visual pintado quando houver manifest (as classes novas passam a valer quando a feature 003 for implementada; hoje bruxo/necromante/paladino do plano antigo já usam a arte nova).
 - Testes: 63/63 (1506 asserts), incluindo carregamento dos 8 manifests.
 - **Limitações conhecidas**: alguns frames de efeito (ultimate/run) podem conter partes cortadas ou vizinhos; folhas com grade fina (bardo/paladino/necromante) deixam linhas residuais em alguns frames. Refinamento manual por frame (ou regeração em grade limpa) fica como próximo passo de arte.
+
+### Polimento de frames + piso do terreno (2026-12-05)
+
+- Pipeline: suporte a `step` (espaçamento fixo) além de centroides; `frame_w` por animação; remoção de linhas de grade (linhas/colunas com muitos pixels cinza) e inset vertical. Corridas do Bardo/Mago e várias skills ficaram com frame único (sem vizinhos); resquícios em alguns frames de efeito permanecem.
+- **Piso**: `assets/sprites/floor_tile.png` substituído por um recorte 64×64 do `terreno.jpeg` (pedra roxa), integrado ao `IsoRoomVisual` existente — piso do jogo agora usa a arte do tileset (ver `assets/characters/_extract/floor_ingame.jpg`).
+- **Propss do tileset** (colunas, braseiros, entulho) ainda não integrados — próximo passo de arte.
+- Testes: 63/63 (1506 asserts).
