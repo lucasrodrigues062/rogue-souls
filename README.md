@@ -45,15 +45,16 @@ godot --path . res://scenes/dev/sprites_preview.tscn
 
 | Ação | Teclado/Mouse | Gamepad |
 |------|---------------|---------|
-| Mover | WASD | Analógico esquerdo |
-| Ataque leve | Clique esq. / J | X |
+| Mover | Clique direito (segurar) / WASD | Analógico esquerdo |
+| Ataque básico | Clique esquerdo / J | X |
 | Ataque pesado | Shift + K | Y |
 | Esquiva (i-frames) | Espaço / L | B |
-| Bloquear | Clique dir. (segurar) | LB (segurar) |
-| Frasco de cura | R | D-pad ↓ |
-| Interagir (saída) | E | A |
+| Bloquear | X (segurar) | LB (segurar) |
+| Habilidades 1–3 | Q / W / E | RB / D-pad ← → |
+| Ultimate | R | Clique do analógico esq. |
+| Frasco de cura | 1 | D-pad ↓ |
+| Interagir (saída) | F | A |
 | Árvore de habilidades | T | Select |
-| Habilidade da arma | Q / clique meio | RB |
 | Tutorial de controles | F1 / Esc | D-pad ↑ |
 
 ## Testes
@@ -62,7 +63,7 @@ godot --path . res://scenes/dev/sprites_preview.tscn
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -ginclude_subdirs -gexit
 ```
 
-Estado atual: **61/61 testes, 1449 asserts** (gates T1–T17). Veja
+Estado atual: **100/100 testes, 1976 asserts** (gates T1–T26). Veja
 `specs/` para spec, plano, contratos e tarefas (Spec Kit).
 
 ## Estrutura

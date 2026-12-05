@@ -36,6 +36,10 @@ var _speed_mult: float = 1.0
 var _telegraph_mult: float = 1.0
 var _damage_mult: float = 1.0
 
+# Status effects das habilidades de classe: status -> { left, data }
+var statuses: Dictionary = {}
+var _dot_clock: float = 1.0
+
 
 func _ready() -> void:
 	add_to_group(GROUP)
@@ -78,6 +82,13 @@ func _register_states() -> void:
 func _physics_process(delta: float) -> void:
 	if health.is_dead:
 		return
+	_tick_statuses(delta)
+	if health.is_dead:
+		return
+	if _has_control_lock():
+		velocity = Vector2.ZERO
+		hitbox.deactivate()
+		return
 	# T053: distance LOD — IA dorme longe do jogador (SC-008: 8+ inimigos 60fps)
 	if _distance_to_player() > float(config.get("aggro_range", 10.0)) * 3.0:
 		velocity = Vector2.ZERO
@@ -108,7 +119,12 @@ func _check_phases() -> void:
 
 func _player() -> Node:
 	var players := get_tree().get_nodes_in_group("player")
-	return players[0] if not players.is_empty() else null
+	if players.is_empty():
+		return null
+	var target := players[0]
+	if target.has_method("is_invisible") and bool(target.is_invisible()):
+		return null
+	return target
 
 
 func _distance_to_player() -> float:
@@ -149,11 +165,17 @@ func _tick_chase(delta: float) -> void:
 	if dist > float(config.get("aggro_range", 10.0)) * 2.0:
 		state.transition_to(&"idle")
 		return
+	if _is_feared():
+		var away := global_position - (player as Node2D).global_position
+		velocity = away.normalized() * float(config.get("speed", 3.5)) * _slow_mult()
+		if visual != null:
+			visual.set_state("walk")
+		return
 	if dist <= float(config.get("attack_range", 2.2)):
 		state.transition_to(&"windup")
 		return
 	var dir := _face_player()
-	var speed := float(config.get("speed", 3.5)) * _speed_mult
+	var speed := float(config.get("speed", 3.5)) * _speed_mult * _slow_mult()
 	velocity = dir * speed
 	if visual != null:
 		visual.set_state("walk")
@@ -227,7 +249,69 @@ func _enter_dead() -> void:
 	queue_free()
 
 
-# --- reactions ---
+# --- status effects (habilidades de classe) --------------------------------
+
+func apply_status(status: String, duration: float, data: Dictionary = {}) -> void:
+	if status == "" or duration <= 0.0 or health.is_dead:
+		return
+	var entry: Dictionary = statuses.get(status, {})
+	entry["left"] = maxf(float(entry.get("left", 0.0)), duration)
+	entry["data"] = data.duplicate(true)
+	statuses[status] = entry
+	if status == "stun" or status == "freeze" or status == "root":
+		velocity = Vector2.ZERO
+		hitbox.deactivate()
+		if visual != null:
+			visual.set_state("hurt", false)
+
+
+func has_status(status: String) -> bool:
+	return statuses.has(status) and float((statuses[status] as Dictionary).get("left", 0.0)) > 0.0
+
+
+func _has_control_lock() -> bool:
+	return has_status("stun") or has_status("freeze") or has_status("root")
+
+
+func _is_feared() -> bool:
+	return has_status("fear")
+
+
+func _slow_mult() -> float:
+	return 0.55 if has_status("slow") else 1.0
+
+
+func _tick_statuses(delta: float) -> void:
+	if statuses.is_empty():
+		return
+	_dot_clock -= delta
+	var dot := 0.0
+	for status in statuses.keys():
+		var entry: Dictionary = statuses[status]
+		entry["left"] = float(entry.get("left", 0.0)) - delta
+		if float(entry["left"]) <= 0.0:
+			statuses.erase(status)
+			continue
+		if status == "bleed" or status == "poison":
+			dot += float((entry.get("data", {}) as Dictionary).get("tick_damage", 3.0))
+	if dot > 0.0 and _dot_clock <= 0.0:
+		_dot_clock = 1.0
+		health.take_damage(dot)
+
+
+func modify_incoming_damage(amount: float, _element: String) -> float:
+	if has_status("mark"):
+		var data: Dictionary = (statuses["mark"] as Dictionary).get("data", {})
+		return amount * float(data.get("damage_taken_mult", 1.15))
+	return amount
+
+
+func apply_knockback(direction: Vector2, force: float) -> void:
+	if force > 0.0 and direction.length_squared() > 0.001:
+		_knockback += direction.normalized() * force
+
+
+# --- reactions -------------------------------------------------------------
 
 func _on_damaged(amount: float, source: Node, _element: String) -> void:
 	var away := Vector2.ZERO

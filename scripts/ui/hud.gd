@@ -12,11 +12,13 @@ const SLOTS := [
 ]
 const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 41 }
 const ABILITY_FALLBACK_SIZE := Vector2(500, 140)
+const SLOT_KEYS := { "s1": "Q", "s2": "W", "s3": "E", "ult": "R", "passive": "P" }
 
 var _player: Node = null
 var _boss_node: Node = null
 var _flash_tween: Tween = null
 var _stamina_tween: Tween = null
+var _cooldowns: Dictionary = {} # slot -> { rect, label, size }
 
 @onready var health_bar: TextureProgressBar = $PlayerFrame/HealthBar
 @onready var mana_bar: TextureProgressBar = $PlayerFrame/ManaBar
@@ -113,6 +115,7 @@ func _on_class_changed(class_id: String) -> void:
 	portrait_crest.visible = crest != null
 	for child in ability_icons.get_children():
 		child.queue_free()
+	_cooldowns.clear()
 	var bar_size := ability_icons.size
 	if bar_size.x <= 1.0:
 		bar_size = ABILITY_FALLBACK_SIZE
@@ -120,6 +123,39 @@ func _on_class_changed(class_id: String) -> void:
 	for entry in SLOTS:
 		var tex := IconCatalog.skill_icon(class_id, str(entry["slot"]))
 		_add_slot_icon(tex, entry, bar_size)
+	for entry in SLOTS:
+		if str(entry["slot"]) != "passive":
+			_add_cooldown_overlay(entry, bar_size)
+		_add_key_label(entry, bar_size)
+
+
+func _process(_delta: float) -> void:
+	if _player == null:
+		return
+	var abilities := _player.get_node_or_null("Abilities") as AbilitySystem
+	if abilities == null or abilities.kit.is_empty():
+		return
+	for entry in SLOTS:
+		var key := str(entry["slot"])
+		var slot: Variant = _slot_value(key)
+		if slot == null or not _cooldowns.has(key):
+			continue
+		var data: Dictionary = _cooldowns[key]
+		var left := abilities.cooldown_left(slot)
+		var rect: ColorRect = data["rect"]
+		var label: Label = data["label"]
+		rect.visible = left > 0.0
+		label.visible = left > 0.0
+		label.text = "%.1f" % left if left > 0.0 else ""
+
+
+func _slot_value(key: String) -> Variant:
+	match key:
+		"s1": return 1
+		"s2": return 2
+		"s3": return 3
+		"ult": return "ultimate"
+	return null
 
 
 func _add_slot_icon(tex: Texture2D, entry: Dictionary, bar_size: Vector2) -> void:
@@ -136,6 +172,50 @@ func _add_slot_icon(tex: Texture2D, entry: Dictionary, bar_size: Vector2) -> voi
 		bar_size.x * float(entry["x"]) - px * 0.5,
 		bar_size.y * float(entry["y"]) - px * 0.5)
 	ability_icons.add_child(rect)
+
+
+func _add_key_label(entry: Dictionary, bar_size: Vector2) -> void:
+	var slot := str(entry["slot"])
+	if not SLOT_KEYS.has(slot):
+		return
+	var px := float(entry["size"])
+	var label := Label.new()
+	label.text = str(SLOT_KEYS[slot])
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
+	label.add_theme_color_override("font_outline_color", Color(0.02, 0.01, 0.0))
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_font_size_override("font_size", 13 if slot == "ult" else 11)
+	label.position = Vector2(
+		bar_size.x * float(entry["x"]) + px * 0.5 - 11.0,
+		bar_size.y * float(entry["y"]) + px * 0.5 - 14.0)
+	ability_icons.add_child(label)
+
+
+func _add_cooldown_overlay(entry: Dictionary, bar_size: Vector2) -> void:
+	var px := float(entry["size"])
+	var rect := ColorRect.new()
+	rect.color = Color(0.02, 0.01, 0.03, 0.68)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.size = Vector2(px, px)
+	rect.position = Vector2(
+		bar_size.x * float(entry["x"]) - px * 0.5,
+		bar_size.y * float(entry["y"]) - px * 0.5)
+	rect.visible = false
+	ability_icons.add_child(rect)
+	var label := Label.new()
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
+	label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0))
+	label.add_theme_constant_override("outline_size", 3)
+	label.add_theme_font_size_override("font_size", 12)
+	label.size = Vector2(px, px)
+	label.position = rect.position
+	label.visible = false
+	ability_icons.add_child(label)
+	_cooldowns[str(entry["slot"])] = {"rect": rect, "label": label, "size": px}
 
 
 ## Feedback de stamina insuficiente (T069): piscada vermelha na barra.

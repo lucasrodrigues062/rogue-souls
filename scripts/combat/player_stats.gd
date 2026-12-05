@@ -8,6 +8,7 @@ var pipeline: EffectPipeline = EffectPipeline.new()
 # Base values (before skill tree).
 var base: Dictionary = {
 	"max_health": 100.0,
+	"max_mana": 100.0,
 	"damage": 20.0,
 	"stamina": 100.0,
 	"move_speed": 6.0,

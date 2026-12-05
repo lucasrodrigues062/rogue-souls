@@ -10,15 +10,16 @@ signal toggle_requested
 
 const CONTROLS := [
 	["Ação", "Teclado / Rato", "Gamepad"],
-	["Mover", "WASD", "Analógico esq."],
-	["Ataque leve", "Clique esq. ou J", "X"],
+	["Mover", "Clique direito (segurar)", "Analógico esq."],
+	["Ataque básico", "Clique esq. ou J", "X"],
 	["Ataque pesado", "Shift + K", "Y"],
 	["Esquiva (i-frames)", "Espaço ou L", "B"],
-	["Bloquear", "Clique dir. (segurar)", "LB (segurar)"],
-	["Frasco de cura", "R", "D-pad ↓"],
-	["Interagir (saída)", "E", "A"],
+	["Bloquear", "X (segurar)", "LB (segurar)"],
+	["Habilidades 1–3", "Q / W / E", "RB / D-pad ← →"],
+	["Ultimate", "R", "Analógico esq. (clique)"],
+	["Frasco de cura", "1", "D-pad ↓"],
+	["Interagir (saída)", "F", "A"],
 	["Árvore de habilidades", "T", "Select"],
-	["Habilidade da arma", "Q ou Clique meio", "RB"],
 	["Abrir/fechar este menu", "F1 ou Esc", "D-pad ↑"],
 ]
 

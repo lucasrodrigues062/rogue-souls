@@ -322,3 +322,15 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Resultado**: 10 em um único atributo **não** forma classe especializada → **Andarilho**. "Guerreiro" agora é apenas um **ramo** da árvore, não uma classe.
 - Capturas: `reveal_andarilho.jpg` (10 Força) e `plan_reveal.jpg` (5 Força + 5 Fé = Paladino).
 - Testes: 80/80 (1664 asserts).
+
+### Controles PC estilo LoL + habilidades QWER (2026-12-05)
+
+- **Movimento**: botão direito do mouse vira `move_to` (segurar persegue o cursor; soltar mantém o destino até chegar). WASD/analógico continuam funcionando e cancelam o destino de clique.
+- **Ataque**: botão esquerdo é o ataque básico (J/gamepad X continuam); o golpe mira no cursor e a hitbox avança na direção da mira (alcance da arma). Ataque pesado segue em Shift+K.
+- **Habilidades**: `Q/W/E/R` executam as 3 ativas + ultimate do kit da classe derivada (`class_skill_1..3`/`class_ultimate`). No gamepad: RB, D-pad ←/→ e clique do analógico esquerdo.
+- **Dados**: novo `data/character/classes.json` (adaptado de `character_skills.json`) com passiva, 3 ativas e ultimate por classe, custos, recargas e **primitivas declarativas** (dano em área/cone, projétil, status, dash, teleporte, escudo, cura, buff, provocar, invocação, zona, marca, invisibilidade, armadilha).
+- **Execução**: `ClassKitCatalog` valida os kits; `AbilitySystem` controla slots/recargas/custos; `AbilityExecutor` aplica as primitivas; projéteis/zonas/invocações e FX são procedurais no espaço isométrico. O HUD mostra teclas Q/W/E/R e o tempo de recarga sobre os ícones.
+- **Status**: inimigos aceitam atordoamento, congelamento, medo, lentidão, raiz, sangramento/veneno (DoT), marca (dano recebido) e provocação; o Cavaleiro Vazio respeita os efeitos.
+- **Escudo**: dano é absorvido pelo escudo antes da vida (Hurtbox pergunta ao ator); invisibilidade tira o jogador do alvo da IA.
+- **Testes**: `test_input_actions`, `test_class_kit`, `test_ability_system`, `test_ability_execution` e `test_pc_controls`; **100/100 testes (1976 asserts)**.
+- **Teclas atualizadas**: tutorial, README e contrato `001/input-map.md`.

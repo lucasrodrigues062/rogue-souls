@@ -5,14 +5,18 @@
 
 | Ação | Teclado/Mouse | Gamepad | Uso |
 |------|---------------|---------|-----|
-| `move` (direcional: `move_left`/`move_right`/`move_up`/`move_down`) | WASD | Left Stick | movimento (FR-001) |
-| `attack_light` | LMB / J | X | combo leve (FR-004) |
-| `attack_heavy` | Shift+LMB / K | Y | ataque pesado |
+| `move_to` | RMB (segurar) | — | movimento por clique, estilo LoL |
+| `move` (direcional: `move_left`/`move_right`/`move_up`/`move_down`) | WASD | Left Stick | movimento alternativo (FR-001) |
+| `attack_light` | LMB / J | X | ataque básico / combo leve (FR-004) |
+| `attack_heavy` | Shift+K | Y | ataque pesado |
 | `dodge` | Space / L | B | esquiva i-frames (FR-002) |
-| `block` | RMB (segurar) | LB (segurar) | bloqueio (FR-003) |
-| `interact` | E | A | portões, recompensas (FR-009) |
-| `use_flask` | R | D-pad down | cura limitada (FR-006) |
-| `cast_weapon` | Q / MMB | RB | recurso da arma mágica/distância |
+| `block` | X (segurar) | LB (segurar) | bloqueio (FR-003) |
+| `class_skill_1` | Q | RB | habilidade de classe 1 |
+| `class_skill_2` | W | D-pad left | habilidade de classe 2 |
+| `class_skill_3` | E | D-pad right | habilidade de classe 3 |
+| `class_ultimate` | R | Left Stick click | ultimate da classe |
+| `interact` | F | A | portões, recompensas (FR-009) |
+| `use_flask` | 1 | D-pad down | cura limitada (FR-006) |
 | `pause` | Esc | Start | menus |
 | `skill_tree` | T | Select | árvore (FR-022) |
 | `tutorial` | F1 | D-pad up | mini menu de controles (abre/fecha; Esc fecha também) |

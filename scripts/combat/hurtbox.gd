@@ -40,7 +40,12 @@ func _find_health() -> HealthComponent:
 func receive_hit(damage: float, source: Node = null, element: String = "physical") -> float:
 	if invincible or health == null or health.is_dead:
 		return 0.0
-	var applied: float = health.take_damage(damage)
+	var incoming := damage
+	if entity != null and entity.has_method("absorb_damage"):
+		incoming = float(entity.absorb_damage(incoming))
+	if entity != null and entity.has_method("modify_incoming_damage"):
+		incoming = float(entity.modify_incoming_damage(incoming, element))
+	var applied: float = health.take_damage(incoming)
 	if applied > 0.0:
 		damaged.emit(applied, source, element)
 	return applied

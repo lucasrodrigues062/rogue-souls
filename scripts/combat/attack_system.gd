@@ -10,6 +10,9 @@ var hitbox: Hitbox = null
 var stamina: StaminaComponent = null
 var damage_mult: float = 1.0 # from PlayerStats build (T042)
 var element_bonus: float = 0.0 # summed elemental bonuses (T042)
+var extra_damage_mult: float = 1.0 # buffs temporários de habilidade
+var attack_speed_mult: float = 1.0 # buffs temporários de velocidade
+var aim_direction: Vector2 = Vector2(0, 1) # mira do mouse (LoL-style)
 
 # Data-driven moveset (T045/FR-019): swapped per weapon via set_weapon().
 var light_combo: Array = [
@@ -72,7 +75,9 @@ func _begin_phase(phase: StringName, duration: float) -> void:
 	_phase = phase
 	_phase_left = duration
 	if phase == &"active" and hitbox != null:
-		hitbox.damage = float(_current["damage"]) * damage_mult + element_bonus
+		var reach := float(_current.get("range", 2.2)) * 0.55
+		hitbox.position = aim_direction.normalized() * reach
+		hitbox.damage = float(_current["damage"]) * damage_mult * extra_damage_mult + element_bonus
 		hitbox.element = weapon_element if weapon_element != "" else "physical"
 		hitbox.activate() # hitbox ativa apenas na janela do golpe (FR-004)
 
@@ -82,7 +87,7 @@ func update(delta: float) -> void:
 		_combo_left -= delta
 	if not is_attacking:
 		return
-	_phase_left -= delta
+	_phase_left -= delta * maxf(attack_speed_mult, 0.05)
 	match _phase:
 		&"startup":
 			if _phase_left <= 0.0:
