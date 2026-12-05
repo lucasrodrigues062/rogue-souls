@@ -86,7 +86,8 @@ func test_plus_button_adds_and_minus_removes() -> void:
 
 func _click_row_button(screen: CanvasLayer, index: int, plus: bool) -> void:
 	var list: Node = screen.get("attr_list")
-	var row: Node = list.get_child(index)
+	var slot: Node = list.get_child(index)
+	var row: Node = slot.get_child(0) if slot.get_child_count() > 0 else slot
 	var btn := row.get_child(row.get_child_count() - (1 if plus else 2)) as TextureButton
 	btn.pressed.emit()
 

@@ -100,9 +100,19 @@ func _make_row(attr: Dictionary) -> Control:
 	var attr_id := str(attr.get("id", ""))
 	var points := int(plan.points.get(attr_id, 0))
 	var row := HBoxContainer.new()
-	row.custom_minimum_size = Vector2(0, 36)
+	row.custom_minimum_size = Vector2(0, 34)
 	row.add_theme_constant_override("separation", 4)
-	row.tooltip_text = "%s — %s\n%s" % [
+	var slot := PanelContainer.new()
+	var slot_style := StyleBoxFlat.new()
+	slot_style.bg_color = Color(0.055, 0.065, 0.085, 0.42)
+	slot_style.set_corner_radius_all(5)
+	slot_style.content_margin_left = 4.0
+	slot_style.content_margin_top = 1.0
+	slot_style.content_margin_right = 4.0
+	slot_style.content_margin_bottom = 1.0
+	slot.add_theme_stylebox_override("panel", slot_style)
+	slot.add_child(row)
+	slot.tooltip_text = "%s — %s\n%s" % [
 		str(attr.get("name", attr_id)),
 		str(attr.get("description", "")),
 		_threshold_hint(attr)]
@@ -149,12 +159,12 @@ func _make_row(attr: Dictionary) -> Control:
 			_rebuild()
 	row.add_child(_make_tex_button(MINUS_TEX, on_minus))
 	row.add_child(_make_tex_button(PLUS_TEX, on_plus))
-	return row
+	return slot
 
 
 ## Barra de 10 slots da folha + pips acesos para os pontos investidos.
 func _make_points_bar(points: int) -> Control:
-	const W := 146.0
+	const W := 140.0
 	const H := 24.0
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(W, H)

@@ -9,6 +9,7 @@ var _target_frames := 120
 var _main: Node = null
 var _plan_arg := ""
 var _play := false
+var _tutorial := false
 
 
 func _initialize() -> void:
@@ -21,6 +22,8 @@ func _initialize() -> void:
 			skip_tutorial = true
 		elif arg == "--play":
 			_play = true
+		elif arg == "--tutorial":
+			_tutorial = true
 		elif arg.begins_with("--frames="):
 			_target_frames = int(arg.substr(9))
 		elif arg.begins_with("--plan="):
@@ -59,6 +62,8 @@ func _process(_delta: float) -> bool:
 		var plan: Variant = _main.get("character_plan")
 		if plan != null:
 			_main._on_plan_confirmed(plan.points.duplicate(true), plan.derived_class())
+	if _tutorial and _frames == 100 and _main != null:
+		_main.toggle_tutorial()
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

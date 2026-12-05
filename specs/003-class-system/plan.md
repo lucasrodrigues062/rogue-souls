@@ -287,3 +287,10 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Câmera/jogador**: no coliseu o jogador começa no centro (0,2), enquadrando a arena.
 - **Testes**: 79/79 (1642 asserts) — coliseu com um único chefe, barra do chefe e vitória ao matá-lo; captura em `assets/characters/_extract/coliseum_final.jpg`.
 - **Limitações**: inimigos comuns ainda usam os sprites antigos (LPC); o coliseu é arte procedural provisória até uma folha dedicada.
+
+### Menus in-game + painel de atributos limpo (2026-12-05)
+
+- **Controles**: `tutorial.tscn` agora usa o `menu_theme` — o botão **“? Controles (F1)”** ganhou o frame compacto dos botões de menu, e o popup usa painel de pedra/dourado, título em Pirata One, corpo em Crimson e o banner ornamentado no **Fechar**. O menu de controles segue o design do jogo.
+- **Distribuição de pontos**: `tools/clean_panel_rows.ps1` apaga as 6 linhas pintadas do painel (preenche a pedra com cor amostrada + gradiente/ruído/rachaduras, com transição suave nas bordas). A cena passou a usar `assets/ui/plan/panel_clean.png` e não tem mais o `PanelShade`; as **7 linhas dinâmicas** ficam direto na pedra, com um trilho escuro discreto, sem duplicar os ícones da arte.
+- Capturas: `assets/characters/_extract/plan_clean.jpg` (painel), `tutorial_style.jpg` (controles) e `coliseum_final.jpg` (arena com o botão de controles novo).
+- Testes: 79/79 (1642 asserts).
