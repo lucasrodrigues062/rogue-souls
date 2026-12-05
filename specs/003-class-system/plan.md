@@ -241,3 +241,12 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Fallback real**: `data/character/character_plan.json` ganha a classe `andarilho` (`is_default_fallback`, `requires {}`, `grants {}`); `CharacterPlan.derived_class()` passa a devolver `andarilho` quando nenhuma especializada é satisfeita (antes `aventureiro`); validação do catálogo permite `requires` vazio só no fallback.
 - Capturas: `assets/characters/_extract/plan_andarilho.jpg` (construtor com Andarilho + ícones) e `andarilho_attack.jpg` (visual pintado).
 - Testes: 66/66 (1586 asserts).
+
+### Morte em alma + X de dano universais (2026-12-05)
+
+- **Morte**: `ActorVisual.set_state("death")` dispara `_start_death_fx()` em qualquer ator (jogador, inimigos, chefe): o corpo desvanece (`_body_fade` no sprite, sombra some junto) e uma **chama branca** procedural (textura gerada em código, 64×160) sobe do centro do corpo com halo aditivo, tremulação lateral e clarão inicial; a chama cresce, sobe e dissipa em ~1,2 s. Vale para classes sem frames de morte (a pose congela) e para o chefe (que toca `death` por baixo).
+- **Dano**: `flash_hit()` marca um **X** branco-quente com contorno escuro no ponto de impacto (deslocado na direção do atacante), com pop de escala, leve subida e fade (~0,5 s); independe dos frames de dano das folhas.
+- **Game over**: a tela de morte entra com fade (overlay escurece após 0,85 s) e ignora input por 0,9 s para a alma subir antes do "VOCÊ MORREU".
+- **Pipeline**: `extract_sheet.ps1` aceita `erase` por animação (retângulos em coordenadas da folha) para apagar restos de poses vizinhas dentro da caixa — usado para remover a ponta de espada que aparecia aos pés do Andarilho no idle.
+- **Testes**: 69/69 (1600 asserts) — o novo `test_actor_visual_fx.gd` cobre geração das texturas e os nós de FX.
+- Capturas: `assets/characters/_extract/death26.jpg` (chama da alma) e `hit9.jpg` (X de dano).

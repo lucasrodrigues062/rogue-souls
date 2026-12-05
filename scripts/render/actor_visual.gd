@@ -61,6 +61,10 @@ var _painted_t: float = 0.0
 var _painted_fps: float = 8.0
 var _painted_loop: bool = true
 var _painted_manual: bool = false
+var _death_fx_started: bool = false
+var _body_fade: float = 1.0
+static var _x_texture: Texture2D = null
+static var _soul_texture: Texture2D = null
 
 
 func _ready() -> void:
@@ -79,6 +83,8 @@ func configure(spec: Dictionary) -> void:
 	_busy = false
 	_frame = 0
 	_frame_t = 0.0
+	_death_fx_started = false
+	_body_fade = 1.0
 	_ensure_sprite()
 	if _sprite != null:
 		_sprite.visible = not spec.is_empty()
@@ -101,6 +107,8 @@ func configure_painted(spec: Dictionary) -> void:
 	_state = "idle"
 	_locomotion = "idle"
 	_busy = false
+	_death_fx_started = false
+	_body_fade = 1.0
 	_ensure_sprite()
 	if _sprite != null:
 		_sprite.visible = true
@@ -140,6 +148,8 @@ func set_state(next: String, force: bool = true) -> void:
 	_frame_t = 0.0
 	_busy = true
 	_painted_manual = false
+	if next == "death":
+		_start_death_fx()
 
 
 func _process(delta: float) -> void:
@@ -155,16 +165,21 @@ func _process(delta: float) -> void:
 	var was_flashing := _flash_left > 0.0
 	if _flash_left > 0.0:
 		_flash_left = maxf(_flash_left - delta, 0.0)
-	if was_flashing or _iframes:
+	var fading := _body_fade > 0.0 and _body_fade < 1.0
+	if was_flashing or _iframes or fading:
 		_refresh_modulate()
+	if fading:
+		queue_redraw() # some a sombra do chão junto com o corpo
 
 
 func _draw() -> void:
 	if (not _spec.is_empty() or not _painted.is_empty()) and _sprite != null:
 		# modo sprite: sombra elíptica no plano do chão
 		var sr := radius * size_mult * sqrt(2.0)
+		var shadow := SHADOW_COLOR
+		shadow.a *= _body_fade
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-		draw_circle(Vector2.ZERO, sr, SHADOW_COLOR)
+		draw_circle(Vector2.ZERO, sr, shadow)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if _health != null and not _health.is_dead and _health.health < _health.max_health:
 			_draw_health_bar()
@@ -174,21 +189,29 @@ func _draw() -> void:
 	# projeção de círculo = elipse 2:1 alinhada (rx = r·√2, ry = rx / 2)
 	var rx := r * sqrt(2.0)
 	# elipse de base primeiro (metade de trás fica coberta pelo corpo)
+	var base_col := color.darkened(0.25)
+	base_col.a *= _body_fade
+	var body_col := color
+	body_col.a *= _body_fade
+	var top_col := color.lightened(0.15)
+	top_col.a *= _body_fade
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, rx, color.darkened(0.25))
+	draw_circle(Vector2.ZERO, rx, base_col)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# corpo
-	draw_rect(Rect2(-rx, -h, rx * 2.0, h), color, true)
+	draw_rect(Rect2(-rx, -h, rx * 2.0, h), body_col, true)
 	# elipse de topo (tampa do cilindro)
 	draw_set_transform(Vector2(0.0, -h), 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, rx, color.lightened(0.15))
+	draw_circle(Vector2.ZERO, rx, top_col)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# bico de facing: ponto na borda da elipse na direção lógica projetada
 	var f := facing
 	if f.length_squared() > 0.0001:
 		var nose := Iso.project(f.normalized() * r)
+		var nose_col := color.darkened(0.45)
+		nose_col.a *= _body_fade
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-		draw_circle(nose, r * 0.3, color.darkened(0.45))
+		draw_circle(nose, r * 0.3, nose_col)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
@@ -218,13 +241,206 @@ func _refresh_modulate() -> void:
 		tint = Color(tint.r * 1.9, tint.g * 1.9, tint.b * 1.9, tint.a)
 	if _iframes:
 		tint.a *= 0.45 + 0.55 * absf(sin(_anim_t * 34.0))
+	tint.a *= _body_fade
 	_sprite.modulate = tint
 
 
-## Flash branco curto ao levar/levar acerto (juice — T069).
-func flash_hit(duration: float = 0.08) -> void:
+## Flash branco curto ao levar acerto + marca "X" onde o dano caiu (juice).
+func flash_hit(duration: float = 0.08, hit_dir: Vector2 = Vector2.ZERO) -> void:
 	_flash_left = maxf(_flash_left, duration)
 	_refresh_modulate()
+	_spawn_damage_mark(hit_dir)
+
+
+## Altura visual do corpo em unidades (sprite pintado tem prioridade).
+func _character_height() -> float:
+	if _sprite != null and _sprite.texture != null and _sprite_top < -0.1:
+		return -_sprite_top
+	if _sprite != null and _sprite.texture != null:
+		return float(_sprite.texture.get_height()) * absf(_sprite.scale.y)
+	return height * size_mult
+
+
+## Altura do centro do corpo em unidades.
+func _body_center_y() -> float:
+	return -_character_height() * 0.56
+
+
+static func _additive_material() -> CanvasItemMaterial:
+	var material := CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return material
+
+
+## Marca um X branco-quente no ponto de impacto (sobe e some).
+func _spawn_damage_mark(hit_dir: Vector2) -> void:
+	if not is_inside_tree():
+		return
+	if _x_texture == null:
+		_x_texture = _build_x_texture()
+	var char_h := maxf(_character_height(), 0.4)
+	var mark := Sprite2D.new()
+	mark.texture = _x_texture
+	mark.centered = true
+	mark.z_index = 2
+	mark.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	var offset := Vector2(0.0, _body_center_y())
+	if hit_dir.length_squared() > 0.0001:
+		offset += Iso.project(hit_dir.normalized() * char_h * 0.06)
+	mark.position = offset
+	# textura 64 px; o X ocupa ~18% da altura do corpo
+	var s := (char_h * 0.18) / 64.0
+	mark.scale = Vector2(s * 0.4, s * 0.4)
+	add_child(mark)
+	var pop := mark.create_tween()
+	pop.set_parallel(true)
+	pop.tween_property(mark, "scale", Vector2(s, s), 0.1) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop.tween_property(mark, "position:y", mark.position.y - char_h * 0.05, 0.45) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var fade := mark.create_tween()
+	fade.tween_interval(0.22)
+	fade.tween_property(mark, "modulate:a", 0.0, 0.25)
+	fade.tween_callback(mark.queue_free)
+
+
+static func _build_x_texture() -> Texture2D:
+	const SIZE := 64
+	var img := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var c := (SIZE - 1) * 0.5
+	var reach := SIZE * 0.44
+	for y in range(SIZE):
+		for x in range(SIZE):
+			var px := float(x) - c
+			var py := float(y) - c
+			var d := minf(absf(px - py), absf(px + py)) / sqrt(2.0)
+			var tip := clampf((reach - Vector2(px, py).length()) / 6.0 + 0.5, 0.0, 1.0)
+			if tip <= 0.0:
+				continue
+			var col := Color(0, 0, 0, 0)
+			if d <= 3.0:
+				# núcleo branco-quente
+				col = Color(1.0, 0.97, 0.9, tip)
+			elif d <= 6.2:
+				# borda laranja
+				var k := (d - 3.0) / 3.2
+				col = Color(1.0, lerpf(0.8, 0.45, k), lerpf(0.55, 0.2, k), tip * lerpf(1.0, 0.55, k))
+			elif d <= 9.4:
+				# contorno escuro para ler em roupas claras
+				var k := (d - 6.2) / 3.2
+				col = Color(0.04, 0.03, 0.03, tip * lerpf(0.45, 0.0, k))
+			else:
+				continue
+			img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
+
+
+## Morte universal: o corpo desvanece e a alma sobe como uma chama branca.
+func _start_death_fx() -> void:
+	if _death_fx_started:
+		return
+	_death_fx_started = true
+	if _soul_texture == null:
+		_soul_texture = _build_soul_texture()
+	var tex_h := float(_soul_texture.get_height())
+	var char_h := maxf(_character_height(), 0.6)
+	var base_y := _body_center_y()
+
+	# clarão inicial no corpo
+	var burst := Sprite2D.new()
+	burst.texture = _soul_texture
+	burst.centered = true
+	burst.material = _additive_material()
+	burst.z_index = 1
+	var bs := (char_h * 0.5) / tex_h
+	burst.scale = Vector2(bs * 0.45, bs * 0.45)
+	burst.position = Vector2(0.0, base_y)
+	burst.modulate = Color(1, 1, 1, 0.7)
+	add_child(burst)
+	var bt := burst.create_tween()
+	bt.set_parallel(true)
+	bt.tween_property(burst, "scale", Vector2(bs, bs), 0.18).set_ease(Tween.EASE_OUT)
+	bt.tween_property(burst, "modulate:a", 0.0, 0.18)
+	bt.chain().tween_callback(burst.queue_free)
+
+	# chama principal com halo aditivo
+	var anchor := Node2D.new()
+	anchor.position = Vector2(0.0, base_y)
+	anchor.z_index = 2
+	add_child(anchor)
+
+	var s := (char_h * 0.5) / tex_h
+	var halo := Sprite2D.new()
+	halo.texture = _soul_texture
+	halo.centered = true
+	halo.material = _additive_material()
+	halo.modulate = Color(0.75, 0.9, 1.0, 0.4)
+	halo.scale = Vector2(s * 1.7, s * 1.7)
+	halo.z_index = -1
+	anchor.add_child(halo)
+
+	var flame := Sprite2D.new()
+	flame.texture = _soul_texture
+	flame.centered = true
+	flame.scale = Vector2(s, s)
+	anchor.add_child(flame)
+
+	var dur := 1.2
+	var rise := char_h * 0.26
+	var move := anchor.create_tween()
+	move.set_parallel(true)
+	move.tween_property(anchor, "position:y", anchor.position.y - rise, dur) \
+		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	move.tween_property(flame, "scale", Vector2(s * 1.12, s * 1.12), dur).set_ease(Tween.EASE_OUT)
+	move.tween_property(halo, "scale", Vector2(s * 1.9, s * 1.9), dur).set_ease(Tween.EASE_OUT)
+
+	# tremulação lateral da chama
+	var sway := flame.create_tween()
+	sway.set_loops(2)
+	var half := dur / 6.0
+	sway.tween_property(flame, "position:x", char_h * 0.045, half) \
+		.set_trans(Tween.TRANS_SINE)
+	sway.tween_property(flame, "position:x", -char_h * 0.045, half) \
+		.set_trans(Tween.TRANS_SINE)
+
+	# some subindo (a chama dissipa)
+	var fade := anchor.create_tween()
+	fade.tween_interval(dur * 0.45)
+	fade.tween_property(flame, "modulate:a", 0.0, dur * 0.55)
+	fade.parallel().tween_property(halo, "modulate:a", 0.0, dur * 0.55)
+	fade.tween_callback(anchor.queue_free)
+
+	# só o corpo some (as chamas são filhas deste nó e continuam visíveis)
+	var body := create_tween()
+	body.tween_interval(0.15)
+	body.tween_property(self, "_body_fade", 0.0, 0.55)
+
+
+static func _build_soul_texture() -> Texture2D:
+	const W := 64
+	const H := 160
+	var img := Image.create(W, H, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var cx := (W - 1) * 0.5
+	for y in range(H):
+		var v := float(H - 1 - y) / float(H - 1) # 0 base, 1 topo
+		var profile := pow(1.0 - v, 0.55) * (0.72 + 0.28 * sin(PI * v))
+		profile *= smoothstep(0.0, 0.12, v) * 0.75 + 0.25 # base arredondada
+		var half := profile * (W * 0.5 - 1.0)
+		if half <= 0.4:
+			continue
+		var lean := sin(v * 3.0) * W * 0.08 * v
+		var bottom_fade := clampf(float(H - 1 - y) / 14.0, 0.0, 1.0)
+		for x in range(W):
+			var edge := clampf(1.0 - absf(float(x) - cx - lean) / half, 0.0, 1.0)
+			if edge <= 0.0:
+				continue
+			var core := pow(edge, 1.2)
+			var a := clampf(pow(edge, 0.3) * (0.55 + 0.45 * profile) * bottom_fade, 0.0, 1.0)
+			var col := Color(lerpf(0.72, 1.0, core), lerpf(0.88, 1.0, core), 1.0, a)
+			img.set_pixel(x, y, col)
+	return ImageTexture.create_from_image(img)
 
 
 ## Piscada de invencibilidade durante a esquiva (T069).

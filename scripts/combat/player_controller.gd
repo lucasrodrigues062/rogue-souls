@@ -186,12 +186,15 @@ func _on_attack_started(_kind: String, _index: int) -> void:
 	visual.set_state("attack")
 
 
-func _on_hurtbox_damaged(_amount: float, _source: Node, _element: String) -> void:
+func _on_hurtbox_damaged(_amount: float, source: Node, _element: String) -> void:
 	if health.is_dead:
 		return
 	if visual != null:
+		var hit_dir := Vector2.ZERO
+		if source is Node2D:
+			hit_dir = global_position - (source as Node2D).global_position
 		visual.set_state("hurt")
-		visual.flash_hit(0.1)
+		visual.flash_hit(0.1, hit_dir)
 	if _camera != null and _camera.has_method("add_shake"):
 		_camera.add_shake(0.3, 0.3)
 

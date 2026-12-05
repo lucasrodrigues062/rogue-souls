@@ -14,6 +14,8 @@ var _visual: ActorVisual = null
 var _class_id := "barbaro"
 var _cycle: Array = []
 var _compare := false
+var _fx := ""
+var _fx_done := false
 
 @onready var label: Label = $UI/Label
 
@@ -27,6 +29,8 @@ func _ready() -> void:
 			_capture_path = arg.substr(10)
 		elif arg.begins_with("--at="):
 			_capture_at_ms = int(float(arg.substr(5)) * 1000.0)
+		elif arg.begins_with("--fx="):
+			_fx = arg.substr(5)
 		elif arg == "--compare":
 			_compare = true
 
@@ -54,12 +58,20 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _visual == null or _cycle.is_empty():
 		return
-	_t += delta
-	if _t >= STEP_SEC:
-		_t = 0.0
-		_idx = (_idx + 1) % _cycle.size()
-		_visual.play_painted(str(_cycle[_idx]))
-		label.text = "%s — %s" % [_class_id, str(_cycle[_idx])]
+	if _fx != "":
+		if not _fx_done and Time.get_ticks_msec() - _start_ms >= 700:
+			_fx_done = true
+			if _fx == "death":
+				_visual.set_state("death")
+			else:
+				_visual.flash_hit(0.5, Vector2(1, 0.4))
+	else:
+		_t += delta
+		if _t >= STEP_SEC:
+			_t = 0.0
+			_idx = (_idx + 1) % _cycle.size()
+			_visual.play_painted(str(_cycle[_idx]))
+			label.text = "%s — %s" % [_class_id, str(_cycle[_idx])]
 	if _capture_path != "" and Time.get_ticks_msec() - _start_ms >= _capture_at_ms:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(_capture_path)

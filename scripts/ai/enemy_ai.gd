@@ -222,25 +222,22 @@ func _enter_dead() -> void:
 	set_physics_process(false)
 	if visual != null:
 		visual.color = COLOR_DEAD
-		visual.set_state("death")
-		var fade := visual.create_tween()
-		fade.tween_interval(0.8)
-		fade.tween_property(visual, "modulate:a", 0.0, 0.35)
+		visual.set_state("death") # corpo desvanece + alma (chama branca)
 	await get_tree().create_timer(1.2).timeout
 	queue_free()
 
 
 # --- reactions ---
 
-func _on_damaged(amount: float, _source: Node, _element: String) -> void:
-	if visual != null and not health.is_dead:
-		visual.set_state("hurt", false) # dano leve: só se nada estiver tocando
-		visual.flash_hit()
-	# knockback leve de impacto (T069), menor em inimigos grandes
-	if _source is Node2D:
-		var away := global_position - (_source as Node2D).global_position
+func _on_damaged(amount: float, source: Node, _element: String) -> void:
+	var away := Vector2.ZERO
+	if source is Node2D:
+		away = global_position - (source as Node2D).global_position
 		if away.length_squared() > 0.0001:
 			_knockback = away.normalized() * minf(2.2, amount * 0.05) / maxf(size_mult, 1.0)
+	if visual != null and not health.is_dead:
+		visual.set_state("hurt", false) # dano leve: só se nada estiver tocando
+		visual.flash_hit(0.08, away) # flash + X no ponto de impacto
 	# Stagger interrupts windup/attack when damage is heavy enough (FR-005 feedback)
 	if state.is_in_state(&"windup") or state.is_in_state(&"attack"):
 		if amount >= stagger_threshold:

@@ -208,7 +208,7 @@ public static class SheetPipeline {
         }
     }
     public static string Extract(string sheetPath, string outDir, string anim,
-                                 int[][] boxes, int fps, bool loop) {
+                                 int[][] boxes, int[][] erases, int fps, bool loop) {
         using (Bitmap sheet = new Bitmap(sheetPath)) {
             bg = sheet.GetPixel(2, 2);
             List<Bitmap> frames = new List<Bitmap>();
@@ -217,6 +217,20 @@ public static class SheetPipeline {
                 r.Intersect(new Rectangle(0, 0, sheet.Width, sheet.Height));
                 if (r.Width <= 0 || r.Height <= 0) continue;
                 using (Bitmap crop = sheet.Clone(r, PixelFormat.Format32bppArgb)) {
+                    // apaga restos de poses vizinhas que caem dentro da caixa
+                    if (erases != null) {
+                        foreach (int[] e in erases) {
+                            Rectangle er = new Rectangle(e[0], e[1], e[2], e[3]);
+                            er.Intersect(r);
+                            if (er.Width <= 0 || er.Height <= 0) continue;
+                            Rectangle local = new Rectangle(er.X - r.X, er.Y - r.Y, er.Width, er.Height);
+                            using (Graphics g = Graphics.FromImage(crop)) {
+                                using (SolidBrush br = new SolidBrush(bg)) {
+                                    g.FillRectangle(br, local);
+                                }
+                            }
+                        }
+                    }
                     Bitmap f = KeyAndTrim(crop);
                     if (f != null) frames.Add(f);
                 }
@@ -256,6 +270,12 @@ $manifestPath = Join-Path $root $cfg.manifest
 
 $result = @{}
 foreach ($anim in $cfg.animations) {
+  $eraseArrays = New-Object 'System.Collections.Generic.List[int[]]'
+  if ($anim.erase) {
+    foreach ($e in $anim.erase) {
+      $eraseArrays.Add([int[]]@([int]$e[0], [int]$e[1], [int]$e[2], [int]$e[3]))
+    }
+  }
   $boxArrays = New-Object 'System.Collections.Generic.List[int[]]'
   if ($anim.rows) {
     $r = $anim.rows
@@ -285,7 +305,7 @@ foreach ($anim in $cfg.animations) {
       $boxArrays.Add([int[]]@([int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3]))
     }
   }
-  $line = [SheetPipeline]::Extract($sheetPath, $outDir, $anim.name, $boxArrays.ToArray(), [int]$anim.fps, [bool]$anim.loop)
+  $line = [SheetPipeline]::Extract($sheetPath, $outDir, $anim.name, $boxArrays.ToArray(), $eraseArrays.ToArray(), [int]$anim.fps, [bool]$anim.loop)
   Write-Output $line
   if ($line -like "ANIM|*") {
     $parts = $line.Split("|")

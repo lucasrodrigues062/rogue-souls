@@ -5,7 +5,7 @@
   "manifest": "data/characters/andarilho.json",
   "units_per_px": 0.022,
   "animations": [
-    { "name": "idle",        "fps": 4, "loop": true,  "boxes": [[130, 80, 245, 436], [517, 80, 299, 434], [875, 78, 244, 433]] },
+    { "name": "idle",        "fps": 4, "loop": true,  "erase": [[346, 494, 34, 26]], "boxes": [[130, 80, 245, 436], [517, 80, 299, 434], [875, 78, 244, 433]] },
     { "name": "run",         "fps": 8, "loop": true,  "boxes": [[1502, 125, 330, 377], [1887, 122, 327, 377], [2259, 128, 387, 348]] },
     { "name": "attack",      "fps": 8, "loop": false, "boxes": [[125, 504, 328, 471], [464, 582, 537, 394], [1014, 602, 442, 379]] },
     { "name": "skill_cast",  "fps": 8, "loop": false, "boxes": [[1491, 516, 711, 454]] },
