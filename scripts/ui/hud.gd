@@ -4,14 +4,14 @@ extends CanvasLayer
 
 ## Posições (razão do tamanho da barra) dos slots na arte da ability bar.
 const SLOTS := [
-	{ "slot": "s1", "x": 0.235, "y": 0.645, "size": 46 },
-	{ "slot": "s2", "x": 0.347, "y": 0.645, "size": 46 },
-	{ "slot": "s3", "x": 0.465, "y": 0.645, "size": 46 },
-	{ "slot": "ult", "x": 0.650, "y": 0.645, "size": 68 },
-	{ "slot": "passive", "x": 0.797, "y": 0.645, "size": 42 },
+	{ "slot": "s1", "x": 0.235, "y": 0.645, "size": 33 },
+	{ "slot": "s2", "x": 0.347, "y": 0.645, "size": 33 },
+	{ "slot": "s3", "x": 0.465, "y": 0.645, "size": 33 },
+	{ "slot": "ult", "x": 0.650, "y": 0.645, "size": 48 },
+	{ "slot": "passive", "x": 0.797, "y": 0.645, "size": 30 },
 ]
-const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 58 }
-const ABILITY_FALLBACK_SIZE := Vector2(700, 197)
+const CREST_SLOT := { "x": 0.115, "y": 0.630, "size": 41 }
+const ABILITY_FALLBACK_SIZE := Vector2(500, 140)
 
 var _player: Node = null
 var _boss_node: Node = null

@@ -304,3 +304,11 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Brasão no círculo**: o crest do HUD cresceu para preencher o buraco redondo do retrato (104 px) e o crest da barra de habilidades foi para 58 px.
 - Capturas: `plan_mystery.jpg`, `plan_reveal.jpg` e `hud_crest.jpg`.
 - Testes: 79/79 (1645 asserts).
+
+### HUD compacto (2026-12-05)
+
+- **Retrato/barras**: moldura do jogador de 500×200 → **360×150**; retrato 110×130 (crest 76), barras de vida/mana/stamina em 240×42 / 230×41 / 212×43.
+- **Barra de habilidades**: 700×197 → **500×140**, com ícones 33/48/30 e crest 41.
+- **Barra do chefe**: 560×110 → **480×94**, mantida entre o jogador e a barra de habilidades.
+- **Frascos** em 16px e botão **“? Controles (F1)”** em 188×40 (fonte 13).
+- Captura: `assets/characters/_extract/hud_small.jpg`. Testes: 79/79 (1645 asserts).
