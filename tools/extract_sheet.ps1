@@ -86,6 +86,18 @@ public static class SheetPipeline {
                 }
             }
         }
+        RemoveEdgeSlivers(outBmp);
+        minX = src.Width; minY = src.Height; maxX = -1; maxY = -1;
+        for (int y = 0; y < src.Height; y++) {
+            for (int x = 0; x < src.Width; x++) {
+                if (outBmp.GetPixel(x, y).A > 16) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
         if (maxX < minX) { outBmp.Dispose(); return null; }
         Rectangle r = new Rectangle(minX, minY, maxX - minX + 1, maxY - minY + 1);
         Bitmap trimmed = outBmp.Clone(r, PixelFormat.Format32bppArgb);
@@ -123,6 +135,78 @@ public static class SheetPipeline {
         }
     }
 
+    // Remove componentes pequenos encostados nas bordas esquerda/direita
+    // (restos de frames vizinhos nas folhas com efeitos largos).
+    static void RemoveEdgeSlivers(Bitmap bmp) {
+        int w = bmp.Width;
+        int h = bmp.Height;
+        int total = 0;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                if (bmp.GetPixel(x, y).A > 16) total++;
+        if (total == 0) return;
+        bool[] visited = new bool[w * h];
+        int[] stack = new int[w * h];
+        for (int sy = 0; sy < h; sy++) {
+            for (int sx = 0; sx < w; sx++) {
+                int start = sy * w + sx;
+                if (visited[start]) continue;
+                visited[start] = true;
+                if (bmp.GetPixel(sx, sy).A <= 16) continue;
+                int sp = 0;
+                stack[sp++] = start;
+                int count = 0;
+                bool touchL = false;
+                bool touchR = false;
+                int firstIdx = -1;
+                while (sp > 0) {
+                    int cur = stack[--sp];
+                    if (firstIdx < 0) firstIdx = cur;
+                    count++;
+                    int x = cur % w;
+                    int y = cur / w;
+                    if (x == 0) touchL = true;
+                    if (x == w - 1) touchR = true;
+                    int[] nx = { x - 1, x + 1, x, x };
+                    int[] ny = { y, y, y - 1, y + 1 };
+                    for (int k = 0; k < 4; k++) {
+                        int px = nx[k];
+                        int py = ny[k];
+                        if (px < 0 || py < 0 || px >= w || py >= h) continue;
+                        int ni = py * w + px;
+                        if (visited[ni]) continue;
+                        visited[ni] = true;
+                        if (bmp.GetPixel(px, py).A > 16) stack[sp++] = ni;
+                    }
+                }
+                if ((touchL || touchR) && count < total * 0.2) {
+                    // recolhe o componente para zerar (preserva o primeiro idx)
+                    sp = 0;
+                    stack[sp++] = firstIdx;
+                    bool[] seen = new bool[w * h];
+                    seen[firstIdx] = true;
+                    while (sp > 0) {
+                        int cur = stack[--sp];
+                        int x = cur % w;
+                        int y = cur / w;
+                        Color p = bmp.GetPixel(x, y);
+                        bmp.SetPixel(x, y, Color.FromArgb(0, p.R, p.G, p.B));
+                        int[] nx = { x - 1, x + 1, x, x };
+                        int[] ny = { y, y, y - 1, y + 1 };
+                        for (int k = 0; k < 4; k++) {
+                            int px = nx[k];
+                            int py = ny[k];
+                            if (px < 0 || py < 0 || px >= w || py >= h) continue;
+                            int ni = py * w + px;
+                            if (seen[ni]) continue;
+                            seen[ni] = true;
+                            if (bmp.GetPixel(px, py).A > 16) stack[sp++] = ni;
+                        }
+                    }
+                }
+            }
+        }
+    }
     public static string Extract(string sheetPath, string outDir, string anim,
                                  int[][] boxes, int fps, bool loop) {
         using (Bitmap sheet = new Bitmap(sheetPath)) {
@@ -228,6 +312,7 @@ $manifestData = @{
 }
 $manifestData | ConvertTo-Json -Depth 6 | Set-Content -Path $manifestPath -Encoding UTF8
 "manifest -> $manifestPath"
+
 
 
 

@@ -208,3 +208,10 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Braseiros com brilho**: glow aditivo radial (gerado em código) tremulando, abaixo do sprite do braseiro e acima do piso.
 - Frames finais: ultimates do **Assassino** (4 frames limpos), **Bruxo** (5) e **Necromante** (2) com caixas manuais; idle/run do Bruxo e run do Assassino estreitados para eliminar vizinhos.
 - Captura: `assets/characters/_extract/room_props2.jpg` (braseiros acesos + props). Testes: 63/63 (1506 asserts).
+
+### Ajuste das pendências (2026-12-05)
+
+- Pipeline: **remoção de lascas de borda** (`RemoveEdgeSlivers`) — componentes pequenos encostados nas bordas esquerda/direita (restos de frames vizinhos) são zerados após o keying; o bbox é recalculado antes do trim.
+- Resultado: idle do **Bruxo** com uma figura por frame; ultimates do **Assassino** (4 frames) e **Bruxo** (5) limpos; corridas sem duplicatas completas (restam poeira/arcos próprios).
+- Limitação remanescente (inerente à folha): arcos/explosões que cruzam a divisa entre frames ficam truncados na borda do recorte — resolver exige redesenho/regeneração pontual, não é artefato do pipeline.
+- Testes: 63/63 (1506 asserts).
