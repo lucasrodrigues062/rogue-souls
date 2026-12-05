@@ -281,9 +281,9 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 ### Modo arena única: coliseu (2026-12-05)
 
 - **Fluxo**: `RunManager.SINGLE_ARENA` gera um grafo de **uma sala** (`RoomGraph.single_arena`, tipo `arena`, sem saídas); `complete_room` nessa sala encerra a tentativa em **vitória**. Sem escolha de rota/entrada/recompensa até a gameplay evoluir.
-- **Coliseu**: `room.gd` monta a arena — ondas (3 comuns → 4 com elite → chefe + 2 adds), anúncio "ONDA N"/"O CAVALEIRO VAZIO", cura de 20% entre ondas, cerca elíptica invisível (28 segmentos) e atmosfera quente. `ColiseumVisual` desenha areia, arquibancadas, multidão, anéis e emblema central em código; `room_props` ganhou o set `arena` (colunas/braseiros/entulho).
-- **Chefe**: o chefe da onda 3 entra no grupo `boss`; o HUD liga a barra na hora (`bind_boss_to`), não só no `_ready`.
+- **Coliseu**: `room.gd` monta a arena — **um único inimigo, o Cavaleiro Vazio** (sem ondas nem adds), anunciado com o nome ao começar, cerca elíptica invisível (28 segmentos) e atmosfera quente. O chefe só entra quando o mundo despausa (depois do construtor); derrotá-lo encerra em vitória. `ColiseumVisual` desenha areia, arquibancadas, multidão, anéis e emblema central em código; `room_props` ganhou o set `arena` (colunas/braseiros/entulho).
+- **HUD**: a barra do chefe fica entre o jogador e a barra de habilidades e é ligada no spawn (`bind_boss_to`).
 - **Visual da classe**: `apply_class_kit` resolve o alias de arte (`guerreiro→barbaro`, `arqueiro→cacador`, `elemental→mago`) também no sprite pintado, não só nos ícones.
 - **Câmera/jogador**: no coliseu o jogador começa no centro (0,2), enquadrando a arena.
-- **Testes**: 79/79 (1642 asserts) — novo teste de ponta a ponta das 3 ondas até o chefe/vitória e barra do chefe; captura em `assets/characters/_extract/coliseum_final.jpg`.
+- **Testes**: 79/79 (1642 asserts) — coliseu com um único chefe, barra do chefe e vitória ao matá-lo; captura em `assets/characters/_extract/coliseum_final.jpg`.
 - **Limitações**: inimigos comuns ainda usam os sprites antigos (LPC); o coliseu é arte procedural provisória até uma folha dedicada.

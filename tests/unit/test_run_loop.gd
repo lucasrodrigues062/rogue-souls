@@ -30,24 +30,21 @@ func test_arena_boots_as_single_room() -> void:
 	assert_eq(int(save["active_run"]["seed"]), main.run.seed(), "save carries run seed")
 
 
-func test_arena_waves_reach_boss_and_victory() -> void:
+func test_arena_has_only_boss_and_wins() -> void:
 	var main := _boot_main()
 	for i in range(6):
 		await get_tree().process_frame
 	_confirm_plan(main)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var room := main._current_arena
-	await get_tree().create_timer(1.6).timeout
-	assert_eq(room.get_node("Spawns").get_child_count(), 3, "wave 1 = 3 inimigos")
-	_kill_spawns(room)
-	await get_tree().create_timer(2.6).timeout
-	assert_eq(room.get_node("Spawns").get_child_count(), 4, "wave 2 = 4 inimigos")
-	_kill_spawns(room)
-	await get_tree().create_timer(2.6).timeout
-	assert_gt(get_tree().get_nodes_in_group("boss").size(), 0, "chefe spawnou na onda 3")
-	assert_true(main._current_arena.get_node("HUD").boss_bar.visible, "barra do chefe no HUD")
+	assert_eq(room.get_node("Spawns").get_child_count(), 1, "um único inimigo")
+	assert_eq(get_tree().get_nodes_in_group("enemy").size(), 1, "só o Cavaleiro Vazio")
+	assert_gt(get_tree().get_nodes_in_group("boss").size(), 0, "chefe no grupo boss")
+	assert_true(room.get_node("HUD").boss_bar.visible, "barra do chefe no HUD")
 	_kill_spawns(room)
 	await get_tree().create_timer(1.6).timeout
-	assert_eq(main.run.state, "victory", "arena limpa = vitória")
+	assert_eq(main.run.state, "victory", "matar o chefe = vitória")
 	assert_true(main.game_over.visible, "tela de vitória")
 
 

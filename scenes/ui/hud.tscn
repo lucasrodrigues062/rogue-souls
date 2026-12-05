@@ -115,10 +115,10 @@ text = "Frascos: 3"
 
 [node name="BossBar" type="TextureProgressBar" parent="."]
 visible = false
-offset_left = 266.0
-offset_top = 292.0
-offset_right = 886.0
-offset_bottom = 413.0
+offset_left = 296.0
+offset_top = 326.0
+offset_right = 856.0
+offset_bottom = 436.0
 mouse_filter = 2
 max_value = 100.0
 value = 100.0

@@ -7,7 +7,7 @@
     "elite": { "min_enemies": 2, "max_enemies": 3, "elite": true },
     "recompensa": { "min_enemies": 0, "max_enemies": 0 },
     "chefe": { "boss": "cavaleiro_vazio" },
-    "arena": { "waves": 3, "boss": "cavaleiro_vazio" },
+    "arena": { "boss": "cavaleiro_vazio" },
     "entrada": { "min_enemies": 0, "max_enemies": 0 }
   },  "rewards": {
     "recompensa": ["heal_flask", "max_health", "damage_bonus", "currency"]
