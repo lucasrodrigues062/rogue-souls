@@ -41,7 +41,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "all"
         },
         {
           "slot": 2,
@@ -66,7 +67,8 @@
               },
               "type": "shield"
             }
-          ]
+          ],
+          "battle_target": "self"
         },
         {
           "slot": 3,
@@ -94,7 +96,8 @@
               },
               "type": "damage_area"
             }
-          ]
+          ],
+          "battle_target": "single"
         }
       ],
       "ultimate": {
@@ -130,7 +133,8 @@
             },
             "type": "damage_area"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -165,7 +169,8 @@
               },
               "type": "projectile"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -185,7 +190,8 @@
               },
               "type": "trap"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 3,
@@ -214,7 +220,8 @@
               },
               "type": "projectile"
             }
-          ]
+          ],
+          "battle_target": "single"
         }
       ],
       "ultimate": {
@@ -248,7 +255,8 @@
             },
             "type": "status"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -284,7 +292,8 @@
               },
               "type": "projectile"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -313,7 +322,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "all"
         },
         {
           "slot": 3,
@@ -339,7 +349,8 @@
               },
               "type": "damage_area"
             }
-          ]
+          ],
+          "battle_target": "self"
         }
       ],
       "ultimate": {
@@ -374,7 +385,8 @@
             },
             "type": "zone"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -415,7 +427,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -452,7 +465,8 @@
               },
               "type": "heal"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 3,
@@ -481,7 +495,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "all"
         }
       ],
       "ultimate": {
@@ -516,7 +531,8 @@
             },
             "type": "heal"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -552,7 +568,8 @@
               },
               "type": "summon"
             }
-          ]
+          ],
+          "battle_target": "self"
         },
         {
           "slot": 2,
@@ -587,7 +604,8 @@
               },
               "type": "heal"
             }
-          ]
+          ],
+          "battle_target": "all"
         },
         {
           "slot": 3,
@@ -616,7 +634,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "all"
         }
       ],
       "ultimate": {
@@ -648,7 +667,8 @@
             },
             "type": "zone"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -702,7 +722,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -730,7 +751,8 @@
               },
               "type": "shield"
             }
-          ]
+          ],
+          "battle_target": "all"
         },
         {
           "slot": 3,
@@ -754,7 +776,8 @@
               },
               "type": "heal"
             }
-          ]
+          ],
+          "battle_target": "self"
         }
       ],
       "ultimate": {
@@ -781,7 +804,8 @@
             },
             "type": "damage_area"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -822,7 +846,8 @@
               },
               "type": "damage_area"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -841,7 +866,8 @@
               },
               "type": "buff"
             }
-          ]
+          ],
+          "battle_target": "self"
         },
         {
           "slot": 3,
@@ -868,7 +894,8 @@
               },
               "type": "damage_area"
             }
-          ]
+          ],
+          "battle_target": "self"
         }
       ],
       "ultimate": {
@@ -904,7 +931,8 @@
             },
             "type": "invisibility"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -939,7 +967,8 @@
               },
               "type": "projectile"
             }
-          ]
+          ],
+          "battle_target": "single"
         },
         {
           "slot": 2,
@@ -964,7 +993,8 @@
               },
               "type": "heal"
             }
-          ]
+          ],
+          "battle_target": "self"
         },
         {
           "slot": 3,
@@ -984,7 +1014,8 @@
               },
               "type": "status"
             }
-          ]
+          ],
+          "battle_target": "all"
         }
       ],
       "ultimate": {
@@ -1017,7 +1048,8 @@
             },
             "type": "status"
           }
-        ]
+        ],
+        "battle_target": "all"
       }
     },
     {
@@ -1058,7 +1090,8 @@
               },
               "type": "damage_area"
             }
-          ]
+          ],
+          "battle_target": "all"
         },
         {
           "slot": 2,
@@ -1089,7 +1122,8 @@
               },
               "type": "heal"
             }
-          ]
+          ],
+          "battle_target": "self"
         },
         {
           "slot": 3,
@@ -1113,7 +1147,8 @@
               },
               "type": "buff"
             }
-          ]
+          ],
+          "battle_target": "self"
         }
       ],
       "ultimate": {
@@ -1144,7 +1179,8 @@
             },
             "type": "zone"
           }
-        ]
+        ],
+        "battle_target": "all"
       },
       "is_default_fallback": true,
       "description": "Classe padrão atribuída automaticamente quando a distribuição inicial de pontos não atende aos requisitos específicos de nenhuma das 8 classes especializadas."

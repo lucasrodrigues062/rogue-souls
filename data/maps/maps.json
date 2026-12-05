@@ -1,0 +1,46 @@
+{
+  "maps": [
+    {
+      "id": "catacumbas",
+      "name": "Catacumbas",
+      "subtitle": "Os ossos esquecidos",
+      "theme": "catacumbas",
+      "tint": [0.58, 0.55, 0.72],
+      "enemy_scale": 1.0,
+      "encounters": [
+        { "id": "cat_1", "name": "Ratos da Cripta", "enemies": ["ghoul", "hound"] },
+        { "id": "cat_2", "name": "Coro de Ossos", "enemies": ["ghoul", "ghoul", "hound"] },
+        { "id": "cat_3", "name": "Guarda do Ossuário", "enemies": ["brute", "hound"] }
+      ],
+      "boss": { "id": "cat_boss", "name": "O Guardião dos Ossos", "enemies": ["warden"] }
+    },
+    {
+      "id": "coliseu",
+      "name": "Coliseu",
+      "subtitle": "A areia dos condenados",
+      "theme": "coliseu",
+      "tint": [0.9, 0.76, 0.55],
+      "enemy_scale": 1.1,
+      "encounters": [
+        { "id": "col_1", "name": "Arena Menor", "enemies": ["hound", "hound"] },
+        { "id": "col_2", "name": "Gladiadores", "enemies": ["brute", "ghoul"] },
+        { "id": "col_3", "name": "Feras da Areia", "enemies": ["brute", "hound", "hound"] }
+      ],
+      "boss": { "id": "col_boss", "name": "O Cavaleiro Vazio", "enemies": ["cavaleiro_vazio"] }
+    },
+    {
+      "id": "cripta",
+      "name": "Cripta Profunda",
+      "subtitle": "Onde a luz não chega",
+      "theme": "cripta",
+      "tint": [0.42, 0.66, 0.7],
+      "enemy_scale": 1.3,
+      "encounters": [
+        { "id": "cry_1", "name": "Sussurros", "enemies": ["ghoul", "ghoul", "hound"] },
+        { "id": "cry_2", "name": "Guarda de Pedra", "enemies": ["brute", "brute"] },
+        { "id": "cry_3", "name": "Legião", "enemies": ["ghoul", "hound", "brute"] }
+      ],
+      "boss": { "id": "cry_boss", "name": "O Cavaleiro Vazio", "enemies": ["cavaleiro_vazio"] }
+    }
+  ]
+}

@@ -212,16 +212,12 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.9, 0.95, 1)
 theme_override_constants/line_spacing = 5
 theme_override_font_sizes/font_size = 22
-text = "WASD / setas — mover
-Botão esquerdo / J — atacar
-Botão direito — bloquear
-K — ataque pesado
-Espaço / L — esquivar
-E — interagir
-Q — magia da arma
-R — beber frasco
+text = "Batalhas por turnos: escolha Atacar, Habilidades, Item ou Defender.
+Atalhos: 1 atacar · 2 habilidades · 3 item · 4 defender.
+Habilidades da classe: Q / W / E / R (com custo e recarga).
+Cada mapa tem 3 desafios + 1 chefe; vencer o chefe libera o próximo mapa.
 T — árvore de habilidades
-F1 — tutorial          Esc — pausa"
+F1 — controles          Esc — pausa"
 autowrap_mode = 2
 
 [node name="CloseHelpButton" type="Button" parent="HelpPanel/Panel/VBox"]

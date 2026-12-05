@@ -13,7 +13,7 @@ func show_result(victory: bool) -> void:
 	else:
 		title.text = "Você Morreu"
 		title.modulate = Color.WHITE
-	hint.text = "Pressione E (gamepad: A) para nova tentativa"
+	hint.text = "Pressione F (gamepad: A) para nova tentativa"
 	visible = true
 	_input_at_ms = Time.get_ticks_msec() + 900 # deixa a alma subir antes de aceitar input
 	# deixa a animação de morte (corpo virando chama) respirar antes de escurecer

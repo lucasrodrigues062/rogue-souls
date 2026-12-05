@@ -1,24 +1,25 @@
 # RogueSouls
 
-Roguelike **souls-like** 2D com projeção isométrica, feito em **Godot 4.7.2**.
-Referência de sensação: *Hades 2* — combate difícil e responsivo, salas por seed,
-builds por tentativa e meta-progressão persistente.
+Roguelike **JRPG por turnos** em 2D com projeção isométrica, feito em **Godot 4.7.2**.
+Cada mapa é um novo conjunto de desafios: **3 batalhas + 1 chefe**. O herói é solo,
+com classe derivada da distribuição de atributos e habilidades Q/W/E/R.
 
 ## Destaques
 
-- **Combate souls-like**: stamina, esquiva com i-frames, bloqueio com guard break,
-  telegrafia legível, chefe multi-fase e game feel (hitstop, tremor de câmera,
-  flash de acerto, afterimages).
-- **Loop roguelike**: mapa em DAG por seed, escolha de rota, recompensas, moeda de
-  run e progressão permanente.
-- **Árvore de habilidades**: 6 ramos (necromante, elemental, guerreiro, arqueiro,
-  bruxo, paladino), 60+ nós, respec gratuito e pipeline de efeitos tipado.
-- **8 armas** com movesets próprios, sinergias arma × ramo e categorias.
-- **Construtor de personagem**: 5 atributos (Força, Destreza, Fé, Inteligência,
-  Vigor), limiares 2/4/6/8/10 que liberam armas e ramos de habilidade, e classes
-  derivadas automaticamente da combinação (ex.: Força + Fé ⇒ **Paladino**).
-- **Visual**: sprites pixel art (LPC) com chão texturizado, atmosfera (vinheta e
-  luz) e câmera enquadrada para ação.
+- **Combate JRPG clássico**: ordem de turnos por Destreza, menu de **Atacar**,
+  **Habilidades**, **Item** e **Defender**, alvos, status (atordoamento, congelamento,
+  medo, lentidão, sangramento, marca) e buffs/escudos.
+- **Campanha por mapas**: 3 mapas (Catacumbas, Coliseu, Cripta Profunda), cada um com
+  3 desafios + chefe; vencer o chefe libera o próximo mapa.
+- **Classes e atributos**: 7 atributos e 8 classes especializadas + Andarilho
+  (fallback), com requisitos exatos de 10 pontos.
+- **Habilidades de classe**: passiva + 3 ativas + ultimate por classe, com custos de
+  stamina/mana, recargas por turno e execução declarativa.
+- **Árvore de habilidades**: 6 ramos, 60+ nós, respec gratuito e pipeline de efeitos.
+- **Construtor de personagem**: distribuição de 10 pontos com classe revelada apenas
+  ao confirmar.
+- **Visual**: personagens pintados (estilo Hades), menus de pedra/dourado e arena
+  isométrica procedural.
 
 ## Requisitos
 
@@ -34,9 +35,6 @@ godot --path .
 # Rodar o jogo direto
 godot --path . --quit-after 0
 
-# Rodar a arena de teste (combate imediato)
-godot --path . res://scenes/rooms/arena_test.tscn
-
 # Preview de arte (personagens/chão)
 godot --path . res://scenes/dev/sprites_preview.tscn
 ```
@@ -45,15 +43,11 @@ godot --path . res://scenes/dev/sprites_preview.tscn
 
 | Ação | Teclado/Mouse | Gamepad |
 |------|---------------|---------|
-| Mover | Clique direito (segurar) / WASD | Analógico esquerdo |
-| Ataque básico | Clique esquerdo / J | X |
-| Ataque pesado | Shift + K | Y |
-| Esquiva (i-frames) | Espaço / L | B |
-| Bloquear | X (segurar) | LB (segurar) |
-| Habilidades 1–3 | Q / W / E | RB / D-pad ← → |
-| Ultimate | R | Clique do analógico esq. |
-| Frasco de cura | 1 | D-pad ↓ |
-| Interagir (saída) | F | A |
+| Batalha por turnos | Clique nos botões | D-pad + A |
+| Atacar / Habilidades | 1 / 2 | A / X |
+| Item / Defender | 3 / 4 | Y / B |
+| Habilidades da classe | Q / W / E / R | Botões na tela |
+| Escolher alvo | 1–3 ou clique | D-pad + A |
 | Árvore de habilidades | T | Select |
 | Tutorial de controles | F1 / Esc | D-pad ↑ |
 
@@ -63,16 +57,16 @@ godot --path . res://scenes/dev/sprites_preview.tscn
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests/unit -ginclude_subdirs -gexit
 ```
 
-Estado atual: **100/100 testes, 1976 asserts** (gates T1–T26). Veja
+Estado atual: **123/123 testes, 2106 asserts**. Veja
 `specs/` para spec, plano, contratos e tarefas (Spec Kit).
 
 ## Estrutura
 
 ```text
-scripts/    lógica (combate, IA, run, skills, weapons, save, character, ui)
-scenes/     cenas Godot (player, enemies, rooms, ui)
-data/       conteúdo declarativo (armas, inimigos, habilidades, salas, personagem)
-assets/     sprites e chão (LPC + assets)
+scripts/    lógica (combate JRPG, campanha, skills, save, character, ui)
+scenes/     cenas Godot (battle, ui, player/enemies legados)
+data/       conteúdo declarativo (mapas, classes, inimigos, habilidades, personagem)
+assets/     sprites, UI e chão
 tests/unit  testes GUT
 specs/      Spec Kit (spec/plano/tarefas por feature)
 ```
@@ -85,5 +79,5 @@ GPL 3.0) — Johannes Sjölund (wulax) e contribuidores. Detalhes em
 
 ## Status
 
-Em desenvolvimento ativo. Próximos passos: playtests de balanceamento, mais
-conteúdo de salas/inimigos e polimento de UI.
+Em desenvolvimento ativo. Próximos passos: balanceamento das batalhas JRPG,
+mais mapas/inimigos e arte dedicada para os inimigos comuns.

@@ -73,7 +73,7 @@ static func _lpc(sheet: Texture2D) -> Dictionary:
 static func _hound() -> Dictionary:
 	var front := {"cell": Vector2(32, 64), "x0": 0}
 	var back := {"cell": Vector2(32, 64), "x0": 160}
-	var side := {"cell": Vector2(64, 64), "x0": 320}
+	var side := {"cell": Vector2(64, 32), "x0": 320}
 	return {
 		"walk": {"sheet": WOLF, "fps": 8.0, "rows": {
 			"up": _entry(back, 2, 4),

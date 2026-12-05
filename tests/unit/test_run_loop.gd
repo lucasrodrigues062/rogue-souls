@@ -1,84 +1,117 @@
 extends GutTest
-## Integration smoke: modo arena única (coliseu) — sem escolha de rota.
+## Integração da campanha JRPG: 3 desafios + chefe, vitória, derrota e restart.
+
+const MAIN := "res://scenes/main/main.tscn"
 
 
-func _boot_main() -> GameFlow:
-	SaveManager.wipe() # isolated save for this test
-	var main := load("res://scenes/main/main.tscn").instantiate() as GameFlow
+func _boot() -> GameFlow:
+	SaveManager.wipe()
+	var main := (load(MAIN) as PackedScene).instantiate() as GameFlow
 	add_child_autofree(main)
 	return main
 
 
-func _confirm_plan(main: GameFlow) -> void:
-	main._on_plan_confirmed(main.character_plan.points.duplicate(true), main.character_plan.derived_class())
+func _confirm(main: GameFlow) -> void:
+	main._on_plan_confirmed(main.character_plan.points.duplicate(true),
+		main.character_plan.derived_class())
 
 
-func test_arena_boots_as_single_room() -> void:
-	var main := _boot_main()
+func test_campaign_boots_with_plan_and_battle() -> void:
+	var main := _boot()
 	for i in range(6):
 		await get_tree().process_frame
-	assert_not_null(main.run, "run manager exists")
-	assert_true(main.run.is_active(), "run active after boot")
-	assert_eq(main.run.current_index, 0, "arena room (index 0)")
-	assert_eq(main.run.graph.room_count(), 1, "one room only")
-	assert_eq(str(main.run.graph.room_at(0)["type"]), "arena", "coliseum arena")
-	assert_false(main.route_choice.visible, "no route choice in arena mode")
-	_confirm_plan(main)
-	await get_tree().process_frame
-	assert_true(FileAccess.file_exists("user://save.json"), "save exists after plan")
+	assert_not_null(main.run, "campanha existe")
+	assert_true(main.run.is_active(), "campanha ativa")
+	assert_eq(main.run.map_index, 0, "primeiro mapa")
+	assert_eq(main.run.encounter_index, 0, "primeiro desafio")
+	assert_true(main.character_plan_screen.visible, "construtor aberto")
+	_confirm(main)
+	for i in range(4):
+		await get_tree().process_frame
+	assert_false(main.character_plan_screen.visible, "construtor fecha")
+	assert_not_null(main._battle_screen, "batalha ativa")
+	assert_true(FileAccess.file_exists("user://save.json"), "save existe após plano")
 	var save := SaveManager.load_game()
-	assert_eq(int(save["active_run"]["seed"]), main.run.seed(), "save carries run seed")
+	assert_eq(str(save["active_run"].get("mode", "")), "jrpg", "save da campanha JRPG")
+	assert_eq(int(save["active_run"].get("seed", -1)), main.run.seed(), "seed preservada")
 
 
-func test_arena_has_only_boss_and_wins() -> void:
-	var main := _boot_main()
+func test_victory_advances_to_next_challenge() -> void:
+	var main := _boot()
 	for i in range(6):
 		await get_tree().process_frame
-	_confirm_plan(main)
+	_confirm(main)
 	await get_tree().process_frame
+	assert_eq(main.run.encounter_index, 0)
+	main._on_battle_finished(true)
+	for i in range(3):
+		await get_tree().process_frame
+	assert_eq(main.run.encounter_index, 1, "próximo desafio")
+	assert_not_null(main._battle_screen, "nova batalha iniciada")
+	assert_true(main.run.is_active(), "campanha continua")
+
+
+func test_boss_victory_advances_map() -> void:
+	var main := _boot()
+	for i in range(6):
+		await get_tree().process_frame
+	_confirm(main)
 	await get_tree().process_frame
-	var room := main._current_arena
-	assert_eq(room.get_node("Spawns").get_child_count(), 1, "um único inimigo")
-	assert_eq(get_tree().get_nodes_in_group("enemy").size(), 1, "só o Cavaleiro Vazio")
-	assert_gt(get_tree().get_nodes_in_group("boss").size(), 0, "chefe no grupo boss")
-	assert_true(room.get_node("HUD").boss_bar.visible, "barra do chefe no HUD")
-	_kill_spawns(room)
-	await get_tree().create_timer(1.6).timeout
-	assert_eq(main.run.state, "victory", "matar o chefe = vitória")
+	main.run.encounter_index = 3
+	main._on_battle_finished(true)
+	for i in range(3):
+		await get_tree().process_frame
+	assert_eq(main.run.map_index, 1, "próximo mapa")
+	assert_eq(main.run.encounter_index, 0, "primeiro desafio do novo mapa")
+	assert_true(bool(main.run.completed_maps.get("catacumbas", false)), "mapa concluído")
+
+
+func test_campaign_victory_shows_result() -> void:
+	var main := _boot()
+	for i in range(6):
+		await get_tree().process_frame
+	_confirm(main)
+	await get_tree().process_frame
+	main.run.map_index = main.run.map_count() - 1
+	main.run.encounter_index = 3
+	main._on_battle_finished(true)
+	await get_tree().process_frame
+	assert_eq(main.run.state, Campaign.STATE_VICTORY, "campanha vencida")
 	assert_true(main.game_over.visible, "tela de vitória")
 
 
-func _kill_spawns(room: Node) -> void:
-	for child in room.get_node("Spawns").get_children():
-		var health := child.get_node_or_null("Health") as HealthComponent
-		if health != null and not health.is_dead:
-			health.take_damage(9999.0)
-
-
-func test_arena_clear_ends_run_with_victory() -> void:
-	var main := _boot_main()
-	for i in range(6):
-		await get_tree().process_frame
-	_confirm_plan(main)
-	main._on_room_cleared()
-	await get_tree().process_frame
-	assert_eq(main.run.state, "victory", "arena clear = victory")
-	assert_true(main.game_over.visible, "victory screen shown")
-	assert_false(main.route_choice.visible, "no route choice")
-
-
-func test_restart_after_death_starts_fresh_attempt() -> void:
-	var main := _boot_main()
+func test_death_ends_campaign_and_restart_reopens_plan() -> void:
+	var main := _boot()
 	for i in range(4):
 		await get_tree().process_frame
 	var first_seed: int = main.run.seed()
-	main.on_player_died() # FR-011: death ends attempt, banks progress
+	main.on_player_died()
 	await get_tree().process_frame
-	assert_false(main.run.is_active(), "run ended on death")
-	assert_true(main.game_over.visible, "game over shown")
-	main.restart_run() # SC-004: immediate restart
+	assert_false(main.run.is_active(), "campanha encerrada na morte")
+	assert_true(main.game_over.visible, "game over visível")
+	main.restart_run()
 	for i in range(4):
 		await get_tree().process_frame
-	assert_true(main.run.is_active(), "new attempt active")
-	assert_ne(main.run.seed(), first_seed, "fresh attempt = new seed")
-	assert_false(main.game_over.visible, "game over hidden after restart")
+	assert_true(main.run.is_active(), "nova campanha ativa")
+	assert_ne(main.run.seed(), first_seed, "nova campanha = nova seed")
+	assert_false(main.game_over.visible, "game over escondido")
+	assert_true(main.character_plan_screen.visible, "novo plano abre")
+
+
+func test_victory_overlay_opens_skill_tree() -> void:
+	var main := _boot()
+	for i in range(6):
+		await get_tree().process_frame
+	_confirm(main)
+	await get_tree().process_frame
+	var battle := main._battle_screen
+	battle._finish(true)
+	await get_tree().process_frame
+	assert_true(battle._overlay.visible, "overlay de vitória")
+	assert_true(battle._overlay_skill_button.visible, "botão de habilidades no overlay")
+	battle._overlay_skill_button.pressed.emit()
+	await get_tree().process_frame
+	assert_true(main.skill_tree.visible, "árvore abre entre batalhas")
+	main.skill_tree.close()
+	await get_tree().process_frame
+	assert_false(main.skill_tree.visible, "árvore fecha")

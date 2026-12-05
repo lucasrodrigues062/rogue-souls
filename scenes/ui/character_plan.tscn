@@ -231,4 +231,4 @@ alignment = 1
 [node name="EnterButton" type="Button" parent="Reveal/Center/Panel/VBox"]
 custom_minimum_size = Vector2(380, 64)
 layout_mode = 2
-text = "Entrar na arena"
+text = "Iniciar batalha"

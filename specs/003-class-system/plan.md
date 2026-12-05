@@ -300,7 +300,7 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 ### Mistério da classe + revelação (2026-12-05)
 
 - **Sem spoiler**: durante a distribuição a classe não aparece. A placa mostra **“?”**, “Classe desconhecida” e a dica de que a classe será revelada ao confirmar; o kit e o brasão ficam escondidos. O preview “Armas/Ramos” foi removido e os tooltips dos atributos mostram apenas “ramo/arma/bônus” sem nomes.
-- **Revelação**: ao confirmar (e aceitar sobra de pontos, se houver), o construtor some e abre o painel **“O destino escolheu”** com o brasão, nome da classe, requisitos (nomes dos atributos), descrição e kit; o botão **“Entrar na arena”** (banner) segue para o jogo.
+- **Revelação**: ao confirmar (e aceitar sobra de pontos, se houver), o construtor some e abre o painel **“O destino escolheu”** com o brasão, nome da classe, requisitos (nomes dos atributos), descrição e kit; o botão **“Iniciar batalha”** (banner) segue para o combate JRPG.
 - **Brasão no círculo**: o crest do HUD preenche o buraco redondo do retrato (76 px no HUD compacto; 41 na barra de habilidades).
 - Capturas: `plan_mystery.jpg`, `plan_reveal.jpg`, `reveal_andarilho.jpg` e `hud_crest.jpg`.
 - Testes: 79/79 (1645 asserts).
@@ -334,3 +334,9 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - **Escudo**: dano é absorvido pelo escudo antes da vida (Hurtbox pergunta ao ator); invisibilidade tira o jogador do alvo da IA.
 - **Testes**: `test_input_actions`, `test_class_kit`, `test_ability_system`, `test_ability_execution` e `test_pc_controls`; **100/100 testes (1976 asserts)**.
 - **Teclas atualizadas**: tutorial, README e contrato `001/input-map.md`.
+
+### Pivô para JRPG por turnos (2026-12-05)
+
+- O combate em tempo real foi substituído por **batalhas JRPG por turnos** (herói solo, 3 desafios + chefe por mapa). O sistema de classes/atributos e os kits Q/W/E/R foram reaproveitados na camada de batalha.
+- Detalhes de implementação, arquivos e testes: **`specs/004-jrpg-campaign/plan.md`**.
+- Capturas: `jrpg_battle_ui2.png`, `jrpg_skills.png`, `jrpg_target.png`, `jrpg_victory.png`, `jrpg_boss.png`.
