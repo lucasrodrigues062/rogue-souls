@@ -5,8 +5,8 @@ var _input_at_ms: int = 0
 
 
 func show_result(victory: bool) -> void:
-	var title: Label = $Center/VBox/Title
-	var hint: Label = $Center/VBox/Hint
+	var title: Label = $Center/Panel/VBox/Title
+	var hint: Label = $Center/Panel/VBox/Hint
 	if victory:
 		title.text = "Vitória!"
 		title.modulate = Color(1.0, 0.85, 0.3)

@@ -39,6 +39,24 @@ func _ready() -> void:
 	_build_rows()
 
 
+## O botão de controles só aparece no jogo; some atrás dos menus grandes.
+func _process(_delta: float) -> void:
+	toggle_button.visible = not _menu_open()
+
+
+func _menu_open() -> bool:
+	if popup.visible:
+		return true
+	var parent := get_parent()
+	if parent == null:
+		return false
+	for name in ["CharacterPlan", "SkillTree", "GameOver", "RouteChoice"]:
+		var screen := parent.get_node_or_null(name)
+		if screen != null and screen.visible:
+			return true
+	return false
+
+
 func is_open() -> bool:
 	return popup.visible
 

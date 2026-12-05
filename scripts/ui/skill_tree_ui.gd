@@ -5,12 +5,12 @@ extends CanvasLayer
 signal closed
 
 const BRANCH_LABELS := {
-	"necromante": "☠ Necromante",
-	"elemental": "🔥 Elemental",
-	"guerreiro": "⚔ Guerreiro",
-	"arqueiro": "🏹 Arqueiro",
-	"bruxo": "🔮 Bruxo",
-	"paladino": "🛡 Paladino",
+	"necromante": "Necromante",
+	"elemental": "Elemental",
+	"guerreiro": "Guerreiro",
+	"arqueiro": "Arqueiro",
+	"bruxo": "Bruxo",
+	"paladino": "Paladino",
 }
 
 var catalog: SkillCatalog = null
@@ -22,7 +22,8 @@ var _status_tween: Tween = null
 @onready var branch_tabs: HBoxContainer = $Panel/VBox/BranchTabs
 @onready var node_list: VBoxContainer = $Panel/VBox/Scroll/NodeList
 @onready var status_label: Label = $Panel/VBox/StatusLabel
-@onready var respec_button: Button = $Panel/VBox/RespecButton
+@onready var respec_button: Button = $Panel/VBox/Actions/RespecButton
+@onready var close_button: Button = $Panel/VBox/Actions/CloseButton
 
 
 func setup(p_catalog: SkillCatalog, p_allocator: SkillAllocator) -> void:
@@ -35,6 +36,7 @@ func setup(p_catalog: SkillCatalog, p_allocator: SkillAllocator) -> void:
 func _ready() -> void:
 	visible = false
 	respec_button.pressed.connect(_on_respec)
+	close_button.pressed.connect(close)
 	if allocator != null:
 		allocator.points_changed.connect(func(_a: int, _s: int) -> void: _refresh())
 		allocator.node_unlocked.connect(func(_id: String) -> void: _refresh())
@@ -83,7 +85,7 @@ func _make_row(id: String) -> Control:
 	var unlocked := allocator.is_unlocked(id)
 	var cost := int(node.get("cost", 0))
 	if unlocked:
-		unlock_button.text = "✓ %s" % str(node.get("name", id))
+		unlock_button.text = "[X] %s" % str(node.get("name", id))
 		unlock_button.disabled = true
 	else:
 		var met: bool = catalog.prereqs_met(id, allocator.unlocked)
@@ -107,7 +109,7 @@ func _make_row(id: String) -> Control:
 
 	if not unlocked and (node.get("requires", []) as Array).size() > 0:
 		var req_label := Label.new()
-		req_label.text = "🔒 %s" % ", ".join(node.get("requires", []))
+		req_label.text = "Requer: %s" % ", ".join(node.get("requires", []))
 		req_label.modulate = Color(0.6, 0.6, 0.65)
 		row.add_child(req_label)
 	return row

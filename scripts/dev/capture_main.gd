@@ -10,6 +10,8 @@ var _main: Node = null
 var _plan_arg := ""
 var _play := false
 var _tutorial := false
+var _death := false
+var _skills := false
 
 
 func _initialize() -> void:
@@ -24,6 +26,10 @@ func _initialize() -> void:
 			_play = true
 		elif arg == "--tutorial":
 			_tutorial = true
+		elif arg == "--death":
+			_death = true
+		elif arg == "--skills":
+			_skills = true
 		elif arg.begins_with("--frames="):
 			_target_frames = int(arg.substr(9))
 		elif arg.begins_with("--plan="):
@@ -64,6 +70,10 @@ func _process(_delta: float) -> bool:
 			_main._on_plan_confirmed(plan.points.duplicate(true), plan.derived_class())
 	if _tutorial and _frames == 100 and _main != null:
 		_main.toggle_tutorial()
+	if _death and _frames == 90 and _main != null:
+		_main.on_player_died()
+	if _skills and _frames == 90 and _main != null:
+		_main.skill_tree.open()
 	if _frames >= _target_frames:
 		var image := root.get_texture().get_image()
 		image.save_png(_output)

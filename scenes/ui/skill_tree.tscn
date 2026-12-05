@@ -2,13 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/skill_tree_ui.gd" id="1_st"]
 [ext_resource type="FontFile" path="res://assets/fonts/PirataOne-Regular.ttf" id="2_font"]
-
-[sub_resource type="StyleBoxFlat" id="style_panel"]
-bg_color = Color(0.06, 0.06, 0.09, 0.97)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Theme" path="res://resources/ui/game_ui_theme.tres" id="3_theme"]
 
 [node name="SkillTree" type="CanvasLayer"]
 layer = 18
@@ -30,26 +24,31 @@ offset_left = 48.0
 offset_top = 40.0
 offset_right = -48.0
 offset_bottom = -40.0
-theme_override_styles/panel = SubResource("style_panel")
+theme = ExtResource("3_theme")
 
 [node name="VBox" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Panel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.88, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.01, 1)
+theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Árvore de Habilidades"
 horizontal_alignment = 1
 
 [node name="PointsLabel" type="Label" parent="Panel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "Pontos disponíveis: 0   |   Investidos: 0"
 horizontal_alignment = 1
 
 [node name="BranchTabs" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="Panel/VBox"]
@@ -59,14 +58,25 @@ size_flags_vertical = 3
 [node name="NodeList" type="VBoxContainer" parent="Panel/VBox/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 6
 
 [node name="StatusLabel" type="Label" parent="Panel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = ""
 horizontal_alignment = 1
 
-[node name="RespecButton" type="Button" parent="Panel/VBox"]
+[node name="Actions" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
-custom_minimum_size = Vector2(260, 40)
-text = "Respec gratuito (devolve 100%)"
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RespecButton" type="Button" parent="Panel/VBox/Actions"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+text = "Respec gratuito (100%)"
+
+[node name="CloseButton" type="Button" parent="Panel/VBox/Actions"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "Fechar"
