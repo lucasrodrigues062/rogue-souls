@@ -1,0 +1,133 @@
+param(
+  [Parameter(Mandatory = $true)][string]$Config
+)
+## Pipeline de extração das folhas pintadas (estilo Hades) -> frames PNG com
+## alfa + manifesto de animações.
+## Uso: powershell -File tools/extract_sheet.ps1 -Config tools/pipelines/barbaro.json
+## A config define: class_id, sheet, out_dir, manifest, units_per_px, animations
+## (name, fps, loop, boxes [[x,y,w,h], ...]).
+Add-Type -AssemblyName System.Drawing
+
+$root = Split-Path $PSScriptRoot -Parent
+$cfg = Get-Content $Config -Raw | ConvertFrom-Json
+
+$csharp = @"
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Collections.Generic;
+
+public static class SheetPipeline {
+    static Color bg;
+    const double T0 = 14.0;
+    const double T1 = 70.0;
+
+    static Bitmap KeyAndTrim(Bitmap src) {
+        Bitmap outBmp = new Bitmap(src.Width, src.Height, PixelFormat.Format32bppArgb);
+        int minX = src.Width, minY = src.Height, maxX = -1, maxY = -1;
+        for (int y = 0; y < src.Height; y++) {
+            for (int x = 0; x < src.Width; x++) {
+                Color p = src.GetPixel(x, y);
+                double d = Math.Sqrt(
+                    Math.Pow(p.R - bg.R, 2) + Math.Pow(p.G - bg.G, 2) + Math.Pow(p.B - bg.B, 2));
+                int a;
+                if (d >= T1) a = 255;
+                else if (d <= T0) a = 0;
+                else a = (int)((d - T0) / (T1 - T0) * 255.0);
+                outBmp.SetPixel(x, y, Color.FromArgb(a, p.R, p.G, p.B));
+                if (a > 16) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+        if (maxX < minX) { outBmp.Dispose(); return null; }
+        Rectangle r = new Rectangle(minX, minY, maxX - minX + 1, maxY - minY + 1);
+        Bitmap trimmed = outBmp.Clone(r, PixelFormat.Format32bppArgb);
+        outBmp.Dispose();
+        return trimmed;
+    }
+
+    public static string Extract(string sheetPath, string outDir, string anim,
+                                 int[][] boxes, int fps, bool loop) {
+        using (Bitmap sheet = new Bitmap(sheetPath)) {
+            bg = sheet.GetPixel(2, 2);
+            List<Bitmap> frames = new List<Bitmap>();
+            foreach (int[] b in boxes) {
+                Rectangle r = new Rectangle(b[0], b[1], b[2], b[3]);
+                r.Intersect(new Rectangle(0, 0, sheet.Width, sheet.Height));
+                if (r.Width <= 0 || r.Height <= 0) continue;
+                using (Bitmap crop = sheet.Clone(r, PixelFormat.Format32bppArgb)) {
+                    Bitmap f = KeyAndTrim(crop);
+                    if (f != null) frames.Add(f);
+                }
+            }
+            if (frames.Count == 0) return "EMPTY|" + anim;
+            int maxW = 0, maxH = 0;
+            foreach (Bitmap f in frames) {
+                if (f.Width > maxW) maxW = f.Width;
+                if (f.Height > maxH) maxH = f.Height;
+            }
+            int pad = 6;
+            int cw = maxW + pad * 2;
+            int ch = maxH + pad * 2;
+            if (!Directory.Exists(outDir)) Directory.CreateDirectory(outDir);
+            for (int i = 0; i < frames.Count; i++) {
+                using (Bitmap canvas = new Bitmap(cw, ch, PixelFormat.Format32bppArgb)) {
+                    using (Graphics g = Graphics.FromImage(canvas)) {
+                        g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceOver;
+                        int dx = (cw - frames[i].Width) / 2;
+                        int dy = ch - pad - frames[i].Height;
+                        g.DrawImage(frames[i], dx, dy);
+                    }
+                    canvas.Save(Path.Combine(outDir, anim + "_" + i.ToString("00") + ".png"), ImageFormat.Png);
+                }
+                frames[i].Dispose();
+            }
+            return "ANIM|" + anim + "|" + cw + "|" + ch + "|" + frames.Count + "|" + fps + "|" + (loop ? "loop" : "once");
+        }
+    }
+}
+"@
+Add-Type -TypeDefinition $csharp -ReferencedAssemblies System.Drawing
+
+$sheetPath = Join-Path $root $cfg.sheet
+$outDir = Join-Path $root $cfg.out_dir
+$manifestPath = Join-Path $root $cfg.manifest
+
+$result = @{}
+foreach ($anim in $cfg.animations) {
+  $boxArrays = New-Object 'System.Collections.Generic.List[int[]]'
+  foreach ($b in $anim.boxes) {
+    $boxArrays.Add([int[]]@([int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3]))
+  }
+  $line = [SheetPipeline]::Extract($sheetPath, $outDir, $anim.name, $boxArrays.ToArray(), [int]$anim.fps, [bool]$anim.loop)
+  Write-Output $line
+  if ($line -like "ANIM|*") {
+    $parts = $line.Split("|")
+    $frames = @()
+    for ($i = 0; $i -lt [int]$parts[4]; $i++) {
+      $rel = $cfg.out_dir.Replace("\", "/") + "/" + ("{0}_{1:d2}.png" -f $parts[1], $i)
+      $frames += ("res://" + $rel)
+    }
+    $result[$parts[1]] = @{
+      fps    = [int]$parts[5]
+      loop   = ($parts[6] -eq "loop")
+      canvas = @([int]$parts[2], [int]$parts[3])
+      frames = $frames
+    }
+  }
+}
+
+$manifestDir = Split-Path $manifestPath -Parent
+if (-not (Test-Path $manifestDir)) { New-Item -ItemType Directory -Path $manifestDir | Out-Null }
+$manifestData = @{
+  class_id     = $cfg.class_id
+  units_per_px = [double]$cfg.units_per_px
+  animations   = $result
+}
+$manifestData | ConvertTo-Json -Depth 6 | Set-Content -Path $manifestPath -Encoding UTF8
+"manifest -> $manifestPath"

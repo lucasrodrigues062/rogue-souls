@@ -322,6 +322,8 @@ func _apply_build_to_player(player: Node = null) -> void:
 	if target != null and target.has_method("apply_build"):
 		var run_effects: Array = character_plan.run_effects() if character_plan != null else []
 		target.apply_build(skill_catalog, _effective_unlocked(), run_effects)
+		if target.has_method("apply_class_kit"):
+			target.apply_class_kit(character_plan.derived_class() if character_plan != null else "")
 
 
 func _on_room_cleared() -> void:

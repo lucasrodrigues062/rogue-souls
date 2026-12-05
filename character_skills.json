@@ -1,0 +1,381 @@
+{
+  "game_config": {
+    "mode": "PvE",
+    "initial_attribute_points": 10,
+    "attributes": {
+      "vigor": "+ Vida + Mana",
+      "forca": "+ Dano Físico",
+      "resistencia": "+ Stamina + Esquiva",
+      "fe": "+ Dano Sagrado",
+      "inteligencia": "+ Dano Mágico",
+      "destreza": "+ Vel. Atk",
+      "sorte": "+ % Crítico"
+    }
+  },
+  "classes": [
+    {
+      "id": "barbaro",
+      "name": "Bárbaro",
+      "requirements": {
+        "vigor": 5,
+        "forca": 5
+      },
+      "passive": {
+        "name": "Fúria Indomável",
+        "description": "Cada 10% de Vida perdida aumenta o Dano Físico em 4% e reduz o dano sofrido em 2%."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Golpe Sísmico",
+          "description": "Bate a arma no chão, causando dano físico em cone e atordoando inimigos comuns por 1,5s.",
+          "cooldown_sec": 8,
+          "cost_stamina": 25,
+          "cost_mana": 0
+        },
+        {
+          "slot": 2,
+          "name": "Grito de Guerra",
+          "description": "Provoca inimigos próximos (puxando o aggro para você) e ganha um escudo temporário baseado no Vigor máximo por 6s.",
+          "cooldown_sec": 14,
+          "cost_stamina": 15,
+          "cost_mana": 15
+        },
+        {
+          "slot": 3,
+          "name": "Investida Brutal",
+          "description": "Avança em linha reta empurrando inimigos no caminho e causando dano físico elevado ao colidir.",
+          "cooldown_sec": 10,
+          "cost_stamina": 30,
+          "cost_mana": 0
+        }
+      ],
+      "ultimate": {
+        "name": "Avatar da Destruição",
+        "description": "Por 12 segundos, fica imune a efeitos de controle, ganha +30% de Vida máxima temporária e seus ataques básicos causam ondas de choque em área.",
+        "cooldown_sec": 60,
+        "cost_stamina": 40,
+        "cost_mana": 20
+      }
+    },
+    {
+      "id": "cacador",
+      "name": "Caçador",
+      "requirements": {
+        "resistencia": 5,
+        "destreza": 5
+      },
+      "passive": {
+        "name": "Instinto Predatório",
+        "description": "Esquivar com sucesso de um ataque inimigo aumenta a Velocidade de Ataque em 20% por 4 segundos e restaura 10 de Stamina."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Disparo Perfurante",
+          "description": "Atira um projétil de alta velocidade que atravessa uma linha de inimigos, ignorando 30% da armadura física.",
+          "cooldown_sec": 7,
+          "cost_stamina": 20,
+          "cost_mana": 10
+        },
+        {
+          "slot": 2,
+          "name": "Armadilha de Espinhos",
+          "description": "Lança uma armadilha no chão que enraíza inimigos em uma pequena área por 2,5s e aplica sangramento.",
+          "cooldown_sec": 12,
+          "cost_stamina": 25,
+          "cost_mana": 0
+        },
+        {
+          "slot": 3,
+          "name": "Salto Evasivo",
+          "description": "Dá um mortal para trás disparando uma saraivada rápida no alvo à frente, ganhando breves frames de invulnerabilidade.",
+          "cooldown_sec": 9,
+          "cost_stamina": 30,
+          "cost_mana": 0
+        }
+      ],
+      "ultimate": {
+        "name": "Chuva de Flechas",
+        "description": "Marca uma grande área e faz chover projéteis por 5 segundos, causando lentidão de 40% e dano físico massivo contínuo em todos os inimigos na zona.",
+        "cooldown_sec": 55,
+        "cost_stamina": 35,
+        "cost_mana": 25
+      }
+    },
+    {
+      "id": "mago",
+      "name": "Mago",
+      "requirements": {
+        "inteligencia": 6,
+        "destreza": 4
+      },
+      "passive": {
+        "name": "Fluxo Arcano",
+        "description": "Conjurar habilidades consecutivas sem repetir a mesma gera acúmulos de Sobrecarga (até 3x), aumentando a Velocidade de Conjuração e o Dano Mágico em 6% por acúmulo."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Lança Arcana",
+          "description": "Dispara rapidamente 3 projéteis mágicos teleguiados que causam dano mágico e reduzem a resistência mágica do alvo.",
+          "cooldown_sec": 5,
+          "cost_stamina": 0,
+          "cost_mana": 25
+        },
+        {
+          "slot": 2,
+          "name": "Nova Gélida",
+          "description": "Expande um anel de gelo ao redor do personagem, causando dano mágico e congelando inimigos próximos por 2s.",
+          "cooldown_sec": 14,
+          "cost_stamina": 10,
+          "cost_mana": 35
+        },
+        {
+          "slot": 3,
+          "name": "Teleporte Etéreo",
+          "description": "Desloca-se instantaneamente para a direção apontada, deixando uma ilusão que explode após 1s.",
+          "cooldown_sec": 11,
+          "cost_stamina": 15,
+          "cost_mana": 30
+        }
+      ],
+      "ultimate": {
+        "name": "Meteoro Cataclísmico",
+        "description": "Invoca um meteoro gigante do céu no local alvo; após 1,5s, causa dano mágico devastador em área ampla e deixa o solo em chamas por 6s.",
+        "cooldown_sec": 65,
+        "cost_stamina": 0,
+        "cost_mana": 90
+      }
+    },
+    {
+      "id": "bruxo",
+      "name": "Bruxo",
+      "requirements": {
+        "inteligencia": 4,
+        "fe": 4,
+        "forca": 2
+      },
+      "passive": {
+        "name": "Pacto Sombrio",
+        "description": "Inimigos afetados por suas maldições que morrem perto de você restauram 8% da sua Mana e Vida máximas."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Maldição da Agonia",
+          "description": "Marca um inimigo por 8s, fazendo-o sofrer dano mágico contínuo e receber 15% a mais de dano de todas as suas fontes.",
+          "cooldown_sec": 8,
+          "cost_stamina": 0,
+          "cost_mana": 30
+        },
+        {
+          "slot": 2,
+          "name": "Golpe Profano",
+          "description": "Imbui a arma com energia sombria e desfere um corte amplo que causa Dano Físico + Dano Mágico/Sagrado e cura você em 20% do dano causado.",
+          "cooldown_sec": 9,
+          "cost_stamina": 20,
+          "cost_mana": 20
+        },
+        {
+          "slot": 3,
+          "name": "Correntes do Abismo",
+          "description": "Puxa até 3 inimigos à frente para perto de você e reduz o ataque deles por 4s.",
+          "cooldown_sec": 13,
+          "cost_stamina": 15,
+          "cost_mana": 25
+        }
+      ],
+      "ultimate": {
+        "name": "Eclipse Devorador",
+        "description": "Cria uma aura escura ao redor de si por 10s que drena vida e mana continuamente de todos os inimigos próximos enquanto fortalece seus ataques físicos com explosões arcanas.",
+        "cooldown_sec": 65,
+        "cost_stamina": 25,
+        "cost_mana": 70
+      }
+    },
+    {
+      "id": "necromante",
+      "name": "Necromante",
+      "requirements": {
+        "inteligencia": 3,
+        "fe": 3,
+        "forca": 2,
+        "destreza": 2
+      },
+      "passive": {
+        "name": "Colheita de Almas",
+        "description": "Sempre que um inimigo ou lacaio seu morre, você absorve uma alma (máx. 5), aumentando sua Destreza e Inteligência em 3% por alma ativa."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Ergam-se!",
+          "description": "Consome até 3 almas ou cadáveres próximos para invocar Guerreiros Esqueletos que atacam inimigos e puxam atenção por 20s.",
+          "cooldown_sec": 12,
+          "cost_stamina": 10,
+          "cost_mana": 40
+        },
+        {
+          "slot": 2,
+          "name": "Ceifada Espectral",
+          "description": "Um giro rápido com a arma que causa dano físico e mágico em 360° e coleta instantaneamente 1 alma de cada inimigo atingido.",
+          "cooldown_sec": 7,
+          "cost_stamina": 25,
+          "cost_mana": 15
+        },
+        {
+          "slot": 3,
+          "name": "Explosão Cadavérica",
+          "description": "Detona um lacaio ativo ou cadáver no chão, causando alto dano mágico em área e aplicando medo nos inimigos próximos por 1,5s.",
+          "cooldown_sec": 10,
+          "cost_stamina": 0,
+          "cost_mana": 35
+        }
+      ],
+      "ultimate": {
+        "name": "Exército dos Mortos",
+        "description": "Abre um portal profano por 15s que invoca continuamente espectros explosivos e um Cavaleiro da Morte de elite para lutar ao seu lado.",
+        "cooldown_sec": 70,
+        "cost_stamina": 20,
+        "cost_mana": 85
+      }
+    },
+    {
+      "id": "paladino",
+      "name": "Paladino",
+      "requirements": {
+        "forca": 5,
+        "fe": 5
+      },
+      "passive": {
+        "name": "Égide Sagrada",
+        "description": "A cada 4 ataques físicos básicos, seu próximo golpe causa Dano Sagrado extra em área e cura você (e aliados próximos) em uma pequena quantia baseada na Fé."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Martelo da Justiça",
+          "description": "Golpeia o alvo com força brutal e energia divina, causando Dano Físico + Dano Sagrado e interrompendo conjurações de chefes/inimigos.",
+          "cooldown_sec": 8,
+          "cost_stamina": 20,
+          "cost_mana": 20
+        },
+        {
+          "slot": 2,
+          "name": "Solo Consagrado",
+          "description": "Santifica o chão ao seu redor por 6s, causando Dano Sagrado por segundo aos inimigos na área e aumentando sua defesa.",
+          "cooldown_sec": 14,
+          "cost_stamina": 10,
+          "cost_mana": 35
+        },
+        {
+          "slot": 3,
+          "name": "Escudo da Fé",
+          "description": "Ergue o escudo em postura defensiva por 2s; bloquear um golpe reflete Dano Sagrado no atacante e restaura Stamina.",
+          "cooldown_sec": 10,
+          "cost_stamina": 15,
+          "cost_mana": 15
+        }
+      ],
+      "ultimate": {
+        "name": "Julgamento Celestial",
+        "description": "Invoca uma coluna massiva de luz divina que cai sobre você, curando 40% da Vida máxima instantaneamente e vaporizando inimigos ao redor com Dano Sagrado extremo.",
+        "cooldown_sec": 65,
+        "cost_stamina": 25,
+        "cost_mana": 75
+      }
+    },
+    {
+      "id": "assassino",
+      "name": "Assassino",
+      "requirements": {
+        "destreza": 4,
+        "forca": 3,
+        "inteligencia": 3
+      },
+      "passive": {
+        "name": "Ponto Vital",
+        "description": "Atacar inimigos pelas costas ou fora de combate garante +25% de dano crítico e aplica veneno arcano que causa dano ao longo de 3s."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Passo das Sombras",
+          "description": "Teleporta-se instantaneamente para as costas do inimigo alvo e desfere um corte rápido de Dano Físico.",
+          "cooldown_sec": 8,
+          "cost_stamina": 20,
+          "cost_mana": 15
+        },
+        {
+          "slot": 2,
+          "name": "Lâminas Arcanas",
+          "description": "Encanta suas armas por 6s, fazendo com que cada golpe rápido cause Dano Mágico adicional escalado com Inteligência.",
+          "cooldown_sec": 12,
+          "cost_stamina": 10,
+          "cost_mana": 30
+        },
+        {
+          "slot": 3,
+          "name": "Cortina de Fumaça",
+          "description": "Cria uma nuvem no local, ficando invisível para inimigos por 3s e aumentando sua velocidade de movimento em 40%.",
+          "cooldown_sec": 16,
+          "cost_stamina": 25,
+          "cost_mana": 20
+        }
+      ],
+      "ultimate": {
+        "name": "Dança das Mil Lâminas",
+        "description": "Fica inalvejável por 2,5s enquanto desfere 8 cortes ultrarrápidos entre os inimigos próximos (ou focados em um único chefe), finalizando com uma explosão mágica.",
+        "cooldown_sec": 55,
+        "cost_stamina": 45,
+        "cost_mana": 40
+      }
+    },
+    {
+      "id": "bardo",
+      "name": "Bardo",
+      "requirements": {
+        "inteligencia": 5,
+        "sorte": 5
+      },
+      "passive": {
+        "name": "Acorde da Fortuna",
+        "description": "Todo acerto crítico realizado por você reduz o cooldown de todas as suas habilidades ativas em 1 segundo e restaura 8 de Mana."
+      },
+      "active_skills": [
+        {
+          "slot": 1,
+          "name": "Nota Dissonante",
+          "description": "Dispara uma onda sonora que ricocheteia entre até 4 inimigos, causando Dano Mágico com chance dobrada de acerto crítico.",
+          "cooldown_sec": 6,
+          "cost_stamina": 0,
+          "cost_mana": 25
+        },
+        {
+          "slot": 2,
+          "name": "Balada Heroica",
+          "description": "Toca uma melodia que aumenta a Sorte (% Crítico) e a Velocidade de Movimento em 20% por 8s.",
+          "cooldown_sec": 15,
+          "cost_stamina": 15,
+          "cost_mana": 30
+        },
+        {
+          "slot": 3,
+          "name": "Solo Hipnótico",
+          "description": "Toca um acorde intenso que atordoa e faz inimigos próximos dançarem (incapazes de atacar) por 2,5s.",
+          "cooldown_sec": 14,
+          "cost_stamina": 10,
+          "cost_mana": 35
+        }
+      ],
+      "ultimate": {
+        "name": "Sinfonia do Caos",
+        "description": "Inicia uma apresentação épica de 8 segundos (pode se mover enquanto toca) que dispara raios musicais aleatórios nos inimigos ao redor — cada raio pode causar dano crítico massivo, atordoar ou explodir em área.",
+        "cooldown_sec": 60,
+        "cost_stamina": 20,
+        "cost_mana": 80
+      }
+    }
+  ]
+}

@@ -6,3 +6,6 @@
 .DS_Store
 Thumbs.db
 
+# Artefatos de extração/preview (gerados pelo pipeline de arte)
+assets/characters/_extract/
+

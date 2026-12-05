@@ -1,0 +1,93 @@
+﻿{
+    "units_per_px": 0.022,
+    "animations":  {
+                       "skill_roar":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/barbaro/skill_roar_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         272,
+                                                         262
+                                                     ]
+                                      },
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/barbaro/ultimate_00.png",
+                                                       "res://assets/characters/barbaro/ultimate_01.png",
+                                                       "res://assets/characters/barbaro/ultimate_02.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       293,
+                                                       217
+                                                   ]
+                                    },
+                       "skill_charge":  {
+                                            "loop":  true,
+                                            "frames":  [
+                                                           "res://assets/characters/barbaro/skill_charge_00.png",
+                                                           "res://assets/characters/barbaro/skill_charge_01.png"
+                                                       ],
+                                            "fps":  10,
+                                            "canvas":  [
+                                                           247,
+                                                           197
+                                                       ]
+                                        },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/barbaro/idle_00.png",
+                                                   "res://assets/characters/barbaro/idle_01.png",
+                                                   "res://assets/characters/barbaro/idle_02.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   197,
+                                                   255
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/barbaro/run_00.png",
+                                                  "res://assets/characters/barbaro/run_01.png",
+                                                  "res://assets/characters/barbaro/run_02.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  225,
+                                                  202
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/barbaro/attack_00.png",
+                                                     "res://assets/characters/barbaro/attack_01.png"
+                                                 ],
+                                      "fps":  12,
+                                      "canvas":  [
+                                                     262,
+                                                     196
+                                                 ]
+                                  },
+                       "skill_slam":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/barbaro/skill_slam_00.png",
+                                                         "res://assets/characters/barbaro/skill_slam_01.png"
+                                                     ],
+                                          "fps":  10,
+                                          "canvas":  [
+                                                         272,
+                                                         238
+                                                     ]
+                                      }
+                   },
+    "class_id":  "barbaro"
+}
+

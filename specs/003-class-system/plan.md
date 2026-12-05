@@ -1,0 +1,168 @@
+# Implementation Plan: Sistema de Classes e Atributos (v2)
+
+**Branch**: `003-class-system` | **Date**: 2026-12-05 | **Spec**: [spec.md](spec.md)
+
+**Input**: Feature specification from `/specs/003-class-system/spec.md` (+ `character_skills.json` na raiz)
+
+## Summary
+
+Reestruturar a progressão de personagem para o design do usuário: **7 atributos** com efeitos diretos por ponto (Vigor→Vida+Mana, Força→Dano Físico, Resistência→Stamina+Esquiva, Fé→Dano Sagrado, Inteligência→Dano Mágico, Destreza→Vel. Ataque, Sorte→Crítico) e **8 classes** com requisitos exatos de 10 pontos, cada uma com **passiva + 3 habilidades ativas + ultimate** (custos/recargas de `character_skills.json`). Inclui **Mana** como recurso novo e a camada de combate que os kits exigem: primitivas de habilidade (dano em área/cone/linha, projéteis, status, dash/teleporte, escudos, buffs, provocar, invocações, zonas, marcas, invisibilidade), HUD de habilidades e barra de mana.
+
+A simulação continua 2D lógica com apresentação isométrica; a camada visual usa placeholders neutros (não pixel-art) até a mudança de arte (feature futura 004 — ver seção "Nota de arte").
+
+## Technical Context
+
+**Language/Version**: GDScript / Godot 4.7.2
+
+**Primary Dependencies**: Godot 4.7.2 (física 2D), GUT 9.7.1 — sem dependências novas de runtime
+
+**Storage**: Conteúdo declarativo em `data/character/` (`attributes.json` + `classes.json` adaptados de `character_skills.json`); save JSON **schema v2 mantido** (dados derivados; planos antigos carregam com atributos novos em zero)
+
+**Testing**: GUT 9.7.1 — gates **T18–T26** (atributos, tabela de classes, mana, habilidades/cooldowns, status, projéteis/áreas, invocações, escudo/taunt/invisibilidade, HUD/compatibilidade) + playtests **P17–P22**
+
+**Target Platform**: PC Windows (desktop); teclado/mouse + gamepad
+
+**Project Type**: Game (desktop-app), single-player roguelike souls-like
+
+**Performance Goals**: 60 fps com ≥8 inimigos + invocações/projéteis ativos; custo de execução de habilidade < 1 ms; HUD atualizando sem alocação por frame
+
+**Constraints**: pool **fixo em 10** nesta fase; multi-classe (pool > 10) fora de escopo (resolução determinística como salvaguarda); kits fiéis a `character_skills.json`; sem arte nova nesta feature (VFX placeholder); simulação 2D e hitboxes existentes preservadas
+
+**Scale/Scope**: 7 atributos; 8 classes; 32 habilidades de classe (8×4) + 8 passivas; ~14 primitivas de efeito; 1 recurso novo (Mana); 1 sistema de status; HUD de habilidades; ~20 arquivos novos/alterados
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+`.specify/memory/constitution.md` continua sendo template sem princípios ratificados — **nenhum gate constitucional executável** (mesma pendência das features 001/002). Avaliação por padrões default:
+
+| Gate | Status | Notas |
+|------|--------|-------|
+| Princípios ratificados | ⚠️ N/A | Recomenda-se `/speckit.constitution` (não bloqueante) |
+| Escopo rastreável ao spec | ✅ | Cada decisão mapeada a FR/SC (ex.: Mana → FR-013; primitivas → FR-014/015) |
+| Requisitos testáveis | ✅ | Gates T18–T26 + P17–P22 cobrem FRs/SCs; V18–V24 no data-model |
+| Simplicidade/YAGNI | ✅ | Primitivas reutilizáveis (não 32 scripts ad-hoc); dados declarativos; sem engine nova |
+| Compatibilidade | ✅ | Save v2 mantido; planos antigos seguros (atributos novos = 0) |
+| Gate pós-design | ✅ | data-model/contracts/quickstart mantêm rastreabilidade; nenhum requisito novo |
+
+**Resultado**: PASS (pendência de governança registrada).
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/003-class-system/
+├── plan.md                  # este arquivo
+├── research.md              # decisões R1-R10
+├── data-model.md            # entidades, regras V18-V24
+├── quickstart.md            # gates T18-T26, playtests P17-P22
+├── contracts/
+│   ├── attributes-schema.md # 7 atributos + efeitos por ponto + stats
+│   └── class-abilities-schema.md # classes, passivas, habilidades e primitivas
+├── checklists/requirements.md
+└── tasks.md                 # gerado por /speckit.tasks
+```
+
+### Source Code (repository root)
+
+```text
+data/character/
+├── attributes.json          # NOVO: 7 atributos + efeitos por ponto + limiares (remapeados)
+├── classes.json             # NOVO: 8 classes (requires, passive, skills[3], ultimate) de character_skills.json
+└── character_plan.json      # ALTERADO: passa a referenciar attributes.json/classes.json (ou é absorvido)
+
+scripts/character/
+├── character_plan.gd        # ALTERADO: 7 atributos, requisitos exatos, pool fixo 10
+├── character_plan_catalog.gd # ALTERADO: carrega attributes/classes dos novos arquivos
+└── class_kit.gd             # NOVO: kit resolvido da classe (passiva + habilidades + custos)
+
+scripts/combat/
+├── mana_component.gd        # NOVO: mana máxima/regen/gasto
+├── ability_system.gd        # NOVO: slots 1-3 + ultimate, cooldowns, custos, inputs
+├── ability_executor.gd      # NOVO: executa primitivas declarativas
+├── status_effects.gd        # NOVO: stun/freeze/slow/fear/poison/mark/taunt
+├── shield_component.gd      # NOVO: escudo absorvível
+├── projectile.gd            # NOVO: projétil (pierce/homing/count)
+├── summon.gd                # NOVO: aliado temporário com IA simples
+├── zone.gd                  # NOVO: área de dano contínuo
+├── player_controller.gd     # ALTERADO: stats do plano, esquiva, crítico, mana, kit
+├── attack_system.gd         # ALTERADO: velocidade de ataque, crítico, tipos de dano
+└── hitbox.gd                # ALTERADO: crítico por alvo, elemento/tipo
+
+scripts/ai/
+└── enemy_ai.gd              # ALTERADO: respeita status (stun/freeze/fear/slow/taunt/mark)
+
+scripts/ui/
+├── hud.gd                   # ALTERADO: barra de mana + classe
+├── ability_bar.gd           # NOVO: 4 slots com cooldown/custo
+└── character_plan_screen.gd # ALTERADO: prévia de stats + kit da classe
+
+scenes/combat/
+├── projectile.tscn          # NOVO
+├── summon.tscn              # NOVO
+└── zone.tscn                # NOVO
+
+scenes/ui/
+├── hud.tscn                 # ALTERADO: ManaBar + AbilityBar
+└── character_plan.tscn      # ALTERADO: preview de stats/kit
+
+project.godot                # ALTERADO: ações class_skill_1..3, class_ultimate
+
+tests/unit/
+├── test_attributes.gd       # T18
+├── test_class_table.gd      # T19
+├── test_mana.gd             # T20
+├── test_ability_system.gd   # T21
+├── test_status_effects.gd   # T22
+├── test_projectiles_zones.gd# T23
+├── test_summons.gd          # T24
+├── test_shields_taunt.gd    # T25
+└── test_hud_compat.gd       # T26
+```
+
+**Structure Decision**: Mantém o padrão do projeto (lógica pura testável em `scripts/`, cenas em `scenes/`, dados em `data/`). Habilidades são **dados declarativos + primitivas reutilizáveis** (um executor), não 32 scripts; status/projéteis/invocações são componentes pequenos e testáveis em isolamento.
+
+## Complexity Tracking
+
+| Adição | Por que é necessária | Alternativa simples rejeitada |
+|--------|----------------------|-------------------------------|
+| Sistema de primitivas de habilidade | 32 habilidades com comportamentos distintos | 32 scripts ad-hoc (duplicação, balanceamento difícil) |
+| Status effects em inimigos | Stun/congelar/medo/lentidão/veneno/marca/provocar fazem parte dos kits | Simular com dano apenas (perde identidade das classes) |
+| Projéteis/zonas/invocações | Caçador/Mago/Bardo/Bruxo/Necromante dependem disso | Habilidades só corpo-a-corpo (não atende o design) |
+| Mana | Exigido por Vigor e pelos custos do arquivo | Usar só stamina (contradiz o design aprovado) |
+
+Sem violações constitucionais executáveis.
+
+## Post-Design Re-Evaluation (Phase 1)
+
+- Cobertura: `data-model.md` (V18–V24) + `contracts/attributes-schema.md` + `contracts/class-abilities-schema.md` cobrem FR-001..016; `quickstart.md` mapeia SC-001..008 para T18–T26/P17–P22.
+- Nenhum requisito novo introduzido; números por ponto definidos como tabela inicial ajustável (research R1).
+- Riscos residuais: (a) volume de primitivas — mitigado por catálogo fechado e testes por primitiva; (b) legibilidade/balanceamento das 32 habilidades — mitigado por playtest e dados; (c) arte pixel transitória — placeholders neutros até a feature 004.
+- **Resultado**: PASS mantido.
+
+---
+
+## Nota de arte (mudança de direção: sair do pixel art)
+
+Fora do escopo desta feature, mas registrada aqui porque afeta como as habilidades serão apresentadas: o usuário pediu **estilo desenhado tipo Hades** (pintado, com luz/rim light e VFX expressivos). Direção recomendada e por quê:
+
+1. **Paper-doll + animação esquelética com arte pintada** (recomendado para o nosso caso 2D): partes do corpo (tronco, cabeça, braços, pernas, arma) pintadas em alta resolução, montadas e animadas com `Skeleton2D`/bones; visual "desenhado" real com liberdade de animação. As partes podem ser geradas por IA (consistência controlada por style guide) ou desenhadas.
+2. **3D + shader toon/pintado** (mais próximo de Hades, que é 3D): modelos low-poly com texturas pintadas, câmera isométrica ortográfica, outline e rim light. Maior fidelidade, porém exige pipeline 3D (modelagem/rig) — reverter a decisão 2D do projeto.
+3. **Folhas de sprite pintadas geradas por IA**: mais rápido para um "look" pintado, mas consistência entre quadros é o gargalo (animação limitada).
+4. **Híbrido pragmático**: paper-doll esquelético (1) + fundos pintados + VFX por partículas/shader + pós-processamento (bloom/vinheta). Entrega ~80% da sensação de Hades mantendo a arquitetura 2D atual.
+
+Plano de transição sugerido: criar a feature **004-art-style** com style guide (paleta, traço, iluminação), 1 classe piloto em paper-doll, pipeline de assets (IA/desenho), shaders (rim light/outline), e só então substituir `ActorVisual`/sprites. Até lá, esta feature usa VFX neutros (formas/partículas), evitando novos assets em pixel art.
+
+### Piloto executado (2026-12-05) — Bárbaro
+
+O usuário forneceu folhas pintadas por IA em `characters_animations_raw/` (8 classes + tileset). Piloto validado:
+
+- **Pipeline**: `tools/extract_sheet.ps1` + `tools/pipelines/barbaro.json` — recorta caixas por frame, remove o fundo (alfa suave), normaliza em canvas com âncora nos pés e gera `data/characters/barbaro.json` (fps/loop/frames/escala).
+- **Assets**: `assets/characters/barbaro/` (idle 3f, run 3f, attack 2f, skill_slam 2f, skill_roar 1f, skill_charge 2f, ultimate 3f).
+- **Motor**: `ActorVisual.configure_painted(spec)` — modo pintado com filtro linear, escala por `units_per_px`, flip por facing, estados mapeados (idle/run/attack) e `play_painted()` para skills; mantém tint/flash/i-frames/barra de vida/afterimage. `PaintedSpecs` carrega os manifests.
+- **Fluxo**: `player_controller.apply_class_kit(class_id)` — quando a classe derivada tem folha pintada (Bárbaro), o jogador usa o novo visual; caso contrário mantém o sprite atual.
+- **Preview**: `scenes/dev/painted_preview.tscn` cicla as 7 animações extraídas.
+- **Validação**: 63/63 testes GUT (1473 asserts); capturas em `assets/characters/_extract/` (ignoradas no git).
+
+Próximo passo natural: repetir a extração para as outras 7 classes (configs em `tools/pipelines/`), integrar o tileset (`terreno.jpeg`) ao `IsoRoomVisual` e, quando o sistema de habilidades (T18–T26) estiver pronto, disparar `play_painted()` por skill.

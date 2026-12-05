@@ -53,6 +53,14 @@ var _iframes: bool = false
 var _anim_t: float = 0.0
 var _health: HealthComponent = null
 var _sprite_top: float = -4.0
+var _painted: Dictionary = {} # spec pintada (estilo Hades)
+var _painted_anim: String = "idle"
+var _painted_texts: Array = []
+var _painted_frame: int = 0
+var _painted_t: float = 0.0
+var _painted_fps: float = 8.0
+var _painted_loop: bool = true
+var _painted_manual: bool = false
 
 
 func _ready() -> void:
@@ -83,6 +91,33 @@ func set_attack_alt(alt: bool) -> void:
 	_attack_alt = alt
 
 
+## Configura o modo "pintado" (estilo Hades) a partir de um manifest da
+## classe (PaintedSpecs.for_class). Mantém estado/tint/flash/i-frames.
+func configure_painted(spec: Dictionary) -> void:
+	if spec.is_empty():
+		return
+	_painted = spec
+	_spec = {}
+	_state = "idle"
+	_locomotion = "idle"
+	_busy = false
+	_ensure_sprite()
+	if _sprite != null:
+		_sprite.visible = true
+		_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		_sprite.region_enabled = false
+	_paint_anim("idle")
+	_apply_tint()
+	queue_redraw()
+
+
+## Toca uma animação pintada explicitamente (preview/skills). Enquanto o
+## modo manual estiver ativo, o estado do ator não sobrescreve a animação.
+func play_painted(anim_name: String) -> void:
+	_painted_manual = true
+	_paint_anim(anim_name)
+
+
 ## Avança o estado visual.
 ##  - "idle"/"walk": locomoção — nunca interrompem um one-shot em curso;
 ##  - "windup": prende o frame 0 do golpe (pose de carregamento);
@@ -104,6 +139,7 @@ func set_state(next: String, force: bool = true) -> void:
 	_frame = 0
 	_frame_t = 0.0
 	_busy = true
+	_painted_manual = false
 
 
 func _process(delta: float) -> void:
@@ -124,7 +160,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	if not _spec.is_empty() and _sprite != null:
+	if (not _spec.is_empty() or not _painted.is_empty()) and _sprite != null:
 		# modo sprite: sombra elíptica no plano do chão
 		var sr := radius * size_mult * sqrt(2.0)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
@@ -213,20 +249,26 @@ func _on_health_changed(_current: float, _max_value: float) -> void:
 
 ## Cópia fantasma do sprite atual que desvanece (rastro da esquiva — T069).
 func spawn_afterimage(alpha: float = 0.3) -> void:
-	if _sprite == null or _spec.is_empty() or not is_inside_tree():
+	if _sprite == null or not is_inside_tree():
+		return
+	if _spec.is_empty() and _painted.is_empty():
 		return
 	var root := get_tree().current_scene
 	if root == null:
 		return
 	var ghost := Sprite2D.new()
 	ghost.texture = _sprite.texture
-	ghost.region_enabled = true
-	ghost.region_rect = _sprite.region_rect
 	ghost.flip_h = _sprite.flip_h
 	ghost.centered = _sprite.centered
 	ghost.offset = _sprite.offset
 	ghost.scale = _sprite.scale
-	ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if _painted.is_empty():
+		ghost.region_enabled = true
+		ghost.region_rect = _sprite.region_rect
+		ghost.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	else:
+		ghost.region_enabled = false
+		ghost.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var tint := Color.WHITE if color.is_equal_approx(_base_tint) else color
 	tint.a = alpha
 	ghost.modulate = tint
@@ -304,6 +346,9 @@ func debug_info() -> Dictionary:
 
 
 func _update_sprite(delta: float) -> void:
+	if not _painted.is_empty():
+		_update_painted_sprite(delta)
+		return
 	if _sprite == null or _spec.is_empty():
 		return
 	var spec := _resolve_spec()
@@ -348,3 +393,75 @@ func _update_sprite(delta: float) -> void:
 	if not is_equal_approx(new_top, _sprite_top):
 		_sprite_top = new_top
 		queue_redraw() # reposiciona a barra de vida
+
+
+# --- modo pintado (estilo Hades) -------------------------------------------
+
+func _painted_anim_for(state_name: String) -> String:
+	match state_name:
+		"walk":
+			return "run"
+		"attack", "windup":
+			return "attack"
+		"hurt":
+			return "idle"
+		"death":
+			return "idle"
+	return "idle"
+
+
+func _paint_anim(anim_name: String) -> void:
+	var anims: Dictionary = _painted.get("animations", {})
+	if not anims.has(anim_name):
+		anim_name = "idle"
+	if not anims.has(anim_name):
+		return
+	var anim: Dictionary = anims[anim_name]
+	_painted_anim = anim_name
+	_painted_texts = anim.get("textures", [])
+	_painted_fps = float(anim.get("fps", 8.0))
+	_painted_loop = bool(anim.get("loop", true))
+	_painted_frame = 0
+	_painted_t = 0.0
+	_apply_painted_frame()
+
+
+func _apply_painted_frame() -> void:
+	if _sprite == null or _painted_texts.is_empty():
+		return
+	_painted_frame = clampi(_painted_frame, 0, _painted_texts.size() - 1)
+	_sprite.texture = _painted_texts[_painted_frame]
+	var anim: Dictionary = _painted.get("animations", {}).get(_painted_anim, {})
+	var canvas: Array = anim.get("canvas", [256, 256])
+	var px := float(_painted.get("units_per_px", 0.0185)) * size_mult
+	_sprite.scale = Vector2(px, px)
+	_sprite.offset = Vector2(0.0, -(float(canvas[1]) * 0.5 - 6.0))
+	_sprite.flip_h = Iso.project(facing).x < 0.0
+	_sprite_top = -float(canvas[1]) * px
+
+
+func _update_painted_sprite(delta: float) -> void:
+	if _sprite == null or _painted.is_empty():
+		return
+	var anim_name := _painted_anim if _painted_manual else _painted_anim_for(_state)
+	if anim_name != _painted_anim:
+		_paint_anim(anim_name)
+		return
+	var hold := (not _painted_manual) and (_state == "windup" or _state == "death")
+	if not hold and _painted_texts.size() > 1:
+		_painted_t += delta
+		var step := 1.0 / maxf(_painted_fps, 0.01)
+		while _painted_t >= step:
+			_painted_t -= step
+			_painted_frame += 1
+			if _painted_frame >= _painted_texts.size():
+				if _painted_manual:
+					_painted_frame = 0 if _painted_loop else _painted_texts.size() - 1
+				elif _state == "attack" or _state == "hurt":
+					_state = _locomotion
+					_busy = false
+					_painted_frame = 0
+					return
+				else:
+					_painted_frame = 0
+	_apply_painted_frame()

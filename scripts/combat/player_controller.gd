@@ -74,6 +74,18 @@ func apply_build(catalog: SkillCatalog, unlocked: Dictionary, run_effects: Array
 	build_modifiers = stats.pipeline.stat_mults.duplicate()
 
 
+## Aplica o visual da classe derivada: modo pintado (estilo Hades) quando
+## houver folha extraída para a classe; senão mantém o sprite atual.
+func apply_class_kit(class_id: String) -> void:
+	if visual == null:
+		return
+	var painted := PaintedSpecs.for_class(class_id)
+	if not painted.is_empty():
+		visual.configure_painted(painted)
+	else:
+		visual.configure(SheetRegistry.spec_for("player"))
+
+
 func _physics_process(delta: float) -> void:
 	if health.is_dead:
 		return
