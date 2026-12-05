@@ -1,0 +1,87 @@
+﻿{
+    "class_id":  "bruxo",
+    "sheet":  "characters_animations_raw/bruxo.jpeg",
+    "out_dir":  "assets/characters/bruxo",
+    "manifest":  "data/characters/bruxo.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  0,
+                                        "y1":  140,
+                                        "x0":  10,
+                                        "x1":  1090,
+                                        "count":  8,
+                                        "frame_w":  110
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  130,
+                                        "y1":  280,
+                                        "x0":  15,
+                                        "x1":  1270,
+                                        "count":  9,
+                                        "frame_w":  120
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  12,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  265,
+                                        "y1":  420,
+                                        "x0":  865,
+                                        "x1":  1376,
+                                        "count":  4,
+                                        "frame_w":  140
+                                    }
+                       },
+                       {
+                           "name":  "skill_curse",
+                           "fps":  8,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  265,
+                                        "y1":  420,
+                                        "x0":  20,
+                                        "x1":  860,
+                                        "count":  6,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "skill_chains",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  410,
+                                        "y1":  580,
+                                        "x0":  10,
+                                        "x1":  1010,
+                                        "count":  6,
+                                        "frame_w":  160
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  570,
+                                        "y1":  760,
+                                        "x0":  20,
+                                        "x1":  1180,
+                                        "count":  8,
+                                        "frame_w":  160
+                                    }
+                       }
+                   ]
+}

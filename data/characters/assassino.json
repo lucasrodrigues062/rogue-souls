@@ -1,0 +1,121 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "skill_smoke":  {
+                                           "loop":  false,
+                                           "frames":  [
+                                                          "res://assets/characters/assassino/skill_smoke_00.png",
+                                                          "res://assets/characters/assassino/skill_smoke_01.png",
+                                                          "res://assets/characters/assassino/skill_smoke_02.png",
+                                                          "res://assets/characters/assassino/skill_smoke_03.png",
+                                                          "res://assets/characters/assassino/skill_smoke_04.png",
+                                                          "res://assets/characters/assassino/skill_smoke_05.png",
+                                                          "res://assets/characters/assassino/skill_smoke_06.png"
+                                                      ],
+                                           "fps":  10,
+                                           "canvas":  [
+                                                          142,
+                                                          138
+                                                      ]
+                                       },
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/assassino/ultimate_00.png",
+                                                       "res://assets/characters/assassino/ultimate_01.png",
+                                                       "res://assets/characters/assassino/ultimate_02.png",
+                                                       "res://assets/characters/assassino/ultimate_03.png",
+                                                       "res://assets/characters/assassino/ultimate_04.png",
+                                                       "res://assets/characters/assassino/ultimate_05.png",
+                                                       "res://assets/characters/assassino/ultimate_06.png",
+                                                       "res://assets/characters/assassino/ultimate_07.png",
+                                                       "res://assets/characters/assassino/ultimate_08.png"
+                                                   ],
+                                        "fps":  10,
+                                        "canvas":  [
+                                                       162,
+                                                       128
+                                                   ]
+                                    },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/assassino/idle_00.png",
+                                                   "res://assets/characters/assassino/idle_01.png",
+                                                   "res://assets/characters/assassino/idle_02.png",
+                                                   "res://assets/characters/assassino/idle_03.png",
+                                                   "res://assets/characters/assassino/idle_04.png",
+                                                   "res://assets/characters/assassino/idle_05.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   142,
+                                                   166
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/assassino/run_00.png",
+                                                  "res://assets/characters/assassino/run_01.png",
+                                                  "res://assets/characters/assassino/run_02.png",
+                                                  "res://assets/characters/assassino/run_03.png",
+                                                  "res://assets/characters/assassino/run_04.png",
+                                                  "res://assets/characters/assassino/run_05.png",
+                                                  "res://assets/characters/assassino/run_06.png",
+                                                  "res://assets/characters/assassino/run_07.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  142,
+                                                  149
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/assassino/attack_00.png",
+                                                     "res://assets/characters/assassino/attack_01.png",
+                                                     "res://assets/characters/assassino/attack_02.png",
+                                                     "res://assets/characters/assassino/attack_03.png"
+                                                 ],
+                                      "fps":  12,
+                                      "canvas":  [
+                                                     162,
+                                                     129
+                                                 ]
+                                  },
+                       "skill_blades":  {
+                                            "loop":  true,
+                                            "frames":  [
+                                                           "res://assets/characters/assassino/skill_blades_00.png",
+                                                           "res://assets/characters/assassino/skill_blades_01.png",
+                                                           "res://assets/characters/assassino/skill_blades_02.png",
+                                                           "res://assets/characters/assassino/skill_blades_03.png",
+                                                           "res://assets/characters/assassino/skill_blades_04.png",
+                                                           "res://assets/characters/assassino/skill_blades_05.png",
+                                                           "res://assets/characters/assassino/skill_blades_06.png"
+                                                       ],
+                                            "fps":  10,
+                                            "canvas":  [
+                                                           142,
+                                                           144
+                                                       ]
+                                        },
+                       "skill_teleport":  {
+                                              "loop":  false,
+                                              "frames":  [
+                                                             "res://assets/characters/assassino/skill_teleport_00.png",
+                                                             "res://assets/characters/assassino/skill_teleport_01.png",
+                                                             "res://assets/characters/assassino/skill_teleport_02.png",
+                                                             "res://assets/characters/assassino/skill_teleport_03.png"
+                                                         ],
+                                              "fps":  10,
+                                              "canvas":  [
+                                                             150,
+                                                             129
+                                                         ]
+                                          }
+                   },
+    "class_id":  "assassino"
+}

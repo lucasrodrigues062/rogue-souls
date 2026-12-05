@@ -1,0 +1,99 @@
+﻿{
+    "class_id":  "mago",
+    "sheet":  "characters_animations_raw/mago.jpeg",
+    "out_dir":  "assets/characters/mago",
+    "manifest":  "data/characters/mago.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  0,
+                                        "y1":  180,
+                                        "x0":  15,
+                                        "x1":  465,
+                                        "count":  3,
+                                        "frame_w":  120
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  30,
+                                        "y1":  190,
+                                        "x0":  515,
+                                        "x1":  1265,
+                                        "count":  5,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  10,
+                           "loop":  false,
+                           "boxes":  [
+                                         [
+                                             25,
+                                             270,
+                                             160,
+                                             180
+                                         ],
+                                         [
+                                             200,
+                                             270,
+                                             230,
+                                             180
+                                         ],
+                                         [
+                                             520,
+                                             270,
+                                             170,
+                                             180
+                                         ]
+                                     ]
+                       },
+                       {
+                           "name":  "skill_nova",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  270,
+                                        "y1":  450,
+                                        "x0":  690,
+                                        "x1":  1310,
+                                        "count":  4,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "skill_teleport",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  530,
+                                        "y1":  755,
+                                        "x0":  25,
+                                        "x1":  565,
+                                        "count":  3,
+                                        "frame_w":  200
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  500,
+                                        "y1":  755,
+                                        "x0":  655,
+                                        "x1":  1355,
+                                        "count":  4,
+                                        "frame_w":  270
+                                    }
+                       }
+                   ]
+}

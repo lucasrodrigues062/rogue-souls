@@ -1,0 +1,88 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "skill_consecrate":  {
+                                                "loop":  true,
+                                                "frames":  [
+                                                               "res://assets/characters/paladino/skill_consecrate_00.png",
+                                                               "res://assets/characters/paladino/skill_consecrate_01.png",
+                                                               "res://assets/characters/paladino/skill_consecrate_02.png"
+                                                           ],
+                                                "fps":  8,
+                                                "canvas":  [
+                                                               172,
+                                                               194
+                                                           ]
+                                            },
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/paladino/ultimate_00.png",
+                                                       "res://assets/characters/paladino/ultimate_01.png",
+                                                       "res://assets/characters/paladino/ultimate_02.png",
+                                                       "res://assets/characters/paladino/ultimate_03.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       182,
+                                                       189
+                                                   ]
+                                    },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/paladino/idle_00.png",
+                                                   "res://assets/characters/paladino/idle_01.png",
+                                                   "res://assets/characters/paladino/idle_02.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   132,
+                                                   179
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/paladino/run_00.png",
+                                                  "res://assets/characters/paladino/run_01.png",
+                                                  "res://assets/characters/paladino/run_02.png",
+                                                  "res://assets/characters/paladino/run_03.png",
+                                                  "res://assets/characters/paladino/run_04.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  148,
+                                                  174
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/paladino/attack_00.png",
+                                                     "res://assets/characters/paladino/attack_01.png",
+                                                     "res://assets/characters/paladino/attack_02.png",
+                                                     "res://assets/characters/paladino/attack_03.png"
+                                                 ],
+                                      "fps":  10,
+                                      "canvas":  [
+                                                     172,
+                                                     194
+                                                 ]
+                                  },
+                       "skill_shield":  {
+                                            "loop":  true,
+                                            "frames":  [
+                                                           "res://assets/characters/paladino/skill_shield_00.png",
+                                                           "res://assets/characters/paladino/skill_shield_01.png",
+                                                           "res://assets/characters/paladino/skill_shield_02.png"
+                                                       ],
+                                            "fps":  8,
+                                            "canvas":  [
+                                                           182,
+                                                           189
+                                                       ]
+                                        }
+                   },
+    "class_id":  "paladino"
+}

@@ -1,0 +1,87 @@
+﻿{
+    "class_id":  "bardo",
+    "sheet":  "characters_animations_raw/bardo.jpeg",
+    "out_dir":  "assets/characters/bardo",
+    "manifest":  "data/characters/bardo.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  10,
+                                        "y1":  170,
+                                        "x0":  40,
+                                        "x1":  700,
+                                        "count":  5,
+                                        "frame_w":  110
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  170,
+                                        "y1":  320,
+                                        "x0":  15,
+                                        "x1":  1250,
+                                        "count":  8,
+                                        "frame_w":  140
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  300,
+                                        "y1":  450,
+                                        "x0":  25,
+                                        "x1":  640,
+                                        "count":  4,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "skill_song",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  300,
+                                        "y1":  450,
+                                        "x0":  695,
+                                        "x1":  1375,
+                                        "count":  5,
+                                        "frame_w":  140
+                                    }
+                       },
+                       {
+                           "name":  "skill_dance",
+                           "fps":  8,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  440,
+                                        "y1":  600,
+                                        "x0":  305,
+                                        "x1":  1180,
+                                        "count":  6,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  595,
+                                        "y1":  765,
+                                        "x0":  20,
+                                        "x1":  1250,
+                                        "count":  8,
+                                        "frame_w":  150
+                                    }
+                       }
+                   ]
+}

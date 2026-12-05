@@ -1,0 +1,87 @@
+﻿{
+    "class_id":  "paladino",
+    "sheet":  "characters_animations_raw/paladino.jpeg",
+    "out_dir":  "assets/characters/paladino",
+    "manifest":  "data/characters/paladino.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  15,
+                                        "y1":  190,
+                                        "x0":  45,
+                                        "x1":  435,
+                                        "count":  3,
+                                        "frame_w":  120
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  20,
+                                        "y1":  190,
+                                        "x0":  685,
+                                        "x1":  1365,
+                                        "count":  5,
+                                        "frame_w":  140
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  240,
+                                        "y1":  430,
+                                        "x0":  15,
+                                        "x1":  655,
+                                        "count":  4,
+                                        "frame_w":  160
+                                    }
+                       },
+                       {
+                           "name":  "skill_consecrate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  240,
+                                        "y1":  430,
+                                        "x0":  715,
+                                        "x1":  1205,
+                                        "count":  3,
+                                        "frame_w":  160
+                                    }
+                       },
+                       {
+                           "name":  "skill_shield",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  555,
+                                        "y1":  740,
+                                        "x0":  55,
+                                        "x1":  535,
+                                        "count":  3,
+                                        "frame_w":  170
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  555,
+                                        "y1":  740,
+                                        "x0":  685,
+                                        "x1":  1285,
+                                        "count":  4,
+                                        "frame_w":  170
+                                    }
+                       }
+                   ]
+}

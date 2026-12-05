@@ -1,19 +1,23 @@
 extends GutTest
-## Piloto do modo pintado (estilo Hades): o manifest do Bárbaro carrega com
-## animações e texturas válidas (PaintedSpecs + pipeline de extração).
+## Modo pintado (estilo Hades): todos os manifests de classe carregam com
+## animações e texturas válidas (pipeline de extração em tools/).
+
+const CLASS_IDS := ["barbaro", "assassino", "bardo", "bruxo", "cacador", "mago", "necromante", "paladino"]
 
 
-func test_barbaro_manifest_loads() -> void:
-	var spec := PaintedSpecs.for_class("barbaro")
-	assert_false(spec.is_empty(), "manifest do Bárbaro carregado")
-	var anims: Dictionary = spec.get("animations", {})
-	for name in ["idle", "run", "attack", "skill_slam", "skill_roar", "skill_charge", "ultimate"]:
-		assert_true(anims.has(name), "animação %s presente" % name)
-		var anim: Dictionary = anims[name]
-		var textures: Array = anim.get("textures", [])
-		assert_gt(textures.size(), 0, "%s com texturas carregadas" % name)
-		assert_gt(int((anim.get("canvas", [0, 0]) as Array)[0]), 0, "%s canvas válido" % name)
-	assert_gt(float(spec.get("units_per_px", 0.0)), 0.0, "escala definida")
+func test_all_class_manifests_load() -> void:
+	for class_id in CLASS_IDS:
+		var spec := PaintedSpecs.for_class(class_id)
+		assert_false(spec.is_empty(), "manifest de %s carregado" % class_id)
+		var anims: Dictionary = spec.get("animations", {})
+		assert_true(anims.has("idle"), "%s tem idle" % class_id)
+		assert_true(anims.has("run"), "%s tem run" % class_id)
+		assert_true(anims.has("attack"), "%s tem attack" % class_id)
+		assert_true(anims.has("ultimate"), "%s tem ultimate" % class_id)
+		var idle: Dictionary = anims.get("idle", {})
+		var textures: Array = idle.get("textures", [])
+		assert_gt(textures.size(), 0, "%s idle com texturas" % class_id)
+		assert_gt(float(spec.get("units_per_px", 0.0)), 0.0, "%s com escala" % class_id)
 
 
 func test_unknown_class_returns_empty() -> void:

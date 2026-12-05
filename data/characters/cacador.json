@@ -1,0 +1,81 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/cacador/ultimate_00.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       265,
+                                                       334
+                                                   ]
+                                    },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/cacador/idle_00.png",
+                                                   "res://assets/characters/cacador/idle_01.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   162,
+                                                   212
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/cacador/run_00.png",
+                                                  "res://assets/characters/cacador/run_01.png",
+                                                  "res://assets/characters/cacador/run_02.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  162,
+                                                  200
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/cacador/attack_00.png",
+                                                     "res://assets/characters/cacador/attack_01.png",
+                                                     "res://assets/characters/cacador/attack_02.png"
+                                                 ],
+                                      "fps":  10,
+                                      "canvas":  [
+                                                     172,
+                                                     235
+                                                 ]
+                                  },
+                       "skill_trap":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/cacador/skill_trap_00.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         210,
+                                                         171
+                                                     ]
+                                      },
+                       "skill_dodge":  {
+                                           "loop":  false,
+                                           "frames":  [
+                                                          "res://assets/characters/cacador/skill_dodge_00.png",
+                                                          "res://assets/characters/cacador/skill_dodge_01.png",
+                                                          "res://assets/characters/cacador/skill_dodge_02.png",
+                                                          "res://assets/characters/cacador/skill_dodge_03.png",
+                                                          "res://assets/characters/cacador/skill_dodge_04.png"
+                                                      ],
+                                           "fps":  10,
+                                           "canvas":  [
+                                                          162,
+                                                          234
+                                                      ]
+                                       }
+                   },
+    "class_id":  "cacador"
+}

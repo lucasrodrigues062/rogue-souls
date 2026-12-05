@@ -166,3 +166,23 @@ O usuário forneceu folhas pintadas por IA em `characters_animations_raw/` (8 cl
 - **Validação**: 63/63 testes GUT (1473 asserts); capturas em `assets/characters/_extract/` (ignoradas no git).
 
 Próximo passo natural: repetir a extração para as outras 7 classes (configs em `tools/pipelines/`), integrar o tileset (`terreno.jpeg`) ao `IsoRoomVisual` e, quando o sistema de habilidades (T18–T26) estiver pronto, disparar `play_painted()` por skill.
+
+### Extração das 8 classes (2026-12-05)
+
+Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção de centroides por segmento + `frame_w`):
+
+| Classe | Animações extraídas |
+|--------|---------------------|
+| Bárbaro | idle, run, attack, skill_slam, skill_roar, skill_charge, ultimate |
+| Assassino | idle, run, attack, skill_teleport, skill_blades, skill_smoke, ultimate |
+| Bardo | idle, run, attack, skill_song, skill_dance, ultimate |
+| Bruxo | idle, run, attack, skill_curse, skill_chains, ultimate |
+| Caçador | idle, run, attack, skill_trap, skill_dodge, ultimate |
+| Mago | idle, run, attack, skill_nova, skill_teleport, ultimate |
+| Necromante | idle, run, attack, skill_summon, skill_sweep, skill_explode, ultimate |
+| Paladino | idle, run, attack, skill_consecrate, skill_shield, ultimate |
+
+- Manifests em `data/characters/*.json`; frames em `assets/characters/<classe>/`; configs em `tools/pipelines/*.json`.
+- `PaintedSpecs` registra as 8 classes; `player_controller.apply_class_kit(class_id)` ativa o visual pintado quando houver manifest (as classes novas passam a valer quando a feature 003 for implementada; hoje bruxo/necromante/paladino do plano antigo já usam a arte nova).
+- Testes: 63/63 (1506 asserts), incluindo carregamento dos 8 manifests.
+- **Limitações conhecidas**: alguns frames de efeito (ultimate/run) podem conter partes cortadas ou vizinhos; folhas com grade fina (bardo/paladino/necromante) deixam linhas residuais em alguns frames. Refinamento manual por frame (ou regeração em grade limpa) fica como próximo passo de arte.

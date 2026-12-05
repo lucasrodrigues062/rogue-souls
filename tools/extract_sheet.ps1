@@ -1,8 +1,8 @@
-param(
+﻿param(
   [Parameter(Mandatory = $true)][string]$Config
 )
-## Pipeline de extração das folhas pintadas (estilo Hades) -> frames PNG com
-## alfa + manifesto de animações.
+## Pipeline de extraÃ§Ã£o das folhas pintadas (estilo Hades) -> frames PNG com
+## alfa + manifesto de animaÃ§Ãµes.
 ## Uso: powershell -File tools/extract_sheet.ps1 -Config tools/pipelines/barbaro.json
 ## A config define: class_id, sheet, out_dir, manifest, units_per_px, animations
 ## (name, fps, loop, boxes [[x,y,w,h], ...]).
@@ -35,6 +35,11 @@ public static class SheetPipeline {
                 if (d >= T1) a = 255;
                 else if (d <= T0) a = 0;
                 else a = (int)((d - T0) / (T1 - T0) * 255.0);
+                // remove linhas de grade/cinza neutro da folha (borda clara)
+                int maxc = Math.Max(p.R, Math.Max(p.G, p.B));
+                int minc = Math.Min(p.R, Math.Min(p.G, p.B));
+                int lum = (p.R + p.G + p.B) / 3;
+                if (maxc - minc < 10 && lum > 88 && lum < 145) a = 0;
                 outBmp.SetPixel(x, y, Color.FromArgb(a, p.R, p.G, p.B));
                 if (a > 16) {
                     if (x < minX) minX = x;
@@ -49,6 +54,36 @@ public static class SheetPipeline {
         Bitmap trimmed = outBmp.Clone(r, PixelFormat.Format32bppArgb);
         outBmp.Dispose();
         return trimmed;
+    }
+
+    // Detecta os frames de uma linha por colunas com conteudo + gaps.
+    public static int[] DetectCenters(string sheetPath, int y0, int y1, int x0, int x1,
+                                      int count, double thresh) {
+        using (Bitmap sheet = new Bitmap(sheetPath)) {
+            Color b = sheet.GetPixel(2, 2);
+            int span = x1 - x0;
+            double[] weight = new double[span];
+            for (int x = 0; x < span; x++) {
+                int c = 0;
+                for (int y = y0; y <= y1; y++) {
+                    Color p = sheet.GetPixel(x0 + x, y);
+                    double d = Math.Sqrt(
+                        Math.Pow(p.R - b.R, 2) + Math.Pow(p.G - b.G, 2) + Math.Pow(p.B - b.B, 2));
+                    if (d > thresh) c++;
+                }
+                weight[x] = c;
+            }
+            int seg = (int)Math.Ceiling((double)span / Math.Max(count, 1));
+            int[] centers = new int[count];
+            for (int i = 0; i < count; i++) {
+                int s = i * seg;
+                int e = Math.Min(span, s + seg);
+                double sum = 0.0, wsum = 0.0;
+                for (int x = s; x < e; x++) { sum += x * weight[x]; wsum += weight[x]; }
+                centers[i] = (wsum > 0.0) ? x0 + (int)(sum / wsum) : x0 + (s + e) / 2;
+            }
+            return centers;
+        }
     }
 
     public static string Extract(string sheetPath, string outDir, string anim,
@@ -101,8 +136,24 @@ $manifestPath = Join-Path $root $cfg.manifest
 $result = @{}
 foreach ($anim in $cfg.animations) {
   $boxArrays = New-Object 'System.Collections.Generic.List[int[]]'
-  foreach ($b in $anim.boxes) {
-    $boxArrays.Add([int[]]@([int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3]))
+  if ($anim.rows) {
+    $r = $anim.rows
+    $thresh = 110.0
+    if ($r.thresh) { $thresh = [double]$r.thresh }
+    $frameW = 140
+    if ($r.frame_w) { $frameW = [int]$r.frame_w }
+    $centers = [SheetPipeline]::DetectCenters($sheetPath, [int]$r.y0, [int]$r.y1, [int]$r.x0, [int]$r.x1, [int]$r.count, $thresh)
+    foreach ($cx in $centers) {
+      $bx = [int]$cx - [int]($frameW / 2)
+      if ($bx -lt [int]$r.x0) { $bx = [int]$r.x0 }
+      if ($bx + $frameW -gt [int]$r.x1) { $bx = [int]$r.x1 - $frameW }
+      $insetY = 4
+      $boxArrays.Add([int[]]@($bx, ([int]$r.y0 + $insetY), $frameW, ([int]($r.y1 - $r.y0) - 2 * $insetY)))
+    }
+  } else {
+    foreach ($b in $anim.boxes) {
+      $boxArrays.Add([int[]]@([int]$b[0], [int]$b[1], [int]$b[2], [int]$b[3]))
+    }
   }
   $line = [SheetPipeline]::Extract($sheetPath, $outDir, $anim.name, $boxArrays.ToArray(), [int]$anim.fps, [bool]$anim.loop)
   Write-Output $line
@@ -131,3 +182,5 @@ $manifestData = @{
 }
 $manifestData | ConvertTo-Json -Depth 6 | Set-Content -Path $manifestPath -Encoding UTF8
 "manifest -> $manifestPath"
+
+

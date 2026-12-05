@@ -1,16 +1,100 @@
-{
-  "class_id": "barbaro",
-  "sheet": "characters_animations_raw/barbaro.jpeg",
-  "out_dir": "assets/characters/barbaro",
-  "manifest": "data/characters/barbaro.json",
-  "units_per_px": 0.022,
-  "animations": [
-    { "name": "idle",         "fps": 6,  "loop": true,  "boxes": [[10, 0, 200, 265], [215, 0, 200, 265], [420, 0, 200, 265]] },
-    { "name": "run",          "fps": 10, "loop": true,  "boxes": [[745, 0, 215, 252], [938, 0, 218, 252], [1140, 0, 220, 250]] },
-    { "name": "attack",       "fps": 12, "loop": false, "boxes": [[30, 530, 240, 235], [320, 530, 250, 235]] },
-    { "name": "skill_slam",   "fps": 10, "loop": false, "boxes": [[500, 265, 200, 240], [720, 265, 260, 240]] },
-    { "name": "skill_roar",   "fps": 8,  "loop": false, "boxes": [[1070, 265, 260, 250]] },
-    { "name": "skill_charge", "fps": 10, "loop": true,  "boxes": [[20, 265, 240, 240], [255, 265, 235, 240]] },
-    { "name": "ultimate",     "fps": 8,  "loop": true,  "boxes": [[700, 530, 210, 235], [890, 530, 200, 235], [1060, 530, 310, 235]] }
-  ]
+﻿{
+    "class_id":  "barbaro",
+    "sheet":  "characters_animations_raw/barbaro.jpeg",
+    "out_dir":  "assets/characters/barbaro",
+    "manifest":  "data/characters/barbaro.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  0,
+                                        "y1":  265,
+                                        "x0":  10,
+                                        "x1":  600,
+                                        "count":  3,
+                                        "frame_w":  190
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  0,
+                                        "y1":  255,
+                                        "x0":  740,
+                                        "x1":  1355,
+                                        "count":  3,
+                                        "frame_w":  190
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  12,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  530,
+                                        "y1":  765,
+                                        "x0":  30,
+                                        "x1":  570,
+                                        "count":  2,
+                                        "frame_w":  220
+                                    }
+                       },
+                       {
+                           "name":  "skill_slam",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  265,
+                                        "y1":  505,
+                                        "x0":  500,
+                                        "x1":  980,
+                                        "count":  2,
+                                        "frame_w":  260
+                                    }
+                       },
+                       {
+                           "name":  "skill_roar",
+                           "fps":  8,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  265,
+                                        "y1":  515,
+                                        "x0":  1070,
+                                        "x1":  1330,
+                                        "count":  1,
+                                        "frame_w":  280
+                                    }
+                       },
+                       {
+                           "name":  "skill_charge",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  265,
+                                        "y1":  505,
+                                        "x0":  20,
+                                        "x1":  490,
+                                        "count":  2,
+                                        "frame_w":  200
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  530,
+                                        "y1":  765,
+                                        "x0":  700,
+                                        "x1":  1370,
+                                        "count":  3,
+                                        "frame_w":  300
+                                    }
+                       }
+                   ]
 }

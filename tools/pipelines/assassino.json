@@ -1,0 +1,100 @@
+﻿{
+    "class_id":  "assassino",
+    "sheet":  "characters_animations_raw/assasino.jpeg",
+    "out_dir":  "assets/characters/assassino",
+    "manifest":  "data/characters/assassino.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  0,
+                                        "y1":  175,
+                                        "x0":  20,
+                                        "x1":  880,
+                                        "count":  6,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  150,
+                                        "y1":  295,
+                                        "x0":  20,
+                                        "x1":  1330,
+                                        "count":  8,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  12,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  285,
+                                        "y1":  410,
+                                        "x0":  690,
+                                        "x1":  1355,
+                                        "count":  4,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "skill_teleport",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  285,
+                                        "y1":  410,
+                                        "x0":  20,
+                                        "x1":  655,
+                                        "count":  4,
+                                        "frame_w":  140
+                                    }
+                       },
+                       {
+                           "name":  "skill_blades",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  375,
+                                        "y1":  520,
+                                        "x0":  20,
+                                        "x1":  1040,
+                                        "count":  7,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "skill_smoke",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  505,
+                                        "y1":  640,
+                                        "x0":  20,
+                                        "x1":  1055,
+                                        "count":  7,
+                                        "frame_w":  130
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  635,
+                                        "y1":  765,
+                                        "x0":  20,
+                                        "x1":  1325,
+                                        "count":  9,
+                                        "frame_w":  150
+                                    }
+                       }
+                   ]
+}

@@ -1,0 +1,88 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/mago/ultimate_00.png",
+                                                       "res://assets/characters/mago/ultimate_01.png",
+                                                       "res://assets/characters/mago/ultimate_02.png",
+                                                       "res://assets/characters/mago/ultimate_03.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       282,
+                                                       259
+                                                   ]
+                                    },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/mago/idle_00.png",
+                                                   "res://assets/characters/mago/idle_01.png",
+                                                   "res://assets/characters/mago/idle_02.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   131,
+                                                   172
+                                               ]
+                                },
+                       "skill_nova":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/mago/skill_nova_00.png",
+                                                         "res://assets/characters/mago/skill_nova_01.png",
+                                                         "res://assets/characters/mago/skill_nova_02.png",
+                                                         "res://assets/characters/mago/skill_nova_03.png"
+                                                     ],
+                                          "fps":  10,
+                                          "canvas":  [
+                                                         162,
+                                                         180
+                                                     ]
+                                      },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/mago/attack_00.png",
+                                                     "res://assets/characters/mago/attack_01.png",
+                                                     "res://assets/characters/mago/attack_02.png"
+                                                 ],
+                                      "fps":  10,
+                                      "canvas":  [
+                                                     242,
+                                                     187
+                                                 ]
+                                  },
+                       "skill_teleport":  {
+                                              "loop":  false,
+                                              "frames":  [
+                                                             "res://assets/characters/mago/skill_teleport_00.png",
+                                                             "res://assets/characters/mago/skill_teleport_01.png",
+                                                             "res://assets/characters/mago/skill_teleport_02.png"
+                                                         ],
+                                              "fps":  10,
+                                              "canvas":  [
+                                                             202,
+                                                             185
+                                                         ]
+                                          },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/mago/run_00.png",
+                                                  "res://assets/characters/mago/run_01.png",
+                                                  "res://assets/characters/mago/run_02.png",
+                                                  "res://assets/characters/mago/run_03.png",
+                                                  "res://assets/characters/mago/run_04.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  142,
+                                                  142
+                                              ]
+                               }
+                   },
+    "class_id":  "mago"
+}

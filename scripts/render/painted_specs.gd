@@ -7,6 +7,13 @@ extends RefCounted
 
 const MANIFESTS := {
 	"barbaro": "res://data/characters/barbaro.json",
+	"assassino": "res://data/characters/assassino.json",
+	"bardo": "res://data/characters/bardo.json",
+	"bruxo": "res://data/characters/bruxo.json",
+	"cacador": "res://data/characters/cacador.json",
+	"mago": "res://data/characters/mago.json",
+	"necromante": "res://data/characters/necromante.json",
+	"paladino": "res://data/characters/paladino.json",
 }
 
 

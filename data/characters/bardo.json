@@ -1,0 +1,102 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "skill_song":  {
+                                          "loop":  true,
+                                          "frames":  [
+                                                         "res://assets/characters/bardo/skill_song_00.png",
+                                                         "res://assets/characters/bardo/skill_song_01.png",
+                                                         "res://assets/characters/bardo/skill_song_02.png",
+                                                         "res://assets/characters/bardo/skill_song_03.png",
+                                                         "res://assets/characters/bardo/skill_song_04.png"
+                                                     ],
+                                          "fps":  8,
+                                          "canvas":  [
+                                                         152,
+                                                         154
+                                                     ]
+                                      },
+                       "skill_dance":  {
+                                           "loop":  false,
+                                           "frames":  [
+                                                          "res://assets/characters/bardo/skill_dance_00.png",
+                                                          "res://assets/characters/bardo/skill_dance_01.png",
+                                                          "res://assets/characters/bardo/skill_dance_02.png",
+                                                          "res://assets/characters/bardo/skill_dance_03.png",
+                                                          "res://assets/characters/bardo/skill_dance_04.png",
+                                                          "res://assets/characters/bardo/skill_dance_05.png"
+                                                      ],
+                                           "fps":  8,
+                                           "canvas":  [
+                                                          162,
+                                                          164
+                                                      ]
+                                       },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/bardo/idle_00.png",
+                                                   "res://assets/characters/bardo/idle_01.png",
+                                                   "res://assets/characters/bardo/idle_02.png",
+                                                   "res://assets/characters/bardo/idle_03.png",
+                                                   "res://assets/characters/bardo/idle_04.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   122,
+                                                   162
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/bardo/run_00.png",
+                                                  "res://assets/characters/bardo/run_01.png",
+                                                  "res://assets/characters/bardo/run_02.png",
+                                                  "res://assets/characters/bardo/run_03.png",
+                                                  "res://assets/characters/bardo/run_04.png",
+                                                  "res://assets/characters/bardo/run_05.png",
+                                                  "res://assets/characters/bardo/run_06.png",
+                                                  "res://assets/characters/bardo/run_07.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  152,
+                                                  154
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/bardo/attack_00.png",
+                                                     "res://assets/characters/bardo/attack_01.png",
+                                                     "res://assets/characters/bardo/attack_02.png",
+                                                     "res://assets/characters/bardo/attack_03.png"
+                                                 ],
+                                      "fps":  10,
+                                      "canvas":  [
+                                                     162,
+                                                     154
+                                                 ]
+                                  },
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/bardo/ultimate_00.png",
+                                                       "res://assets/characters/bardo/ultimate_01.png",
+                                                       "res://assets/characters/bardo/ultimate_02.png",
+                                                       "res://assets/characters/bardo/ultimate_03.png",
+                                                       "res://assets/characters/bardo/ultimate_04.png",
+                                                       "res://assets/characters/bardo/ultimate_05.png",
+                                                       "res://assets/characters/bardo/ultimate_06.png",
+                                                       "res://assets/characters/bardo/ultimate_07.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       162,
+                                                       174
+                                                   ]
+                                    }
+                   },
+    "class_id":  "bardo"
+}

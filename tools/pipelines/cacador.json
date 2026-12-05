@@ -1,0 +1,87 @@
+﻿{
+    "class_id":  "cacador",
+    "sheet":  "characters_animations_raw/cacador.jpeg",
+    "out_dir":  "assets/characters/cacador",
+    "manifest":  "data/characters/cacador.json",
+    "units_per_px":  0.022,
+    "animations":  [
+                       {
+                           "name":  "idle",
+                           "fps":  6,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  35,
+                                        "y1":  275,
+                                        "x0":  45,
+                                        "x1":  375,
+                                        "count":  2,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "run",
+                           "fps":  10,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  40,
+                                        "y1":  275,
+                                        "x0":  410,
+                                        "x1":  885,
+                                        "count":  3,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "attack",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  40,
+                                        "y1":  275,
+                                        "x0":  895,
+                                        "x1":  1370,
+                                        "count":  3,
+                                        "frame_w":  160
+                                    }
+                       },
+                       {
+                           "name":  "skill_trap",
+                           "fps":  8,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  505,
+                                        "y1":  715,
+                                        "x0":  45,
+                                        "x1":  245,
+                                        "count":  1,
+                                        "frame_w":  200
+                                    }
+                       },
+                       {
+                           "name":  "skill_dodge",
+                           "fps":  10,
+                           "loop":  false,
+                           "rows":  {
+                                        "y0":  470,
+                                        "y1":  700,
+                                        "x0":  420,
+                                        "x1":  1055,
+                                        "count":  5,
+                                        "frame_w":  150
+                                    }
+                       },
+                       {
+                           "name":  "ultimate",
+                           "fps":  8,
+                           "loop":  true,
+                           "rows":  {
+                                        "y0":  385,
+                                        "y1":  720,
+                                        "x0":  1075,
+                                        "x1":  1370,
+                                        "count":  1,
+                                        "frame_w":  300
+                                    }
+                       }
+                   ]
+}

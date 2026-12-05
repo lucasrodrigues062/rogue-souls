@@ -1,0 +1,106 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/bruxo/ultimate_00.png",
+                                                       "res://assets/characters/bruxo/ultimate_01.png",
+                                                       "res://assets/characters/bruxo/ultimate_02.png",
+                                                       "res://assets/characters/bruxo/ultimate_03.png",
+                                                       "res://assets/characters/bruxo/ultimate_04.png",
+                                                       "res://assets/characters/bruxo/ultimate_05.png",
+                                                       "res://assets/characters/bruxo/ultimate_06.png",
+                                                       "res://assets/characters/bruxo/ultimate_07.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       172,
+                                                       188
+                                                   ]
+                                    },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/bruxo/idle_00.png",
+                                                   "res://assets/characters/bruxo/idle_01.png",
+                                                   "res://assets/characters/bruxo/idle_02.png",
+                                                   "res://assets/characters/bruxo/idle_03.png",
+                                                   "res://assets/characters/bruxo/idle_04.png",
+                                                   "res://assets/characters/bruxo/idle_05.png",
+                                                   "res://assets/characters/bruxo/idle_06.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   122,
+                                                   133
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/bruxo/run_00.png",
+                                                  "res://assets/characters/bruxo/run_01.png",
+                                                  "res://assets/characters/bruxo/run_02.png",
+                                                  "res://assets/characters/bruxo/run_03.png",
+                                                  "res://assets/characters/bruxo/run_04.png",
+                                                  "res://assets/characters/bruxo/run_05.png",
+                                                  "res://assets/characters/bruxo/run_06.png",
+                                                  "res://assets/characters/bruxo/run_07.png",
+                                                  "res://assets/characters/bruxo/run_08.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  132,
+                                                  154
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/bruxo/attack_00.png",
+                                                     "res://assets/characters/bruxo/attack_01.png",
+                                                     "res://assets/characters/bruxo/attack_02.png",
+                                                     "res://assets/characters/bruxo/attack_03.png"
+                                                 ],
+                                      "fps":  12,
+                                      "canvas":  [
+                                                     152,
+                                                     149
+                                                 ]
+                                  },
+                       "skill_chains":  {
+                                            "loop":  false,
+                                            "frames":  [
+                                                           "res://assets/characters/bruxo/skill_chains_00.png",
+                                                           "res://assets/characters/bruxo/skill_chains_01.png",
+                                                           "res://assets/characters/bruxo/skill_chains_02.png",
+                                                           "res://assets/characters/bruxo/skill_chains_03.png",
+                                                           "res://assets/characters/bruxo/skill_chains_04.png",
+                                                           "res://assets/characters/bruxo/skill_chains_05.png"
+                                                       ],
+                                            "fps":  10,
+                                            "canvas":  [
+                                                           172,
+                                                           167
+                                                       ]
+                                        },
+                       "skill_curse":  {
+                                           "loop":  false,
+                                           "frames":  [
+                                                          "res://assets/characters/bruxo/skill_curse_00.png",
+                                                          "res://assets/characters/bruxo/skill_curse_01.png",
+                                                          "res://assets/characters/bruxo/skill_curse_02.png",
+                                                          "res://assets/characters/bruxo/skill_curse_03.png",
+                                                          "res://assets/characters/bruxo/skill_curse_04.png",
+                                                          "res://assets/characters/bruxo/skill_curse_05.png"
+                                                      ],
+                                           "fps":  8,
+                                           "canvas":  [
+                                                          142,
+                                                          151
+                                                      ]
+                                       }
+                   },
+    "class_id":  "bruxo"
+}

@@ -1,0 +1,104 @@
+﻿{
+    "units_per_px":  0.022,
+    "animations":  {
+                       "ultimate":  {
+                                        "loop":  true,
+                                        "frames":  [
+                                                       "res://assets/characters/necromante/ultimate_00.png",
+                                                       "res://assets/characters/necromante/ultimate_01.png",
+                                                       "res://assets/characters/necromante/ultimate_02.png",
+                                                       "res://assets/characters/necromante/ultimate_03.png",
+                                                       "res://assets/characters/necromante/ultimate_04.png"
+                                                   ],
+                                        "fps":  8,
+                                        "canvas":  [
+                                                       182,
+                                                       197
+                                                   ]
+                                    },
+                       "skill_summon":  {
+                                            "loop":  false,
+                                            "frames":  [
+                                                           "res://assets/characters/necromante/skill_summon_00.png",
+                                                           "res://assets/characters/necromante/skill_summon_01.png",
+                                                           "res://assets/characters/necromante/skill_summon_02.png",
+                                                           "res://assets/characters/necromante/skill_summon_03.png"
+                                                       ],
+                                            "fps":  8,
+                                            "canvas":  [
+                                                           182,
+                                                           186
+                                                       ]
+                                        },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/necromante/run_00.png",
+                                                  "res://assets/characters/necromante/run_01.png",
+                                                  "res://assets/characters/necromante/run_02.png",
+                                                  "res://assets/characters/necromante/run_03.png",
+                                                  "res://assets/characters/necromante/run_04.png"
+                                              ],
+                                   "fps":  10,
+                                   "canvas":  [
+                                                  142,
+                                                  137
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/necromante/attack_00.png",
+                                                     "res://assets/characters/necromante/attack_01.png",
+                                                     "res://assets/characters/necromante/attack_02.png",
+                                                     "res://assets/characters/necromante/attack_03.png"
+                                                 ],
+                                      "fps":  12,
+                                      "canvas":  [
+                                                     172,
+                                                     171
+                                                 ]
+                                  },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/necromante/idle_00.png",
+                                                   "res://assets/characters/necromante/idle_01.png",
+                                                   "res://assets/characters/necromante/idle_02.png",
+                                                   "res://assets/characters/necromante/idle_03.png"
+                                               ],
+                                    "fps":  6,
+                                    "canvas":  [
+                                                   148,
+                                                   185
+                                               ]
+                                },
+                       "skill_explode":  {
+                                             "loop":  false,
+                                             "frames":  [
+                                                            "res://assets/characters/necromante/skill_explode_00.png",
+                                                            "res://assets/characters/necromante/skill_explode_01.png"
+                                                        ],
+                                             "fps":  10,
+                                             "canvas":  [
+                                                            162,
+                                                            163
+                                                        ]
+                                         },
+                       "skill_sweep":  {
+                                           "loop":  false,
+                                           "frames":  [
+                                                          "res://assets/characters/necromante/skill_sweep_00.png",
+                                                          "res://assets/characters/necromante/skill_sweep_01.png",
+                                                          "res://assets/characters/necromante/skill_sweep_02.png",
+                                                          "res://assets/characters/necromante/skill_sweep_03.png"
+                                                      ],
+                                           "fps":  12,
+                                           "canvas":  [
+                                                          182,
+                                                          181
+                                                      ]
+                                       }
+                   },
+    "class_id":  "necromante"
+}
