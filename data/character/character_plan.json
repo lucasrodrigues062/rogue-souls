@@ -59,6 +59,30 @@
         { "min": 8, "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.05 } } ] },
         { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "max_health", "mult": 1.1 } } ] }
       ]
+    },
+    {
+      "id": "resistencia",
+      "name": "Resistência",
+      "description": "Fôlego e defesa: mais stamina e bloqueio.",
+      "thresholds": [
+        { "min": 2, "effects": [ { "type": "modify_stat", "params": { "stat": "stamina", "add": 8 } } ] },
+        { "min": 4, "effects": [ { "type": "modify_stat", "params": { "stat": "stamina", "add": 10 } } ] },
+        { "min": 6, "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.05 } } ] },
+        { "min": 8, "effects": [ { "type": "modify_stat", "params": { "stat": "stamina", "mult": 1.1 } } ] },
+        { "min": 10, "effects": [ { "type": "defense", "params": { "mode": "block_plus", "value": 0.1 } } ] }
+      ]
+    },
+    {
+      "id": "sorte",
+      "name": "Sorte",
+      "description": "Fortuna: chance de acerto crítico.",
+      "thresholds": [
+        { "min": 2, "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.03 } } ] },
+        { "min": 4, "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.04 } } ] },
+        { "min": 6, "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.05 } } ] },
+        { "min": 8, "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.05 } } ] },
+        { "min": 10, "effects": [ { "type": "modify_stat", "params": { "stat": "crit_chance", "add": 0.08 } } ] }
+      ]
     }
   ],
   "classes": [

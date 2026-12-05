@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch5hftcv53wu0"
-path="res://.godot/imported/portrait.png-4a9c6c5a6e874026d33dc980f2d9b191.ctex"
+uid="uid://bhrds0xelh06x"
+path="res://.godot/imported/plaque.png-981735859e84f82545a91e97f1c58478.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/plan/portrait.png"
-dest_files=["res://.godot/imported/portrait.png-4a9c6c5a6e874026d33dc980f2d9b191.ctex"]
+source_file="res://assets/ui/plan/plaque.png"
+dest_files=["res://.godot/imported/plaque.png-981735859e84f82545a91e97f1c58478.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@ extends RefCounted
 ## Catálogo do plano de personagem (T004): atributos, limiares e classes.
 ## contracts/character-plan-schema.md; validação V11–V13.
 
-const ATTRIBUTE_IDS := ["forca", "destreza", "fe", "inteligencia", "vigor"]
+const ATTRIBUTE_IDS := ["forca", "destreza", "fe", "inteligencia", "vigor", "resistencia", "sorte"]
 const MAX_REQUIREMENT_SUM := 10 # V13: soma dos requisitos de classe ≤ pool base
 
 var attributes: Array = [] # defs na ordem do arquivo

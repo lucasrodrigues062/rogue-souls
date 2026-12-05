@@ -2,7 +2,7 @@ extends CanvasLayer
 ## Tela do plano de personagem (T014/T023): distribuição de pontos com prévia
 ## ao vivo de armas/ramos/classe e confirmação explícita. CanvasLayer 17.
 ## O plano em si (regras) vive em `CharacterPlan` (lógica pura testável).
-## Visual: painel/banner/retrato/ícones da folha `elementos_distribuicao_pontos`.
+## Visual: painel de atributos + placa de pedra da folha de distribuição.
 
 signal plan_confirmed(points: Dictionary, class_id: String)
 
@@ -10,6 +10,7 @@ const DISPLAY_FONT := preload("res://assets/fonts/PirataOne-Regular.ttf")
 const BAR_TEX := preload("res://assets/ui/plan/bar_points.png")
 const PLUS_TEX := preload("res://assets/ui/plan/btn_plus.png")
 const MINUS_TEX := preload("res://assets/ui/plan/btn_minus.png")
+const ATTR_ORDER := ["vigor", "forca", "resistencia", "fe", "inteligencia", "destreza", "sorte"]
 const ATTR_ICONS := {
 	"vigor": preload("res://assets/ui/plan/icon_vigor.png"),
 	"forca": preload("res://assets/ui/plan/icon_forca.png"),
@@ -35,15 +36,16 @@ var skill_catalog: SkillCatalog = null
 var plan: CharacterPlan = null
 var _allow_leftover: bool = false
 
-@onready var pool_label: Label = $Center/Panel/HBox/Left/PoolLabel
-@onready var attr_list: VBoxContainer = $Center/Panel/HBox/Left/AttrList
-@onready var preview_label: Label = $Center/Panel/HBox/Left/PreviewLabel
-@onready var crest_rect: TextureRect = $Center/Panel/HBox/Right/PortraitBox/Crest
-@onready var class_label: Label = $Center/Panel/HBox/Right/ClassLabel
-@onready var class_desc: Label = $Center/Panel/HBox/Right/ClassDesc
-@onready var icon_row: HBoxContainer = $Center/Panel/HBox/Right/IconRow
-@onready var status_label: Label = $Center/Panel/HBox/Right/StatusLabel
-@onready var confirm_button: Button = $Center/Panel/HBox/Right/ConfirmButton
+@onready var pool_label: Label = $Center/Board/PoolLabel
+@onready var attr_list: VBoxContainer = $Center/Board/AttrList
+@onready var preview_label: Label = $Center/Board/PreviewLabel
+@onready var crest_rect: TextureRect = $Center/Board/Crest
+@onready var class_label: Label = $Center/Board/ClassLabel
+@onready var req_label: Label = $Center/Board/ReqLabel
+@onready var desc_label: Label = $Center/Board/DescLabel
+@onready var icon_row: HBoxContainer = $Center/Board/IconRow
+@onready var status_label: Label = $Center/Board/StatusLabel
+@onready var confirm_button: Button = $Center/Board/ConfirmButton
 
 
 func setup(p_plan_catalog: CharacterPlanCatalog, p_weapon_catalog: WeaponCatalog,
@@ -76,17 +78,30 @@ func _rebuild() -> void:
 		return
 	for child in attr_list.get_children():
 		child.queue_free()
-	for attr in plan_catalog.attributes:
+	for attr in _ordered_attributes():
 		attr_list.add_child(_make_row(attr))
 	_refresh_preview()
+
+
+## Ordem da arte (Vigor, Força, Resistência, Fé, Inteligência, Destreza, Sorte).
+func _ordered_attributes() -> Array:
+	var ordered: Array = []
+	for id in ATTR_ORDER:
+		var attr := plan_catalog.attribute(id)
+		if not attr.is_empty():
+			ordered.append(attr)
+	for attr in plan_catalog.attributes:
+		if not ordered.has(attr):
+			ordered.append(attr)
+	return ordered
 
 
 func _make_row(attr: Dictionary) -> Control:
 	var attr_id := str(attr.get("id", ""))
 	var points := int(plan.points.get(attr_id, 0))
 	var row := HBoxContainer.new()
-	row.custom_minimum_size = Vector2(0, 42)
-	row.add_theme_constant_override("separation", 6)
+	row.custom_minimum_size = Vector2(0, 36)
+	row.add_theme_constant_override("separation", 4)
 	row.tooltip_text = "%s — %s\n%s" % [
 		str(attr.get("name", attr_id)),
 		str(attr.get("description", "")),
@@ -94,7 +109,7 @@ func _make_row(attr: Dictionary) -> Control:
 
 	var icon := TextureRect.new()
 	icon.texture = ATTR_ICONS.get(attr_id)
-	icon.custom_minimum_size = Vector2(32, 32)
+	icon.custom_minimum_size = Vector2(24, 24)
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -102,20 +117,21 @@ func _make_row(attr: Dictionary) -> Control:
 
 	var name_label := Label.new()
 	name_label.text = str(attr.get("name", attr_id))
-	name_label.custom_minimum_size = Vector2(82, 0)
+	name_label.custom_minimum_size = Vector2(64, 0)
 	name_label.clip_text = true
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_size_override("font_size", 12)
 	row.add_child(name_label)
 
 	row.add_child(_make_points_bar(points))
 
 	var value_label := Label.new()
-	value_label.custom_minimum_size = Vector2(24, 0)
+	value_label.custom_minimum_size = Vector2(16, 0)
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	value_label.add_theme_font_override("font", DISPLAY_FONT)
-	value_label.add_theme_font_size_override("font_size", 19)
+	value_label.add_theme_font_size_override("font_size", 15)
 	value_label.text = str(points)
 	row.add_child(value_label)
 
@@ -138,8 +154,10 @@ func _make_row(attr: Dictionary) -> Control:
 
 ## Barra de 10 slots da folha + pips acesos para os pontos investidos.
 func _make_points_bar(points: int) -> Control:
+	const W := 146.0
+	const H := 24.0
 	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(240, 32)
+	holder.custom_minimum_size = Vector2(W, H)
 	holder.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var bg := TextureRect.new()
 	bg.texture = BAR_TEX
@@ -150,15 +168,15 @@ func _make_points_bar(points: int) -> Control:
 	holder.add_child(bg)
 	var x0 := 0.058
 	var slot_w := 0.0896
-	var pip_w := 0.074
+	var pip_w := 0.064
 	for i in range(mini(points, 10)):
 		var pip := ColorRect.new()
 		pip.color = Color(0.38, 0.86, 0.96, 0.94)
 		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		pip.size = Vector2(240.0 * pip_w, 32.0 * 0.48)
+		pip.size = Vector2(W * pip_w, H * 0.48)
 		pip.position = Vector2(
-			240.0 * (x0 + i * slot_w) + (240.0 * slot_w - pip.size.x) * 0.5,
-			32.0 * 0.26)
+			W * (x0 + i * slot_w) + (W * slot_w - pip.size.x) * 0.5,
+			H * 0.26)
 		holder.add_child(pip)
 	return holder
 
@@ -170,7 +188,7 @@ func _make_tex_button(tex: Texture2D, on_pressed: Callable) -> TextureButton:
 	btn.texture_pressed = tex
 	btn.ignore_texture_size = true
 	btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	btn.custom_minimum_size = Vector2(30, 30)
+	btn.custom_minimum_size = Vector2(24, 24)
 	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.pressed.connect(on_pressed)
@@ -199,7 +217,7 @@ func _threshold_hint(attr: Dictionary) -> String:
 
 
 func _refresh_preview() -> void:
-	pool_label.text = "Pontos: %d / %d   •   restam %d" % [
+	pool_label.text = "Pontos: %d/%d   •   restam %d" % [
 		plan.spent(), plan.pool_size, plan.remaining()]
 	var weapon_names: Array = []
 	for wid in plan.unlocked_weapons():
@@ -208,7 +226,7 @@ func _refresh_preview() -> void:
 	var branch_names: Array = []
 	for bid in plan.available_branches():
 		branch_names.append(BRANCH_LABELS.get(str(bid), str(bid)))
-	preview_label.text = "Armas liberadas: %s\nRamos liberados: %s" % [
+	preview_label.text = "Armas: %s\nRamos: %s" % [
 		", ".join(weapon_names) if not weapon_names.is_empty() else "—",
 		", ".join(branch_names) if not branch_names.is_empty() else "—"]
 	_refresh_class()
@@ -225,19 +243,18 @@ func _refresh_class() -> void:
 	crest_rect.texture = crest
 	crest_rect.visible = crest != null
 	if class_def.is_empty():
-		class_label.text = "Andarilho"
+		class_label.text = "Classe: Andarilho"
 		class_label.modulate = Color(0.8, 0.82, 0.88)
-		class_desc.text = "Nenhuma classe especializada satisfeita — o Andarilho é a classe padrão."
+		req_label.text = ""
+		desc_label.text = "Classe padrão quando nenhuma especializada é satisfeita."
 		return
 	var requirements: Array = []
 	for key in class_def.get("requires", {}):
 		requirements.append("%s ≥ %d" % [str(key), int(class_def["requires"][key])])
 	class_label.text = "Classe: %s" % str(class_def.get("name", class_id))
 	class_label.modulate = Color(0.96, 0.86, 0.6)
-	var req_text := ""
-	if not requirements.is_empty():
-		req_text = "Requisitos: " + " e ".join(requirements) + "\n"
-	class_desc.text = req_text + str(class_def.get("description", ""))
+	req_label.text = "Requisitos: " + " e ".join(requirements) if not requirements.is_empty() else ""
+	desc_label.text = str(class_def.get("description", ""))
 
 
 ## Ícones do kit da classe derivada (o retrato já mostra o brasão).
@@ -248,7 +265,7 @@ func _refresh_icons(class_id: String) -> void:
 	for slot in ["passive", "s1", "s2", "s3", "ult"]:
 		var tex := IconCatalog.skill_icon(class_id, slot)
 		if tex != null:
-			icon_row.add_child(_icon_rect(tex, 38))
+			icon_row.add_child(_icon_rect(tex, 34))
 			has_any = true
 	icon_row.visible = has_any
 
@@ -268,7 +285,7 @@ func _on_confirm() -> void:
 	if not plan.can_confirm(_allow_leftover):
 		if plan.spent() < plan.pool_size and not _allow_leftover:
 			_allow_leftover = true
-			status_label.text = "Ainda restam %d pontos. Clique novamente para começar assim." % plan.remaining()
+			status_label.text = "Faltam %d pontos. Clique de novo para confirmar assim." % plan.remaining()
 			confirm_button.text = "Confirmar (%d restantes)" % plan.remaining()
 			confirm_button.disabled = false
 		return

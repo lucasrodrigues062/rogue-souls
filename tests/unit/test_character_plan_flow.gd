@@ -67,6 +67,29 @@ func test_confirm_with_leftover_needs_second_click() -> void:
 	assert_false(screen.visible, "segundo clique confirma e fecha")
 
 
+func test_plus_button_adds_and_minus_removes() -> void:
+	SaveManager.wipe()
+	var main := load("res://scenes/main/main.tscn").instantiate() as GameFlow
+	add_child_autofree(main)
+	for i in range(6):
+		await get_tree().process_frame
+	var screen := main.character_plan_screen
+	var before := int(main.character_plan.points.get("vigor", 0))
+	_click_row_button(screen, 0, true) # +
+	await get_tree().process_frame
+	assert_eq(int(main.character_plan.points.get("vigor", 0)), before + 1, "+ soma ponto")
+	_click_row_button(screen, 0, false) # −
+	await get_tree().process_frame
+	assert_eq(int(main.character_plan.points.get("vigor", 0)), before, "− devolve ponto")
+
+
+func _click_row_button(screen: CanvasLayer, index: int, plus: bool) -> void:
+	var list: Node = screen.get("attr_list")
+	var row: Node = list.get_child(index)
+	var btn := row.get_child(row.get_child_count() - (1 if plus else 2)) as TextureButton
+	btn.pressed.emit()
+
+
 func test_resume_without_plan_opens_builder() -> void:
 	SaveManager.wipe()
 	SaveManager.save_game({
