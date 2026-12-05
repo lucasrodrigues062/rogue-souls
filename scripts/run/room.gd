@@ -31,10 +31,17 @@ func setup(index: int, type: String, variant: int, pool: Array) -> void:
 func _ready() -> void:
 	if props != null and props.has_method("setup"):
 		props.setup(room_type, room_variant)
+	# Atmosfera: arena do chefe mais escura (arena sombria da primeira fase)
+	var atmo := get_node_or_null("Atmosphere")
+	if atmo != null and atmo.has_method("set_darkness"):
+		if room_type == "chefe":
+			atmo.set_darkness(Color(0.42, 0.4, 0.52))
+		else:
+			atmo.set_darkness(Color(0.62, 0.6, 0.72))
 	exit_label.visible = false
 	match room_type:
 		"chefe":
-			_spawn(BOSS_SCENE, "warden", Vector2(0, -8))
+			_spawn(BOSS_SCENE, _boss_id(), Vector2(0, -8))
 		"combate":
 			_spawn_group(2 + (room_variant % 3)) # 2-4 enemies (rooms.json min/max)
 		"elite":
@@ -74,6 +81,16 @@ func _spawn(scene_path: String, id: String, pos: Vector2) -> void:
 	health.died.connect(_on_enemy_died)
 	alive_add()
 	spawns.add_child(enemy)
+
+
+func _boss_id() -> String:
+	var data: Variant = CatalogLoader.load_json_file("res://data/rooms/rooms.json")
+	if data is Dictionary:
+		var configs: Dictionary = (data as Dictionary).get("room_configs", {})
+		var boss := str(configs.get("chefe", {}).get("boss", ""))
+		if boss != "":
+			return boss
+	return "cavaleiro_vazio"
 
 
 func alive_add() -> void:

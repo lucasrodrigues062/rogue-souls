@@ -1,0 +1,15 @@
+{
+  "class_id": "cavaleiro_vazio",
+  "sheet": "enemies_raw/cavaleiro_vazio.jpeg",
+  "out_dir": "assets/characters/cavaleiro_vazio",
+  "manifest": "data/characters/cavaleiro_vazio.json",
+  "units_per_px": 0.014,
+  "animations": [
+    { "name": "idle",       "fps": 2, "loop": true,  "boxes": [[55, 15, 215, 325]] },
+    { "name": "run",        "fps": 6, "loop": true,  "boxes": [[440, 30, 225, 310], [880, 30, 215, 310]] },
+    { "name": "attack",     "fps": 8, "loop": false, "boxes": [[10, 245, 320, 290], [405, 235, 545, 280], [1000, 205, 330, 330]] },
+    { "name": "skill_slam", "fps": 6, "loop": false, "boxes": [[25, 505, 315, 255]] },
+    { "name": "hurt",       "fps": 8, "loop": false, "boxes": [[415, 530, 300, 205]] },
+    { "name": "death",      "fps": 6, "loop": false, "boxes": [[725, 545, 235, 215], [985, 585, 330, 180]] }
+  ]
+}

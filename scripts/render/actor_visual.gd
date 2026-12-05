@@ -398,15 +398,20 @@ func _update_sprite(delta: float) -> void:
 # --- modo pintado (estilo Hades) -------------------------------------------
 
 func _painted_anim_for(state_name: String) -> String:
+	var anims: Dictionary = _painted.get("animations", {})
+	if anims.has(state_name):
+		return state_name
 	match state_name:
 		"walk":
-			return "run"
-		"attack", "windup":
-			return "attack"
+			return "run" if anims.has("run") else "idle"
+		"windup":
+			return "attack" if anims.has("attack") else "idle"
+		"attack":
+			return "attack" if anims.has("attack") else "idle"
 		"hurt":
-			return "idle"
+			return "hurt" if anims.has("hurt") else "idle"
 		"death":
-			return "idle"
+			return "death" if anims.has("death") else "idle"
 	return "idle"
 
 
@@ -447,7 +452,7 @@ func _update_painted_sprite(delta: float) -> void:
 	if anim_name != _painted_anim:
 		_paint_anim(anim_name)
 		return
-	var hold := (not _painted_manual) and (_state == "windup" or _state == "death")
+	var hold := (not _painted_manual) and _state == "windup"
 	if not hold and _painted_texts.size() > 1:
 		_painted_t += delta
 		var step := 1.0 / maxf(_painted_fps, 0.01)
@@ -457,6 +462,9 @@ func _update_painted_sprite(delta: float) -> void:
 			if _painted_frame >= _painted_texts.size():
 				if _painted_manual:
 					_painted_frame = 0 if _painted_loop else _painted_texts.size() - 1
+				elif _state == "death":
+					_painted_frame = _painted_texts.size() - 1
+					break
 				elif _state == "attack" or _state == "hurt":
 					_state = _locomotion
 					_busy = false
@@ -464,4 +472,12 @@ func _update_painted_sprite(delta: float) -> void:
 					return
 				else:
 					_painted_frame = 0
+	elif not hold and _painted_texts.size() == 1 and (_state == "attack" or _state == "hurt"):
+		# one-shot de frame único (ex.: dano do inimigo) termina por tempo
+		_painted_t += delta
+		if _painted_t >= maxf(1.0 / maxf(_painted_fps, 0.01), 0.2):
+			_state = _locomotion
+			_busy = false
+			_painted_t = 0.0
+			return
 	_apply_painted_frame()

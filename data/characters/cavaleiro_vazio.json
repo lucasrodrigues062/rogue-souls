@@ -1,0 +1,76 @@
+﻿{
+    "units_per_px":  0.014,
+    "animations":  {
+                       "hurt":  {
+                                    "loop":  false,
+                                    "frames":  [
+                                                   "res://assets/characters/cavaleiro_vazio/hurt_00.png"
+                                               ],
+                                    "fps":  8,
+                                    "canvas":  [
+                                                   203,
+                                                   217
+                                               ]
+                                },
+                       "death":  {
+                                     "loop":  false,
+                                     "frames":  [
+                                                    "res://assets/characters/cavaleiro_vazio/death_00.png",
+                                                    "res://assets/characters/cavaleiro_vazio/death_01.png"
+                                                ],
+                                     "fps":  6,
+                                     "canvas":  [
+                                                    255,
+                                                    196
+                                                ]
+                                 },
+                       "idle":  {
+                                    "loop":  true,
+                                    "frames":  [
+                                                   "res://assets/characters/cavaleiro_vazio/idle_00.png"
+                                               ],
+                                    "fps":  2,
+                                    "canvas":  [
+                                                   192,
+                                                   337
+                                               ]
+                                },
+                       "run":  {
+                                   "loop":  true,
+                                   "frames":  [
+                                                  "res://assets/characters/cavaleiro_vazio/run_00.png",
+                                                  "res://assets/characters/cavaleiro_vazio/run_01.png"
+                                              ],
+                                   "fps":  6,
+                                   "canvas":  [
+                                                  209,
+                                                  320
+                                              ]
+                               },
+                       "attack":  {
+                                      "loop":  false,
+                                      "frames":  [
+                                                     "res://assets/characters/cavaleiro_vazio/attack_00.png",
+                                                     "res://assets/characters/cavaleiro_vazio/attack_01.png",
+                                                     "res://assets/characters/cavaleiro_vazio/attack_02.png"
+                                                 ],
+                                      "fps":  8,
+                                      "canvas":  [
+                                                     484,
+                                                     312
+                                                 ]
+                                  },
+                       "skill_slam":  {
+                                          "loop":  false,
+                                          "frames":  [
+                                                         "res://assets/characters/cavaleiro_vazio/skill_slam_00.png"
+                                                     ],
+                                          "fps":  6,
+                                          "canvas":  [
+                                                         296,
+                                                         258
+                                                     ]
+                                      }
+                   },
+    "class_id":  "cavaleiro_vazio"
+}

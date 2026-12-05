@@ -17,11 +17,20 @@ void fragment() {
 }
 """
 
+var _dim: CanvasModulate = null
+
 
 func _ready() -> void:
-	var dim := CanvasModulate.new()
-	dim.color = darkness
-	add_child(dim)
+	_dim = CanvasModulate.new()
+	_dim.color = darkness
+	add_child(_dim)
+
+
+## Ajusta o escurecimento da sala em runtime (ex.: arena sombria do chefe).
+func set_darkness(color: Color) -> void:
+	darkness = color
+	if _dim != null:
+		_dim.color = color
 	var layer := CanvasLayer.new()
 	layer.layer = 5 # acima do mundo, abaixo do HUD (10)
 	add_child(layer)

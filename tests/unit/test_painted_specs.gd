@@ -22,3 +22,13 @@ func test_all_class_manifests_load() -> void:
 
 func test_unknown_class_returns_empty() -> void:
 	assert_true(PaintedSpecs.for_class("inexistente").is_empty(), "classe sem manifest -> vazio")
+
+
+func test_enemy_manifest_loads() -> void:
+	var spec := PaintedSpecs.for_class("cavaleiro_vazio")
+	assert_false(spec.is_empty(), "manifest do Cavaleiro Vazio carregado")
+	var anims: Dictionary = spec.get("animations", {})
+	for name in ["idle", "run", "attack", "skill_slam", "hurt", "death"]:
+		assert_true(anims.has(name), "inimigo tem %s" % name)
+		var textures: Array = anims[name].get("textures", [])
+		assert_gt(textures.size(), 0, "%s do inimigo com texturas" % name)

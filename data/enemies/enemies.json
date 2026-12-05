@@ -62,5 +62,24 @@
       { "hp_ratio": 1.0, "mult": 1.0 },
       { "hp_ratio": 0.5, "telegraph_mult": 0.7, "speed_mult": 1.4, "damage_mult": 1.15 }
     ]
+  },
+  {
+    "id": "cavaleiro_vazio",
+    "name": "Cavaleiro Vazio",
+    "max_health": 380,
+    "damage": 36,
+    "speed": 3.0,
+    "aggro_range": 18.0,
+    "attack_range": 3.0,
+    "telegraph_ms": 850,
+    "attack_active_ms": 180,
+    "recovery_ms": 650,
+    "stagger_threshold": 99999,
+    "stagger_ms": 0,
+    "reward": 50,
+    "phases": [
+      { "hp_ratio": 1.0, "mult": 1.0 },
+      { "hp_ratio": 0.5, "telegraph_mult": 0.75, "speed_mult": 1.35, "damage_mult": 1.15 }
+    ]
   }
 ]

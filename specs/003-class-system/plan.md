@@ -215,3 +215,11 @@ Todas as classes foram extraídas com o pipeline evoluído (`rows` + detecção 
 - Resultado: idle do **Bruxo** com uma figura por frame; ultimates do **Assassino** (4 frames) e **Bruxo** (5) limpos; corridas sem duplicatas completas (restam poeira/arcos próprios).
 - Limitação remanescente (inerente à folha): arcos/explosões que cruzam a divisa entre frames ficam truncados na borda do recorte — resolver exige redesenho/regeneração pontual, não é artefato do pipeline.
 - Testes: 63/63 (1506 asserts).
+
+### Inimigo da primeira fase: Cavaleiro Vazio + arena sombria (2026-12-05)
+
+- `tools/pipelines/cavaleiro_vazio.json` extrai o kit do `enemies_raw/cavaleiro_vazio.jpeg`: **idle, run (2 poses), attack (windup/slash/overhead), skill_slam, hurt, death (joelhado → caído)**; manifesto em `data/characters/cavaleiro_vazio.json` (`units_per_px 0.014` para funcionar como chefe com `size_mult 1.8`).
+- **Motor**: `EnemyAI` usa `PaintedSpecs` quando o `enemy_id` tem manifesto (visual pintado); `ActorVisual` mapeia `hurt`/`death` para animações dedicadas, toca one-shots de frame único por tempo e congela a morte no último frame.
+- **Dados**: `data/enemies/enemies.json` adiciona `cavaleiro_vazio` (380 PV, 2 fases em 50%: telegraph ×0,75, velocidade ×1,35, dano ×1,15, recompensa 50); `data/rooms/rooms.json` aponta a sala de chefe para ele (`boss: cavaleiro_vazio`), lido por `room.gd`.
+- **Arena sombria**: `atmosphere.gd.set_darkness()`; salas de chefe ficam mais escuras (0,42/0,40/0,52) que as demais (0,62/0,60/0,72).
+- Testes: 64/64 (1519 asserts).

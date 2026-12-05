@@ -52,7 +52,11 @@ func _ready() -> void:
 	if visual != null:
 		_base_color = visual.color
 		visual.size_mult = size_mult
-		visual.configure(SheetRegistry.spec_for(enemy_id)) # sprite por tipo (T068)
+		var painted := PaintedSpecs.for_class(enemy_id)
+		if not painted.is_empty():
+			visual.configure_painted(painted) # arte pintada (inimigos/chefes)
+		else:
+			visual.configure(SheetRegistry.spec_for(enemy_id))
 		visual.bind_health(health) # barra de vida flutuante (T069)
 	# hitbox/hurtbox proporcionais ao tamanho (ex.: chefe 1.8×)
 	hitbox.scale_shape(size_mult)
